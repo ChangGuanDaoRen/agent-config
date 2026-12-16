@@ -155,3 +155,7 @@ npm test
 ```
 
 测试覆盖 Manifest/Profile 校验、明文凭据拒绝、Lockfile 固定与显式更新、本地/Git 来源安装、my-agent/Pi Adapter 同步与备份、禁用归档、漂移检测、CLI 退出码与真实仓库 manifest 校验。
+
+## 许可证
+
+MIT，见 `LICENSE`。本仓库为独立本地配置与资产管理工具（GitHub 公开仓库），不包含凭据、Token 或机器密钥；实际 Host 配置与运行状态不入库。
