@@ -22,10 +22,7 @@ export function doctor({ home }) {
       const key = assetKey(asset);
       manifestKeys.add(key);
       const entry = lock.assets[key] ?? null;
-      if (type === 'agent') {
-        if (!entry) add('warning', 'ASSET_NOT_INSTALLED', `${key} 尚未登记锁定信息`);
-        continue;
-      }
+      if (type === 'agent') continue; // Agent 声明资产不要求安装锁定；只校验声明与来源存在性（下方 local source 检查）
       if (!entry) {
         add('warning', 'ASSET_NOT_INSTALLED', `${key} 尚未安装（agent-config install ${type}:${asset.id}）`);
       } else {
