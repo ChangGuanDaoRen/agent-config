@@ -48,6 +48,28 @@ export function runtimeCommand(asset) {
   return process.execPath; // node：用当前运行 agent-config 的 Node，避免写死机器路径
 }
 
+/** MEMORY_ROOT 私人数据路径保护：不能落在 agent-config 仓库或安装状态目录里（避免被复制/提交）。 */
+function assertMemoryDataRoot(env, { home, installedPath }) {
+  const rootValue = env.MEMORY_ROOT;
+  if (!rootValue) return;
+  const dataRoot = path.resolve(rootValue);
+  const configRoot = path.resolve(home);
+  const installed = path.resolve(installedPath);
+  const inside = (child, parent) => {
+    const rel = path.relative(parent, child);
+    return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+  };
+  if (inside(dataRoot, configRoot)) {
+    throw new ConfigError('MEMORY_ROOT_INSIDE_REPO', `MEMORY_ROOT 不能指向 agent-config 仓库内部：${dataRoot}`);
+  }
+  if (inside(dataRoot, installed)) {
+    throw new ConfigError('MEMORY_ROOT_INSIDE_REPO', `MEMORY_ROOT 不能指向 Memory 代码仓库内部：${dataRoot}（数据必须与 Git 仓库分离）`);
+  }
+  if (inside(dataRoot, path.join(configRoot, 'state'))) {
+    throw new ConfigError('MEMORY_ROOT_INSIDE_REPO', `MEMORY_ROOT 不能指向 agent-config state 目录：${dataRoot}`);
+  }
+}
+
 export function mcpEntryForHost(asset, { home, vars, installedPath }) {
   if ((asset.transport ?? 'stdio') === 'http') {
     return { url: expandTemplate(asset.url, vars), transport: 'http' };
@@ -57,6 +79,9 @@ export function mcpEntryForHost(asset, { home, vars, installedPath }) {
   if (!fs.existsSync(entryPath)) throw new ConfigError('ASSET_ENTRY_MISSING', `${assetKey(asset)} 入口不存在：${entryPath}`);
   const args = [entryPath, ...(Array.isArray(asset.args) ? asset.args.map((item) => expandTemplate(String(item), vars)) : [])];
   const env = expandEnvMap(asset.env, home, vars);
+  if (asset.id === 'memory' || Object.prototype.hasOwnProperty.call(env, 'MEMORY_ROOT')) {
+    assertMemoryDataRoot(env, { home, installedPath });
+  }
   const entry = {
     transport: 'stdio',
     command: runtimeCommand(asset),

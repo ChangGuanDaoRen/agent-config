@@ -15,11 +15,20 @@ export function resolveHome(explicit) {
 
 export function defaultVars(home) {
   const base = path.resolve(home);
+  // Memory 代码仓库与私人记忆数据根分离：
+  //   MEMORY_REPO_PATH = 记忆引擎 Git 仓库路径（只存 engine 代码/模板/测试）
+  //   MEMORY_ROOT      = 实际私人记忆数据目录（不进版本库，不放进 agent-config）
+  // 本机布局 C:/tools/agent-config 的 ../../my/memory 即 C:/my/memory；可用 env 覆盖。
+  const defaultMemory = path.resolve(base, '..', '..', 'my', 'memory');
   return {
     AGENT_CONFIG_HOME: base,
     MY_AGENT_HOME: process.env.MY_AGENT_HOME ? path.resolve(process.env.MY_AGENT_HOME) : path.resolve(base, '..', 'my-agent'),
     PI_AGENT_DIR: process.env.PI_AGENT_DIR ? path.resolve(process.env.PI_AGENT_DIR) : path.join(os.homedir(), '.pi', 'agent'),
     MY_KEY_DIR: process.env.MY_KEY_DIR ? path.resolve(process.env.MY_KEY_DIR) : path.resolve(base, '..', 'my', 'key'),
+    MEMORY_REPO_PATH: process.env.MEMORY_REPO_PATH ? path.resolve(process.env.MEMORY_REPO_PATH) : defaultMemory,
+    MEMORY_ROOT: process.env.MEMORY_ROOT ? path.resolve(process.env.MEMORY_ROOT) : defaultMemory,
+    MEMORY_AGENT_ID: process.env.MEMORY_AGENT_ID ?? '',
+    MEMORY_ACCESS_PROFILE: process.env.MEMORY_ACCESS_PROFILE ?? '',
     HOME: os.homedir(),
   };
 }

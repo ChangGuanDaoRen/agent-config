@@ -118,13 +118,16 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 7);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 8);
+  assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
   assert.equal(Object.keys(loaded.manifests.skill.assets).length, 2);
   assert.ok(Object.keys(loaded.manifests.rule.assets).length >= 10);
   const my = loadProfile(REPO, 'my-agent');
   assert.ok(my.enable.mcps.includes('github-mcp'));
+  assert.equal(my.enable.mcps.includes('memory'), true);
   assert.ok(my.enable.rules.every((id) => !id.startsWith('hosts-pi-')));
   const pi = loadProfile(REPO, 'pi');
+  assert.equal(pi.enable.mcps.includes('memory'), true);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
   assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-my-agent-')), false);
   const tk = loadProfile(REPO, 'toolkit');
@@ -289,6 +292,96 @@ test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+h
   } finally {
     delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
+  }
+});
+
+test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管条目且不复制私人数据', () => {
+  const f = fixture();
+  const memoryRepo = path.join(f.base, 'memory');
+  write(path.join(memoryRepo, 'engine', 'src', 'mcp-server.mjs'), '// memory engine entry\n');
+  write(path.join(memoryRepo, 'engine', 'README.md'), '# memory engine\n');
+  const privateData = path.join(f.base, 'private-memory-data');
+  write(path.join(privateData, 'entries', 'secret-entry.md'), '# 20000101-001\n\n私人记忆正文-不应出现在仓库\n');
+  // 非受管条目也要保留
+  const myMcpFile = path.join(f.myAgent, 'data', 'mcp.json');
+  const oldMyMcp = JSON.parse(fs.readFileSync(myMcpFile, 'utf8'));
+  oldMyMcp.custom = { transport: 'stdio', command: 'node', args: ['custom.mjs'] };
+  write(myMcpFile, oldMyMcp);
+
+  const manifestPath = path.join(f.home, 'manifest', 'mcps.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  manifest.assets.memory = {
+    type: 'mcp', description: 'Memory Engine', source: { type: 'local', path: '../memory', subpath: 'engine' },
+    entry: 'src/mcp-server.mjs', runtime: 'node',
+    env: { MEMORY_ROOT: '${MEMORY_ROOT}', MEMORY_AGENT_ID: '${MEMORY_AGENT_ID}', MEMORY_ACCESS_PROFILE: '${MEMORY_ACCESS_PROFILE}' },
+    pi: { exposure: 'direct', timeout: 60 },
+  };
+  write(manifestPath, manifest);
+  for (const host of ['my-agent', 'pi']) {
+    const profPath = path.join(f.home, 'profiles', `${host}.json`);
+    const prof = JSON.parse(fs.readFileSync(profPath, 'utf8'));
+    prof.vars = { MEMORY_AGENT_ID: host, MEMORY_ACCESS_PROFILE: host };
+    if (!prof.enable.mcps.includes('memory')) prof.enable.mcps.push('memory');
+    write(profPath, prof);
+  }
+  const prevRoot = process.env.MEMORY_ROOT;
+  const prevHome = process.env.MY_AGENT_HOME;
+  const prevPi = process.env.PI_AGENT_DIR;
+  process.env.MEMORY_ROOT = privateData;
+  process.env.MY_AGENT_HOME = f.myAgent;
+  process.env.PI_AGENT_DIR = f.piDir;
+  try {
+    for (const key of ['mcp:agent-toolkit', 'mcp:agent-browser', 'skill:browser', 'rule:global-00-first', 'rule:hosts-my-agent-00-host', 'rule:hosts-pi-00-host']) {
+      installByKey(f.home, key);
+    }
+    const installed = installByKey(f.home, 'mcp:memory');
+    assert.equal(installed.status, 'installed');
+    assert.equal(installed.entry.installKind, 'local');
+    assert.match(installed.entry.installedPath.replace(/\\/g, '/'), /\/memory\/engine$/);
+    assert.equal(JSON.stringify(readLock(f.home)).includes('私人记忆正文'), false, 'lockfile 不得包含私人记忆内容');
+
+    const myBeforeText = fs.readFileSync(myMcpFile, 'utf8');
+    const dry = syncProfiles(f.home, { host: 'my-agent', dryRun: true });
+    assert.equal(dry.results[0].changed, true);
+    assert.equal(fs.readFileSync(myMcpFile, 'utf8'), myBeforeText, 'dry-run 不写文件');
+
+    const mySync = syncProfiles(f.home, { host: 'my-agent' });
+    const myHost = mySync.results[0];
+    assert.ok(myHost.files.some((item) => item.changed && item.backup), '修改前必须备份旧配置');
+    const myMcp = JSON.parse(fs.readFileSync(myMcpFile, 'utf8'));
+    assert.ok(myMcp.memory, 'memory 应成为受管 MCP');
+    assert.equal(myMcp.memory.env.MEMORY_ROOT, privateData);
+    assert.equal(myMcp.memory.env.MEMORY_AGENT_ID, 'my-agent');
+    assert.equal(myMcp.memory.env.MEMORY_ACCESS_PROFILE, 'my-agent');
+    assert.equal(myMcp.memory.args[0].replace(/\\/g, '/').endsWith('/memory/engine/src/mcp-server.mjs'), true);
+    assert.ok(myMcp.custom, '非受管自定义 MCP 必须保留');
+
+    const piSync = syncProfiles(f.home, { host: 'pi' });
+    assert.ok(piSync.results[0].files.some((item) => item.changed && item.backup));
+    const piMcp = JSON.parse(fs.readFileSync(path.join(f.piDir, 'mcp.json'), 'utf8'));
+    assert.equal(piMcp.mcpServers.memory.env.MEMORY_ROOT, privateData);
+    assert.equal(piMcp.mcpServers.memory.env.MEMORY_AGENT_ID, 'pi');
+    assert.equal(piMcp.mcpServers.memory.env.MEMORY_ACCESS_PROFILE, 'pi');
+    assert.equal(piMcp.mcpServers.memory.exposure, 'direct');
+    assert.ok(piMcp.mcpServers.context7, '非受管 Pi MCP 保留');
+
+    // 私人数据没有因为 sync/install 被复制进 agent-config 仓库或 Host 配置目录
+    const homeFiles = fs.readdirSync(f.home, { recursive: true }).map(String);
+    assert.equal(homeFiles.some((name) => name.includes('secret-entry')), false);
+    const myDataFiles = fs.readdirSync(f.myAgent, { recursive: true }).map(String);
+    assert.equal(myDataFiles.some((name) => name.includes('secret-entry')), false);
+    assert.equal(fs.readFileSync(path.join(privateData, 'entries', 'secret-entry.md'), 'utf8').includes('私人记忆正文'), true);
+
+    // MEMORY_ROOT 指向 agent-config 仓库内部或 Memory 代码仓库内部 → 拒绝同步
+    process.env.MEMORY_ROOT = path.join(f.home, 'data', 'memory');
+    assert.throws(() => syncProfiles(f.home, { host: 'my-agent' }), /MEMORY_ROOT_INSIDE_REPO/);
+    process.env.MEMORY_ROOT = path.join(memoryRepo, 'engine', 'data');
+    assert.throws(() => syncProfiles(f.home, { host: 'my-agent' }), /MEMORY_ROOT_INSIDE_REPO/);
+  } finally {
+    if (prevRoot === undefined) delete process.env.MEMORY_ROOT;
+    else process.env.MEMORY_ROOT = prevRoot;
+    if (prevHome === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevHome;
+    if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
   }
 });
 

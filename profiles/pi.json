@@ -12,7 +12,8 @@
       "agent-browser",
       "machine-facts-mcp",
       "agent-search",
-      "github-mcp"
+      "github-mcp",
+      "memory"
     ],
     "skills": [
       "browser"
@@ -27,5 +28,9 @@
       "global-60-reporting-and-completion",
       "hosts-pi-00-host"
     ]
+  },
+  "vars": {
+    "MEMORY_AGENT_ID": "pi",
+    "MEMORY_ACCESS_PROFILE": "pi"
   }
 }

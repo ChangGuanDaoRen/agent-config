@@ -99,6 +99,21 @@
       "installKind": "local",
       "updatedAt": "2026-12-16T08:40:08.249Z"
     },
+    "mcp:memory": {
+      "assetId": "memory",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "${MEMORY_REPO_PATH}",
+        "subpath": "engine"
+      },
+      "installedPath": "../../my/memory/engine",
+      "commit": "7d13e76ba19583d1bc91925da445295858cd039d",
+      "contentHash": "ca7f88a82b80b733b39b5c489b384545cd45caba59633ff18580c166602c09b5",
+      "version": "0.2.0",
+      "installKind": "local",
+      "updatedAt": "2026-12-16T12:00:31.286Z"
+    },
     "rule:global-00-instruction-priority": {
       "assetId": "global-00-instruction-priority",
       "type": "rule",
@@ -108,11 +123,11 @@
         "subpath": "global/00-instruction-priority.md"
       },
       "installedPath": "../agent-rules/global/00-instruction-priority.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
-      "contentHash": "a29b859ec3672758a88c1349418d0b0d41126ebddf95a18038c948ee4e62a46b",
+      "commit": "481ab2bc584fac323b6053be2b3ae492483af2b7",
+      "contentHash": "7daed0163a61f52f63bb0a432ac990d43ad52f07a498bcff45b0fe25aa83de40",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:19.811Z"
+      "updatedAt": "2026-12-16T12:00:31.499Z"
     },
     "rule:global-10-authorization-and-data": {
       "assetId": "global-10-authorization-and-data",

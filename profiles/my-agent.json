@@ -15,7 +15,8 @@
       "machine-facts-mcp",
       "agent-browser",
       "email-mcp",
-      "agent-toolkit"
+      "agent-toolkit",
+      "memory"
     ],
     "skills": [
       "browser",
@@ -31,5 +32,9 @@
       "global-60-reporting-and-completion",
       "hosts-my-agent-00-host"
     ]
+  },
+  "vars": {
+    "MEMORY_AGENT_ID": "my-agent",
+    "MEMORY_ACCESS_PROFILE": "my-agent"
   }
 }

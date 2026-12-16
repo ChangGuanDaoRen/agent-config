@@ -87,6 +87,27 @@
       "entry": "src/mcp.mjs",
       "runtime": "node",
       "version": "0.3.0"
+    },
+    "memory": {
+      "type": "mcp",
+      "description": "跨 Agent 共享的用户级长期记忆与事件记忆服务（Memory Engine；Scope/身份/访问策略由启动环境注入）",
+      "source": {
+        "type": "local",
+        "path": "${MEMORY_REPO_PATH}",
+        "subpath": "engine"
+      },
+      "entry": "src/mcp-server.mjs",
+      "runtime": "node",
+      "env": {
+        "MEMORY_ROOT": "${MEMORY_ROOT}",
+        "MEMORY_AGENT_ID": "${MEMORY_AGENT_ID}",
+        "MEMORY_ACCESS_PROFILE": "${MEMORY_ACCESS_PROFILE}"
+      },
+      "pi": {
+        "exposure": "direct",
+        "timeout": 60
+      },
+      "version": "0.2.0"
     }
   }
 }

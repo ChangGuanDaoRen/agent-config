@@ -57,7 +57,12 @@ agent-config/
   - `MY_AGENT_HOME`：默认 `../my-agent`
   - `PI_AGENT_DIR`：默认 `~/.pi/agent`
   - `MY_KEY_DIR`：默认 `../my/key`
+  - `MEMORY_REPO_PATH`：Memory 引擎代码仓库（默认 `../../my/memory`；只锁定 `engine/` 子目录）
+  - `MEMORY_ROOT`：私人记忆数据目录（默认同上；不得指向 agent-config 仓库内部或 Memory 代码目录内部）
 - Manifest/Profile 只写占位符与相对路径，不写死机器绝对路径。默认变量展开成绝对路径后交给 Host 配置（例如 my-agent `data/mcp.json` 的 `command`/`args`）。
+- `memory` 也是受管 MCP 资产：Profile 通过 `vars.MEMORY_AGENT_ID` / `vars.MEMORY_ACCESS_PROFILE` 注入各 Host 可信身份与访问档位；同步只写路径模板和环境变量名，不复制、不提交任何私人记忆内容。
+- 迁移旧的手工 `memory` 条目：先 `sync --host <host> --dry-run` 对比旧配置与 `MEMORY_ROOT`，确认指向现有数据目录后再正式 sync；修改前自动备份旧配置。实际配置若仍使用人工 MCP 键名（与 Manifest id 不一致），dry-run 会显示将新增受管条目而保留旧非受管条目，需人工决定是否清理，不自动覆盖或重建空记忆库。
+- 本机目录约定：`../machine-facts` 实际对应 GitHub 仓库 `machine-facts-mcp`（本地目录名保留 `machine-facts`，Manifest、`MACHINE_ROOT`、README 一致使用该本地约定）。
 - `MY_KEY_DIR` 只用于拼出 `vault.json` 路径；agent-config 不读取凭据内容，也不把 token 写入 Manifest/Profile/Lockfile。
 
 ## Host 配置格式与 Adapter
