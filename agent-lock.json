@@ -38,10 +38,10 @@
       },
       "installedPath": "../agent-toolkit",
       "commit": "a0c4608f23b918dc7c1a4750b085bacf54c95600",
-      "contentHash": "c76ca79cca8f57518d44c7a65cae0e91262f82ba1d66c309098d82e403e67905",
+      "contentHash": "1c063b50ac9f259d10e3815fc99ead4d2a4fa070b757982647e32bc4d7aa5da9",
       "version": "0.3.0",
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:19.417Z"
+      "updatedAt": "2026-12-16T08:46:52.097Z"
     },
     "mcp:cloudflare-mcp": {
       "assetId": "cloudflare-mcp",
