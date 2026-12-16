@@ -49,7 +49,7 @@ export function loadProfile(home, host) {
 export function saveProfile(home, host, profile, { backup = true } = {}) {
   const file = profileFile(home, host);
   const normalized = validateProfile(profile, file, host);
-  if (backup) backupFile(file);
+  if (backup) backupFile(file, { backupDir: path.join(home, 'state', 'backups', 'profiles') });
   atomicWriteJson(file, { ...normalized, schemaVersion: 1 });
   return normalized;
 }

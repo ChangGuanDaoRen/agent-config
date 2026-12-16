@@ -1,7 +1,7 @@
 // Lockfile：记录已安装资产锁定的提交/内容哈希/安装路径，保证同步与启动不会无条件追最新版本。
 import path from 'node:path';
 import { ConfigError, assertConfig } from '../errors.mjs';
-import { atomicWriteJson, backupFile, readJsonStrict, relativeToHome, resolveFromHome } from '../util/fs.mjs';
+import { atomicWriteJson, backupFile, ensureDir, readJsonStrict, relativeToHome, resolveFromHome } from '../util/fs.mjs';
 import { assetKey } from '../manifests/load.mjs';
 
 export const LOCK_FILE = 'agent-lock.json';
@@ -26,7 +26,7 @@ export function readLock(home) {
 
 export function writeLock(home, lock, { backup = true } = {}) {
   const file = lockFile(home);
-  if (backup) backupFile(file);
+  if (backup) backupFile(file, { backupDir: path.join(home, 'state', 'backups', 'lockfile') });
   const sorted = {};
   for (const key of Object.keys(lock.assets ?? {}).sort()) sorted[key] = lock.assets[key];
   const next = { schemaVersion: 1, assets: sorted };
