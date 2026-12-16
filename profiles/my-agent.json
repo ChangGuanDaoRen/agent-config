@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "host": "my-agent",
+  "description": "my-agent Host：MCP 配置文件、Skills 禁用表与 Rules 禁用表由 agent-config 管理；运行时连接状态不写入本 Profile。",
+  "targets": {
+    "mcpConfig": "${MY_AGENT_HOME}/data/mcp.json",
+    "skillsConfig": "${MY_AGENT_HOME}/data/skills.json",
+    "rulesConfig": "${MY_AGENT_HOME}/data/rules.json"
+  },
+  "enable": {
+    "mcps": [
+      "cloudflare-mcp",
+      "github-mcp",
+      "agent-search",
+      "machine-facts-mcp",
+      "agent-browser",
+      "email-mcp",
+      "agent-toolkit"
+    ],
+    "skills": [
+      "browser",
+      "agent-toolkit"
+    ],
+    "rules": [
+      "global-00-instruction-priority",
+      "global-10-authorization-and-data",
+      "global-20-engineering-and-files",
+      "global-30-facts-and-verification",
+      "global-40-collaboration-memory-records",
+      "global-50-tools-external-content-security",
+      "global-60-reporting-and-completion",
+      "hosts-my-agent-00-host"
+    ]
+  }
+}

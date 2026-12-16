@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "agents": {
+    "host-my-agent": {
+      "type": "agent",
+      "host": "my-agent",
+      "description": "Agent Host（身份/会话/委员/Prompt Composer/MCP Manager；内置工具与运行时不归 agent-config）",
+      "source": {
+        "type": "local",
+        "path": "../my-agent"
+      }
+    },
+    "host-pi": {
+      "type": "agent",
+      "host": "pi",
+      "description": "Pi coding agent Host（使用 Skills/MCP；通过 Pi Adapter 同步）",
+      "source": {
+        "type": "local",
+        "path": "${PI_AGENT_DIR}"
+      }
+    },
+    "host-agent-toolkit": {
+      "type": "agent",
+      "host": "toolkit",
+      "description": "独立执行引擎（不使用 Skills/Rules Profile；外部 MCP 策略在工作区本地配置）",
+      "source": {
+        "type": "local",
+        "path": "../agent-toolkit"
+      }
+    }
+  }
+}

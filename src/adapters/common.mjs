@@ -1,0 +1,145 @@
+// Host Adapter 公共工具：路径变量解析、已安装资产校验、MCP 条目生成、受管文件安全写入。
+import fs from 'node:fs';
+import path from 'node:path';
+import { ConfigError, assertConfig } from '../errors.mjs';
+import { defaultVars, expandTemplate, resolveConfigPath } from '../config/paths.mjs';
+import { assetKey } from '../manifests/load.mjs';
+import { enabledIds, isEnabled } from '../profiles/load.mjs';
+import { getLockEntry, lockInstalledPath } from '../lockfile/lock.mjs';
+import { verifyLockedAsset } from '../installers/install.mjs';
+import { atomicWriteText, backupFile, copyPath, ensureDir, hashPath, stampNow, writeConfigJson } from '../util/fs.mjs';
+
+export function profileVars(home, profile) {
+  return { ...defaultVars(home), ...(profile.vars && typeof profile.vars === 'object' ? profile.vars : {}) };
+}
+
+export function targetPath(home, profile, targetName, { required = false } = {}) {
+  const raw = profile.targets?.[targetName];
+  if (typeof raw !== 'string' || raw.trim() === '') {
+    if (required) throw new ConfigError('PROFILE_TARGET_MISSING', `Host ${profile.host} 的 Profile 缺少 targets.${targetName}`);
+    return '';
+  }
+  return resolveConfigPath(raw, { home, vars: profileVars(home, profile) });
+}
+
+export function requireInstalled(ctx, asset) {
+  const entry = getLockEntry(ctx.home, asset);
+  if (!entry) throw new ConfigError('ASSET_NOT_INSTALLED', `${assetKey(asset)} 尚未安装，先运行 agent-config install ${asset.type}:${asset.id}`);
+  const check = verifyLockedAsset(ctx.home, asset, entry);
+  if (!check.ok) throw new ConfigError(check.code, check.message);
+  return { entry, installedPath: check.installed };
+}
+
+export function expandEnvMap(env, home, vars) {
+  const out = {};
+  for (const [key, value] of Object.entries(env ?? {})) {
+    if (typeof value !== 'string') throw new ConfigError('MANIFEST_BAD_ENV', `env.${key} 必须是字符串模板`);
+    out[key] = expandTemplate(value, vars);
+  }
+  return out;
+}
+
+export function runtimeCommand(asset) {
+  if (asset.runtime === 'command') {
+    assertConfig(typeof asset.command === 'string' && asset.command.trim() !== '', 'MANIFEST_BAD_COMMAND', `${assetKey(asset)} runtime=command 需要 command`);
+    return asset.command;
+  }
+  if (asset.runtime === 'python') return process.env.AGENT_CONFIG_PYTHON || 'python';
+  return process.execPath; // node：用当前运行 agent-config 的 Node，避免写死机器路径
+}
+
+export function mcpEntryForHost(asset, { home, vars, installedPath }) {
+  if ((asset.transport ?? 'stdio') === 'http') {
+    return { url: expandTemplate(asset.url, vars), transport: 'http' };
+  }
+  assertConfig(asset.entry, 'MANIFEST_MCP_NO_ENTRY', `${assetKey(asset)} 缺少 entry`);
+  const entryPath = path.resolve(installedPath, asset.entry);
+  if (!fs.existsSync(entryPath)) throw new ConfigError('ASSET_ENTRY_MISSING', `${assetKey(asset)} 入口不存在：${entryPath}`);
+  const args = [entryPath, ...(Array.isArray(asset.args) ? asset.args.map((item) => expandTemplate(String(item), vars)) : [])];
+  const env = expandEnvMap(asset.env, home, vars);
+  const entry = {
+    transport: 'stdio',
+    command: runtimeCommand(asset),
+    args,
+    ...(Object.keys(env).length > 0 ? { env } : {}),
+  };
+  const options = asset.options && typeof asset.options === 'object' ? asset.options : {};
+  if (asset.workspaceArg === true) entry.workspaceArg = true;
+  if (asset.timeoutMs) entry.timeoutMs = asset.timeoutMs;
+  if (asset.listTimeoutMs) entry.listTimeoutMs = asset.listTimeoutMs;
+  for (const [key, value] of Object.entries(options)) {
+    if (['transport', 'command', 'args', 'env'].includes(key)) continue;
+    entry[key] = value;
+  }
+  return entry;
+}
+
+export function ruleRelativePath(asset) {
+  const raw = String(asset.rulePath ?? asset.source?.subpath ?? '').replace(/\\/g, '/');
+  assertConfig(raw !== '' && !raw.startsWith('/') && !raw.split('/').some((part) => part === '..' || part === '.'), 'MANIFEST_RULE_PATH', `${assetKey(asset)} 规则路径不合法：${raw}`);
+  return raw;
+}
+
+export function ruleScope(asset) {
+  const scope = asset.ruleScope ?? 'global';
+  if (scope === 'host') return { scope: 'host', host: asset.host };
+  return { scope, host: '' };
+}
+
+export function writeHostConfig(file, next, { dryRun = false, backupDir = '' } = {}) {
+  return writeConfigJson(file, next, { dryRun, backupDir });
+}
+
+export function writeManagedFile(file, text, { dryRun = false, backupDir = '' } = {}) {
+  let previous = null;
+  try { previous = fs.readFileSync(file, 'utf8'); } catch { /* 新文件 */ }
+  const changed = previous !== text;
+  if (!changed || dryRun) return { changed, backup: '', written: false };
+  const backup = backupFile(file, { backupDir });
+  atomicWriteText(file, text);
+  return { changed, backup, written: true };
+}
+
+export function archivePath(target, archiveRoot, stamp = stampNow()) {
+  ensureDir(archiveRoot);
+  const dest = path.join(archiveRoot, stamp, path.basename(target));
+  ensureDir(path.dirname(dest));
+  return dest;
+}
+
+export function syncDirEntry({ sourceDir, targetDir, archiveRoot, dryRun, backupDir }) {
+  if (!fs.existsSync(sourceDir) || !fs.statSync(sourceDir).isDirectory()) throw new ConfigError('ASSET_DIR_MISSING', `技能/规则目录不存在：${sourceDir}`);
+  let same = false;
+  try { same = fs.existsSync(targetDir) && hashPath(sourceDir) === hashPath(targetDir); } catch { same = false; }
+  if (same) return { changed: false, backup: '', written: false };
+  if (dryRun) return { changed: true, backup: '', written: false };
+  ensureDir(path.dirname(targetDir));
+  const tmp = `${targetDir}.${process.pid}.${Date.now().toString(36)}.tmp`;
+  fs.rmSync(tmp, { recursive: true, force: true });
+  copyPath(sourceDir, tmp);
+  let backup = '';
+  if (fs.existsSync(targetDir)) {
+    backup = archivePath(targetDir, archiveRoot);
+    fs.renameSync(targetDir, backup);
+  }
+  fs.renameSync(tmp, targetDir);
+  return { changed: true, backup, written: true };
+}
+
+export function readManagedMarker(dir) {
+  const file = path.join(dir, '.agent-config-managed.json');
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return data && typeof data === 'object' ? data : { items: {} };
+  } catch {
+    return { items: {} };
+  }
+}
+
+export function writeManagedMarker(dir, marker, { dryRun = false } = {}) {
+  const file = path.join(dir, '.agent-config-managed.json');
+  return writeManagedFile(file, `${JSON.stringify({ schemaVersion: 1, ...marker }, null, 2)}\n`, { dryRun });
+}
+
+export { enabledIds, isEnabled, assetKey, lockInstalledPath };
+export { writeConfigJson };

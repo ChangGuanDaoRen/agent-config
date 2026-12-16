@@ -1,0 +1,156 @@
+// 资产 Manifest：mcps / skills / rules / agents 分开文件维护，描述资产来源与元数据，不存凭据。
+import path from 'node:path';
+import { ConfigError, assertConfig } from '../errors.mjs';
+import { readJsonStrict } from '../util/fs.mjs';
+
+export const MANIFEST_FILES = {
+  mcp: 'mcps.json',
+  skill: 'skills.json',
+  rule: 'rules.json',
+  agent: 'agents.json',
+};
+
+const ID_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/;
+const TYPE_PLURALS = { mcp: 'mcps', skill: 'skills', rule: 'rules', agent: 'agents' };
+const SECRET_KEY_RE = /^(?:token|password|passwd|secret|apikey|api_key|authorization|cookie|credential|privatekey|private_key)$/i;
+
+export function normalizeType(type) {
+  const key = String(type ?? '').trim().toLowerCase();
+  const map = {
+    mcp: 'mcp', mcps: 'mcp',
+    skill: 'skill', skills: 'skill',
+    rule: 'rule', rules: 'rule',
+    agent: 'agent', agents: 'agent',
+  };
+  return map[key] ?? '';
+}
+
+function scanSecrets(value, trail = '') {
+  const issues = [];
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => issues.push(...scanSecrets(item, `${trail}[${index}]`)));
+    return issues;
+  }
+  if (!value || typeof value !== 'object') return issues;
+  for (const [key, child] of Object.entries(value)) {
+    const nextTrail = trail ? `${trail}.${key}` : key;
+    if (SECRET_KEY_RE.test(key) && typeof child === 'string' && !/^\$\{[A-Za-z_][A-Za-z0-9_]*\}$/.test(child)) {
+      issues.push({ path: nextTrail, message: 'Manifest 禁止保存明文凭据/密钥，请改用环境变量占位符' });
+      continue;
+    }
+    if (child && typeof child === 'object') issues.push(...scanSecrets(child, nextTrail));
+  }
+  return issues;
+}
+
+function validateSource(source, id, file) {
+  assertConfig(source && typeof source === 'object', 'MANIFEST_BAD_SOURCE', `${file}:${id} 缺少 source`);
+  assertConfig(['local', 'git'].includes(source.type), 'MANIFEST_BAD_SOURCE', `${file}:${id} source.type 只能是 local 或 git`);
+  if (source.type === 'local') {
+    assertConfig(typeof source.path === 'string' && source.path.trim() !== '', 'MANIFEST_BAD_SOURCE', `${file}:${id} local source 需要 path`);
+  } else {
+    assertConfig(typeof source.url === 'string' && source.url.trim() !== '', 'MANIFEST_BAD_SOURCE', `${file}:${id} git source 需要 url`);
+  }
+  if (source.subpath !== undefined) assertConfig(typeof source.subpath === 'string', 'MANIFEST_BAD_SOURCE', `${file}:${id} source.subpath 必须是字符串`);
+  if (source.ref !== undefined) assertConfig(typeof source.ref === 'string' && source.ref !== '', 'MANIFEST_BAD_SOURCE', `${file}:${id} source.ref 必须是非空字符串`);
+}
+
+function validateAsset(type, id, asset, file) {
+  assertConfig(ID_RE.test(id), 'MANIFEST_BAD_ID', `${file}: 资产 id「${id}」不合法（小写字母/数字/._-）`);
+  assertConfig(asset && typeof asset === 'object' && !Array.isArray(asset), 'MANIFEST_BAD_ASSET', `${file}:${id} 不是对象`);
+  assertConfig(asset.type === type, 'MANIFEST_TYPE_MISMATCH', `${file}:${id} 的 type 应为 ${type}`);
+  assertConfig(typeof asset.description === 'string' && asset.description.trim() !== '', 'MANIFEST_NO_DESCRIPTION', `${file}:${id} 缺少 description`);
+  validateSource(asset.source, id, file);
+  if (asset.version !== undefined) assertConfig(typeof asset.version === 'string' && asset.version.trim() !== '', 'MANIFEST_BAD_VERSION', `${file}:${id} version 必须是非空字符串`);
+  if (type === 'mcp') {
+    assertConfig(['stdio', 'http'].includes(asset.transport ?? 'stdio'), 'MANIFEST_BAD_TRANSPORT', `${file}:${id} transport 只能是 stdio 或 http`);
+    if ((asset.transport ?? 'stdio') === 'stdio') {
+      assertConfig(typeof asset.entry === 'string' && asset.entry.trim() !== '', 'MANIFEST_MCP_NO_ENTRY', `${file}:${id} stdio MCP 缺少 entry`);
+      assertConfig(['node', 'python', 'command'].includes(asset.runtime ?? 'node'), 'MANIFEST_BAD_RUNTIME', `${file}:${id} runtime 只能是 node/python/command`);
+    } else {
+      assertConfig(typeof asset.url === 'string' && asset.url.trim() !== '', 'MANIFEST_MCP_NO_URL', `${file}:${id} http MCP 缺少 url`);
+    }
+  }
+  if (type === 'skill') {
+    if (asset.source.type === 'local') {
+      assertConfig(typeof asset.source.subpath === 'string' && asset.source.subpath.trim() !== '', 'MANIFEST_SKILL_NO_SUBPATH', `${file}:${id} 本地 Skill 资产必须用 source.subpath 指向具体技能目录`);
+    } else if (asset.source.subpath !== undefined) {
+      assertConfig(typeof asset.source.subpath === 'string' && asset.source.subpath.trim() !== '', 'MANIFEST_SKILL_NO_SUBPATH', `${file}:${id} source.subpath 不能为空`);
+    }
+  }
+  if (type === 'rule') {
+    const scope = asset.ruleScope ?? 'global';
+    assertConfig(['global', 'host', 'project'].includes(scope), 'MANIFEST_RULE_SCOPE', `${file}:${id} ruleScope 只能是 global/host/project`);
+    if (scope === 'host') assertConfig(typeof asset.host === 'string' && asset.host.trim() !== '', 'MANIFEST_RULE_HOST', `${file}:${id} host rule 需要 host`);
+    assertConfig(typeof (asset.rulePath ?? asset.source.subpath) === 'string', 'MANIFEST_RULE_PATH', `${file}:${id} host rule 需要 rulePath/source.subpath`);
+  }
+  if (type === 'agent') {
+    assertConfig(typeof asset.host === 'string' && asset.host.trim() !== '', 'MANIFEST_AGENT_HOST', `${file}:${id} agent 资产需要 host`);
+  }
+  const secrets = scanSecrets(asset, `${file}:${id}`);
+  if (secrets.length > 0) throw new ConfigError('MANIFEST_SECRET_INLINE', `${file}:${id} ${secrets[0].path}: ${secrets[0].message}`);
+}
+
+export function loadManifestFile(home, type, { optional = true } = {}) {
+  const file = path.join(home, 'manifest', MANIFEST_FILES[type]);
+  const parsed = readJsonStrict(file, { optional });
+  if (parsed === null) return { schemaVersion: 1, assets: {} };
+  assertConfig(parsed && typeof parsed === 'object' && !Array.isArray(parsed), 'MANIFEST_INVALID', `${file} 顶层必须是对象`);
+  if (parsed.schemaVersion !== undefined) assertConfig(parsed.schemaVersion === 1, 'MANIFEST_VERSION_UNSUPPORTED', `${file} schemaVersion 只支持 1`);
+  const raw = type === 'agent' ? (parsed.agents ?? parsed.assets ?? {}) : (parsed.assets ?? {});
+  assertConfig(raw && typeof raw === 'object' && !Array.isArray(raw), 'MANIFEST_INVALID', `${file} 缺少 assets 对象`);
+  const assets = {};
+  for (const [id, asset] of Object.entries(raw)) {
+    const normalized = { ...asset, id, type };
+    validateAsset(type, id, normalized, MANIFEST_FILES[type]);
+    assets[id] = normalized;
+  }
+  return { schemaVersion: parsed.schemaVersion ?? 1, file: MANIFEST_FILES[type], assets };
+}
+
+/** 载入全部 Manifest，返回按资产类型分组的表与扁平索引；重复 id 跨类型也拒绝，避免 CLI 歧义。 */
+export function loadManifests(home) {
+  const manifests = { mcp: null, skill: null, rule: null, agent: null };
+  const byId = new Map();
+  const errors = [];
+  for (const type of Object.keys(MANIFEST_FILES)) {
+    try {
+      manifests[type] = loadManifestFile(home, type);
+      for (const [id, asset] of Object.entries(manifests[type].assets)) {
+        // 不同类型允许同名（例如 MCP agent-toolkit 与 Skill agent-toolkit）；CLI 用 type:id 消除歧义。
+        const composite = `${type}:${id}`;
+        if (byId.has(composite)) errors.push({ code: 'MANIFEST_DUPLICATE_ID', id: composite, message: `资产键重复：${composite}` });
+        else byId.set(composite, asset);
+        if (!byId.has(id)) byId.set(id, asset);
+      }
+    } catch (error) {
+      errors.push({ code: error?.code ?? 'MANIFEST_INVALID', message: String(error?.message ?? error) });
+      manifests[type] = { schemaVersion: 1, file: MANIFEST_FILES[type], assets: {} };
+    }
+  }
+  return { home, manifests, byId, errors };
+}
+
+export function assetKey(asset) {
+  return `${asset.type}:${asset.id}`;
+}
+
+export function findAsset(manifests, key) {
+  const text = String(key ?? '').trim();
+  const colon = text.indexOf(':');
+  if (colon > 0) {
+    const type = normalizeType(text.slice(0, colon));
+    const id = text.slice(colon + 1);
+    const asset = manifests.manifests?.[type]?.assets?.[id] ?? manifests[type]?.assets?.[id];
+    if (asset) return asset;
+    throw new ConfigError('ASSET_UNKNOWN', `资产不存在：${text}`);
+  }
+  const candidates = [];
+  for (const type of Object.keys(MANIFEST_FILES)) {
+    const holder = manifests.manifests?.[type]?.assets ?? manifests[type]?.assets ?? {};
+    if (holder[text]) candidates.push(holder[text]);
+  }
+  if (candidates.length === 1) return candidates[0];
+  if (candidates.length === 0) throw new ConfigError('ASSET_UNKNOWN', `资产不存在：${text}`);
+  throw new ConfigError('ASSET_AMBIGUOUS', `资产 id 在多种类型下存在：${text}（请用 mcp:${text} 形式）`);
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "global-00-instruction-priority": {
+      "type": "rule",
+      "description": "全局规则：00-instruction-priority",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/00-instruction-priority.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/00-instruction-priority.md"
+    },
+    "global-10-authorization-and-data": {
+      "type": "rule",
+      "description": "全局规则：10-authorization-and-data",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/10-authorization-and-data.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/10-authorization-and-data.md"
+    },
+    "global-20-engineering-and-files": {
+      "type": "rule",
+      "description": "全局规则：20-engineering-and-files",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/20-engineering-and-files.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/20-engineering-and-files.md"
+    },
+    "global-30-facts-and-verification": {
+      "type": "rule",
+      "description": "全局规则：30-facts-and-verification",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/30-facts-and-verification.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/30-facts-and-verification.md"
+    },
+    "global-40-collaboration-memory-records": {
+      "type": "rule",
+      "description": "全局规则：40-collaboration-memory-records",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/40-collaboration-memory-records.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/40-collaboration-memory-records.md"
+    },
+    "global-50-tools-external-content-security": {
+      "type": "rule",
+      "description": "全局规则：50-tools-external-content-security",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/50-tools-external-content-security.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/50-tools-external-content-security.md"
+    },
+    "global-60-reporting-and-completion": {
+      "type": "rule",
+      "description": "全局规则：60-reporting-and-completion",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/60-reporting-and-completion.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/60-reporting-and-completion.md"
+    },
+    "hosts-my-agent-00-host": {
+      "type": "rule",
+      "description": "Host my-agent规则：00-host",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/my-agent/00-host.md"
+      },
+      "ruleScope": "host",
+      "host": "my-agent",
+      "rulePath": "hosts/my-agent/00-host.md"
+    },
+    "hosts-pi-00-host": {
+      "type": "rule",
+      "description": "Host pi规则：00-host",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/pi/00-host.md"
+      },
+      "ruleScope": "host",
+      "host": "pi",
+      "rulePath": "hosts/pi/00-host.md"
+    },
+    "hosts-toolkit-00-host": {
+      "type": "rule",
+      "description": "Host toolkit规则：00-host",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/toolkit/00-host.md"
+      },
+      "ruleScope": "host",
+      "host": "toolkit",
+      "rulePath": "hosts/toolkit/00-host.md"
+    }
+  }
+}

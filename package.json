@@ -1,0 +1,14 @@
+{
+  "name": "agent-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "本地资产与配置管理：MCP / Skills / Rules / Agent 清单、Profile 启用关系、安装锁定与 Host 适配同步（不是 Agent Host，也不是 Runtime Manager）",
+  "bin": {
+    "agent-config": "src/cli/main.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/agent-config.test.mjs",
+    "doctor": "node src/cli/main.mjs doctor"
+  }
+}

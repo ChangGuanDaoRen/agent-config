@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "browser": {
+      "type": "skill",
+      "description": "受控 Chrome 浏览、登录态页面读取、标签页与下载操作",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/browser"
+      }
+    },
+    "agent-toolkit": {
+      "type": "skill",
+      "description": "使用 agent-toolkit 执行多步能力与 Workflow（查合同、预检、运行、验收）",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/agent-toolkit"
+      }
+    }
+  }
+}

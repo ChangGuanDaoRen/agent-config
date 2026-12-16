@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "host": "toolkit",
+  "description": "agent-toolkit 执行引擎不需要 Skills/Rules 资产 Profile。",
+  "targets": {},
+  "enable": {
+    "mcps": [],
+    "skills": [],
+    "rules": []
+  },
+  "notes": "agent-toolkit 的能力与 Workflow 来自代码与工作区，不使用 Skills/Rules 资产 Profile；外部 MCP 的信任/审批/幂等/暴露级别必须在工作区 mcp-servers.json 本地显式配置，agent-config 不自动生成也不放宽策略。"
+}

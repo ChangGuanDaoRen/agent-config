@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "cloudflare-mcp": {
+      "type": "mcp",
+      "description": "Cloudflare API 服务（DNS/Worker/R2/Pages/KV 等；默认只读，写操作需显式开关）",
+      "source": {
+        "type": "local",
+        "path": "../cloudflare-mcp"
+      },
+      "entry": "src/server.mjs",
+      "runtime": "node",
+      "env": {
+        "CLOUDFLARE_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
+      },
+      "version": "0.1.0"
+    },
+    "github-mcp": {
+      "type": "mcp",
+      "description": "GitHub REST 服务（读写工具、默认只读、三态写结果与取消语义；token 从 vault 现读）",
+      "source": {
+        "type": "local",
+        "path": "../github-mcp"
+      },
+      "entry": "src/server.mjs",
+      "runtime": "node",
+      "env": {
+        "GITHUB_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
+      },
+      "version": "0.2.0"
+    },
+    "agent-search": {
+      "type": "mcp",
+      "description": "只读公网搜索与正文抓取（360/Bing/DDG，不执行页面脚本、无登录态）",
+      "source": {
+        "type": "local",
+        "path": "../agent-search"
+      },
+      "entry": "server.mjs",
+      "runtime": "node",
+      "version": "1.1.0"
+    },
+    "machine-facts-mcp": {
+      "type": "mcp",
+      "description": "本机事实库（分节查询/追加/复核/锁/doctor；v2 不再管理 Rules）",
+      "source": {
+        "type": "local",
+        "path": "../machine-facts"
+      },
+      "entry": "server.mjs",
+      "runtime": "node",
+      "env": {
+        "MACHINE_ROOT": "${AGENT_CONFIG_HOME}/../machine-facts"
+      },
+      "version": "2.0.0"
+    },
+    "agent-browser": {
+      "type": "mcp",
+      "description": "受控 Chrome/CDP 浏览器 MCP（每 agent 一页、标签页归属、下载校验与暂存交付）",
+      "source": {
+        "type": "local",
+        "path": "../agent-browser"
+      },
+      "entry": "mcp_server.py",
+      "runtime": "python"
+    },
+    "email-mcp": {
+      "type": "mcp",
+      "description": "邮箱 MCP（IMAP/SMTP，默认只读，发送结果不确定语义；密码只存 vault）",
+      "source": {
+        "type": "local",
+        "path": "../email-mcp"
+      },
+      "entry": "server.py",
+      "runtime": "python",
+      "env": {
+        "EMAIL_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
+      }
+    },
+    "agent-toolkit": {
+      "type": "mcp",
+      "description": "独立执行引擎（统一 Capability / Provider / Approval / Workflow / Worker；按工作区启动）",
+      "source": {
+        "type": "local",
+        "path": "../agent-toolkit"
+      },
+      "entry": "src/mcp.mjs",
+      "runtime": "node",
+      "version": "0.3.0"
+    }
+  }
+}

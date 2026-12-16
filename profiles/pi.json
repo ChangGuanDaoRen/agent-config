@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "host": "pi",
+  "description": "Pi Host：MCP 服务写入 ~/.pi/agent/mcp.json，启用技能复制到 ~/.pi/agent/skills，启用规则写入 ~/.pi/agent/rules（global + hosts/pi）。",
+  "targets": {
+    "mcpConfig": "${PI_AGENT_DIR}/mcp.json",
+    "skillsDir": "${PI_AGENT_DIR}/skills",
+    "rulesDir": "${PI_AGENT_DIR}/rules"
+  },
+  "enable": {
+    "mcps": [
+      "agent-browser",
+      "machine-facts-mcp",
+      "agent-search",
+      "github-mcp"
+    ],
+    "skills": [
+      "browser"
+    ],
+    "rules": [
+      "global-00-instruction-priority",
+      "global-10-authorization-and-data",
+      "global-20-engineering-and-files",
+      "global-30-facts-and-verification",
+      "global-40-collaboration-memory-records",
+      "global-50-tools-external-content-security",
+      "global-60-reporting-and-completion",
+      "hosts-pi-00-host"
+    ]
+  }
+}
