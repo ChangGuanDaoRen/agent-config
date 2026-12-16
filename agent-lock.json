@@ -123,11 +123,11 @@
         "subpath": "global/00-instruction-priority.md"
       },
       "installedPath": "../agent-rules/global/00-instruction-priority.md",
-      "commit": "481ab2bc584fac323b6053be2b3ae492483af2b7",
-      "contentHash": "7daed0163a61f52f63bb0a432ac990d43ad52f07a498bcff45b0fe25aa83de40",
+      "commit": "aaf23b3c43f0eba283e2e5fc5df29c59a99dd673",
+      "contentHash": "df8ed5d2423677c74f5363d2842217b2f428d05678ae89f12a074e646bd8b968",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T12:00:31.499Z"
+      "updatedAt": "2026-12-16T12:16:57.597Z"
     },
     "rule:global-10-authorization-and-data": {
       "assetId": "global-10-authorization-and-data",
