@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "mcp:agent-browser": {
+      "assetId": "agent-browser",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../agent-browser"
+      },
+      "installedPath": "../agent-browser",
+      "commit": "eb1f0e4b8d3ac37dbae290938f0c66c11b3f6aa9",
+      "contentHash": "3c9cebf82a42facc13debbd08232dffb22ba111256cc7bc9594fffd3b141ef4a",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:13.950Z"
+    },
+    "mcp:agent-search": {
+      "assetId": "agent-search",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../agent-search"
+      },
+      "installedPath": "../agent-search",
+      "commit": "e13aa8b491391023fc14b7486c410a1da3bdb722",
+      "contentHash": "34055936b9ff02326df96f08a6d3547e9cca76823b326cce659073cf3b39afc4",
+      "version": "1.1.0",
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:40:07.982Z"
+    },
+    "mcp:agent-toolkit": {
+      "assetId": "agent-toolkit",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../agent-toolkit"
+      },
+      "installedPath": "../agent-toolkit",
+      "commit": "a0c4608f23b918dc7c1a4750b085bacf54c95600",
+      "contentHash": "c76ca79cca8f57518d44c7a65cae0e91262f82ba1d66c309098d82e403e67905",
+      "version": "0.3.0",
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:19.417Z"
+    },
+    "mcp:cloudflare-mcp": {
+      "assetId": "cloudflare-mcp",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../cloudflare-mcp"
+      },
+      "installedPath": "../cloudflare-mcp",
+      "commit": "3fd4e41e00be7679ae0bad7fafbecf6672a884b0",
+      "contentHash": "d1d684beac2686318666ddbabe94212c8cfdbdb90497b37d44735c1c81e583b0",
+      "version": "0.1.0",
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:40:07.530Z"
+    },
+    "mcp:email-mcp": {
+      "assetId": "email-mcp",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../email-mcp"
+      },
+      "installedPath": "../email-mcp",
+      "commit": "78821b72f881835a23cf39f31009c648bd612f2c",
+      "contentHash": "81644e06902833a802c42ef4f433a807cf2e1ef5a77277dd740e9e1d7ff488cf",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:14.456Z"
+    },
+    "mcp:github-mcp": {
+      "assetId": "github-mcp",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../github-mcp"
+      },
+      "installedPath": "../github-mcp",
+      "commit": "d830b55442c15e9fcf3346ca46f24d8cfda5cac3",
+      "contentHash": "a617d07c511a0064028b8837205fb5f2bc5f3bda21e64f99f7e6e19464c84054",
+      "version": "0.2.0",
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:40:07.770Z"
+    },
+    "mcp:machine-facts-mcp": {
+      "assetId": "machine-facts-mcp",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../machine-facts"
+      },
+      "installedPath": "../machine-facts",
+      "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
+      "contentHash": "1d5087cf96b54cf9351bce6535c8876a9df5793faacc03f177276926eced385a",
+      "version": "2.0.0",
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:40:08.249Z"
+    },
+    "rule:global-00-instruction-priority": {
+      "assetId": "global-00-instruction-priority",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/00-instruction-priority.md"
+      },
+      "installedPath": "../agent-rules/global/00-instruction-priority.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "a29b859ec3672758a88c1349418d0b0d41126ebddf95a18038c948ee4e62a46b",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:19.811Z"
+    },
+    "rule:global-10-authorization-and-data": {
+      "assetId": "global-10-authorization-and-data",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/10-authorization-and-data.md"
+      },
+      "installedPath": "../agent-rules/global/10-authorization-and-data.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "0145ba215e64838f187fbcce061bccb4282cfe6c93b6aef2e58f83b5ccd5ba03",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:19.905Z"
+    },
+    "rule:global-20-engineering-and-files": {
+      "assetId": "global-20-engineering-and-files",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/20-engineering-and-files.md"
+      },
+      "installedPath": "../agent-rules/global/20-engineering-and-files.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "46179ad7874985e9d2353d6a3fa891eece138df08fa4e9c0cf67fde1548c4c91",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:19.993Z"
+    },
+    "rule:global-30-facts-and-verification": {
+      "assetId": "global-30-facts-and-verification",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/30-facts-and-verification.md"
+      },
+      "installedPath": "../agent-rules/global/30-facts-and-verification.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "39e674d0ecbb91fb43a65fefc73d3aea15ebbcbce4ba7689e12d3d4f9621a4ad",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.087Z"
+    },
+    "rule:global-40-collaboration-memory-records": {
+      "assetId": "global-40-collaboration-memory-records",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/40-collaboration-memory-records.md"
+      },
+      "installedPath": "../agent-rules/global/40-collaboration-memory-records.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "6820f5c9d3fdfa8f140bda60599c535007da0d057eafa14d3f42c710077fe987",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.171Z"
+    },
+    "rule:global-50-tools-external-content-security": {
+      "assetId": "global-50-tools-external-content-security",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/50-tools-external-content-security.md"
+      },
+      "installedPath": "../agent-rules/global/50-tools-external-content-security.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "9e91bf9506e59954b4334b1406b49076baa399aa0d8fcf88fddf08680adefe6b",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.264Z"
+    },
+    "rule:global-60-reporting-and-completion": {
+      "assetId": "global-60-reporting-and-completion",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/60-reporting-and-completion.md"
+      },
+      "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "2a2a407fc6b2fa978410fd493428c4033c54cc7cd9dfd06bef0dfab2385e2572",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.386Z"
+    },
+    "rule:hosts-my-agent-00-host": {
+      "assetId": "hosts-my-agent-00-host",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/my-agent/00-host.md"
+      },
+      "installedPath": "../agent-rules/hosts/my-agent/00-host.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "7ac35717b467492012e6767237eed38ea7509b92d4e41e319e1ab438805492ab",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.548Z"
+    },
+    "rule:hosts-pi-00-host": {
+      "assetId": "hosts-pi-00-host",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/pi/00-host.md"
+      },
+      "installedPath": "../agent-rules/hosts/pi/00-host.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "f75c0e6f644b5c8abf40479474100e4fc4180c2e0cc732cfbd270b44f97b4c56",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.654Z"
+    },
+    "rule:hosts-toolkit-00-host": {
+      "assetId": "hosts-toolkit-00-host",
+      "type": "rule",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/toolkit/00-host.md"
+      },
+      "installedPath": "../agent-rules/hosts/toolkit/00-host.md",
+      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "contentHash": "e718ae73bd03131479dedc5401e2245bdcef3ef98c962c15e76159c94714a613",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:20.750Z"
+    },
+    "skill:agent-toolkit": {
+      "assetId": "agent-toolkit",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/agent-toolkit"
+      },
+      "installedPath": "../agent-skills/skills/agent-toolkit",
+      "commit": "8fe6bdaf1678f3491cf19da26add260df5611c56",
+      "contentHash": "a1b4c744ab1c36a7ca3c493a5b30fe757d33040343e936713bf3d2fa6b59da21",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:19.715Z"
+    },
+    "skill:browser": {
+      "assetId": "browser",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/browser"
+      },
+      "installedPath": "../agent-skills/skills/browser",
+      "commit": "8fe6bdaf1678f3491cf19da26add260df5611c56",
+      "contentHash": "857ac7333c89676b13db744f45acdb7326bd69df5f9783c73c692165fd8e7ba5",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-16T08:41:19.544Z"
+    }
+  }
+}
