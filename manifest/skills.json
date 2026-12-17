@@ -19,40 +19,13 @@
         "subpath": "skills/agent-toolkit"
       }
     },
-    "docx": {
+    "office": {
       "type": "skill",
-      "description": "Word 文档（.docx/.dotx）创建、读取、编辑、批注与修订处理",
+      "description": "统一处理 Word / Excel / PowerPoint / PDF 文档：创建、读取、编辑、校验、转换、表单与 OCR",
       "source": {
         "type": "local",
         "path": "../agent-skills",
-        "subpath": "skills/docx"
-      }
-    },
-    "xlsx": {
-      "type": "skill",
-      "description": "电子表格（.xlsx/.xlsm/.csv）创建、读写、公式重算与格式化",
-      "source": {
-        "type": "local",
-        "path": "../agent-skills",
-        "subpath": "skills/xlsx"
-      }
-    },
-    "pptx": {
-      "type": "skill",
-      "description": "演示文稿（.pptx/.potx）创建、读取、编辑、模板与渲染检查",
-      "source": {
-        "type": "local",
-        "path": "../agent-skills",
-        "subpath": "skills/pptx"
-      }
-    },
-    "pdf": {
-      "type": "skill",
-      "description": "PDF 文本/表格提取、合并拆分、表单填写、生成与水印",
-      "source": {
-        "type": "local",
-        "path": "../agent-skills",
-        "subpath": "skills/pdf"
+        "subpath": "skills/office"
       }
     }
   }

@@ -21,10 +21,7 @@
     "skills": [
       "browser",
       "agent-toolkit",
-      "docx",
-      "xlsx",
-      "pptx",
-      "pdf"
+      "office"
     ],
     "rules": [
       "global-00-instruction-priority",

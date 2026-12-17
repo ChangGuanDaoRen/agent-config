@@ -294,65 +294,20 @@
       "installKind": "local",
       "updatedAt": "2026-12-16T08:41:19.544Z"
     },
-    "skill:docx": {
-      "assetId": "docx",
+    "skill:office": {
+      "assetId": "office",
       "type": "skill",
       "source": {
         "type": "local",
         "path": "../agent-skills",
-        "subpath": "skills/docx"
+        "subpath": "skills/office"
       },
-      "installedPath": "../agent-skills/skills/docx",
-      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
-      "contentHash": "9aaa53c790c67edac64b8aeae56a82122b863e617863c50f059f23b71b772f56",
+      "installedPath": "../agent-skills/skills/office",
+      "commit": "f52990286c51adce766c1daaf7283176584130ed",
+      "contentHash": "36800280fbae369d344bef6b103b779a477df5fccd464aa718ed90a524e1925e",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-17T03:09:33.463Z"
-    },
-    "skill:pdf": {
-      "assetId": "pdf",
-      "type": "skill",
-      "source": {
-        "type": "local",
-        "path": "../agent-skills",
-        "subpath": "skills/pdf"
-      },
-      "installedPath": "../agent-skills/skills/pdf",
-      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
-      "contentHash": "790e59ca0d39680a70f10e72ca73c320fd739036cb1611baee4377d54cccab51",
-      "version": null,
-      "installKind": "local",
-      "updatedAt": "2026-12-17T03:09:34.377Z"
-    },
-    "skill:pptx": {
-      "assetId": "pptx",
-      "type": "skill",
-      "source": {
-        "type": "local",
-        "path": "../agent-skills",
-        "subpath": "skills/pptx"
-      },
-      "installedPath": "../agent-skills/skills/pptx",
-      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
-      "contentHash": "69d6005e584a70316a625417b5187d628d0e53dafaeef40acbd2dc6c010fa7da",
-      "version": null,
-      "installKind": "local",
-      "updatedAt": "2026-12-17T03:09:34.071Z"
-    },
-    "skill:xlsx": {
-      "assetId": "xlsx",
-      "type": "skill",
-      "source": {
-        "type": "local",
-        "path": "../agent-skills",
-        "subpath": "skills/xlsx"
-      },
-      "installedPath": "../agent-skills/skills/xlsx",
-      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
-      "contentHash": "d8c91984a9e394b3c95a62e0cdfc92ba14eb5b9fef704cce92b19a2fb4a4a2da",
-      "version": null,
-      "installKind": "local",
-      "updatedAt": "2026-12-17T03:09:33.779Z"
+      "updatedAt": "2026-12-17T06:59:20.117Z"
     }
   }
 }
