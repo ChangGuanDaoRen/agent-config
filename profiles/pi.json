@@ -16,7 +16,11 @@
       "memory"
     ],
     "skills": [
-      "browser"
+      "browser",
+      "docx",
+      "xlsx",
+      "pptx",
+      "pdf"
     ],
     "rules": [
       "global-00-instruction-priority",
