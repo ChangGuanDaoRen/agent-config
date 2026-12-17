@@ -10,10 +10,10 @@
       },
       "installedPath": "../agent-browser",
       "commit": "eb1f0e4b8d3ac37dbae290938f0c66c11b3f6aa9",
-      "contentHash": "3c9cebf82a42facc13debbd08232dffb22ba111256cc7bc9594fffd3b141ef4a",
+      "contentHash": "b665ce365c9c9e4028522c3bfbb9a221a02201d8e80796f52d79907a1d2a29f7",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:13.950Z"
+      "updatedAt": "2026-12-17T03:00:46.682Z"
     },
     "mcp:agent-search": {
       "assetId": "agent-search",
@@ -37,11 +37,11 @@
         "path": "../agent-toolkit"
       },
       "installedPath": "../agent-toolkit",
-      "commit": "a0c4608f23b918dc7c1a4750b085bacf54c95600",
-      "contentHash": "1c063b50ac9f259d10e3815fc99ead4d2a4fa070b757982647e32bc4d7aa5da9",
+      "commit": "60798d3dee67e79adf98e2ba6e8c250f859dc060",
+      "contentHash": "a793abfe30ac78a482bb352f902d62e5664a7456d0a89d7b2b1952d2c2cceace",
       "version": "0.3.0",
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:46:52.097Z"
+      "updatedAt": "2026-12-17T03:00:47.467Z"
     },
     "mcp:cloudflare-mcp": {
       "assetId": "cloudflare-mcp",
@@ -108,11 +108,11 @@
         "subpath": "engine"
       },
       "installedPath": "../../my/memory/engine",
-      "commit": "7d13e76ba19583d1bc91925da445295858cd039d",
-      "contentHash": "ca7f88a82b80b733b39b5c489b384545cd45caba59633ff18580c166602c09b5",
+      "commit": "45ba5c61126e453127bfab20eeb2f70010eac09b",
+      "contentHash": "2829753bcd934162d5fc4f53d8f4f97ccf37c320a0fa1fa5e133f1f62c197ebb",
       "version": "0.2.0",
       "installKind": "local",
-      "updatedAt": "2026-12-16T12:00:31.286Z"
+      "updatedAt": "2026-12-17T03:00:47.754Z"
     },
     "rule:global-00-instruction-priority": {
       "assetId": "global-00-instruction-priority",
@@ -293,6 +293,66 @@
       "version": null,
       "installKind": "local",
       "updatedAt": "2026-12-16T08:41:19.544Z"
+    },
+    "skill:docx": {
+      "assetId": "docx",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/docx"
+      },
+      "installedPath": "../agent-skills/skills/docx",
+      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
+      "contentHash": "9aaa53c790c67edac64b8aeae56a82122b863e617863c50f059f23b71b772f56",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-17T03:09:33.463Z"
+    },
+    "skill:pdf": {
+      "assetId": "pdf",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/pdf"
+      },
+      "installedPath": "../agent-skills/skills/pdf",
+      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
+      "contentHash": "790e59ca0d39680a70f10e72ca73c320fd739036cb1611baee4377d54cccab51",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-17T03:09:34.377Z"
+    },
+    "skill:pptx": {
+      "assetId": "pptx",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/pptx"
+      },
+      "installedPath": "../agent-skills/skills/pptx",
+      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
+      "contentHash": "69d6005e584a70316a625417b5187d628d0e53dafaeef40acbd2dc6c010fa7da",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-17T03:09:34.071Z"
+    },
+    "skill:xlsx": {
+      "assetId": "xlsx",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/xlsx"
+      },
+      "installedPath": "../agent-skills/skills/xlsx",
+      "commit": "08cdf1332f7779065c75eb9a1614e110e4601684",
+      "contentHash": "d8c91984a9e394b3c95a62e0cdfc92ba14eb5b9fef704cce92b19a2fb4a4a2da",
+      "version": null,
+      "installKind": "local",
+      "updatedAt": "2026-12-17T03:09:33.779Z"
     }
   }
 }
