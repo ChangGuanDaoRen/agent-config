@@ -118,6 +118,23 @@ export function hashPath(target) {
   return hash.digest('hex');
 }
 
+/** 每个文件的 SHA-256 映射（相对路径 → 哈希；符号链接记 symlink:目标）：供更新预览做文件级 diff。 */
+export function listFileHashes(target) {
+  const full = path.resolve(target);
+  const out = {};
+  let stat;
+  try { stat = fs.lstatSync(full); } catch { return out; }
+  if (stat.isFile()) {
+    out[''] = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
+    return out;
+  }
+  for (const item of collectFiles(full)) {
+    if (item.type === 'symlink') out[item.rel.split(path.sep).join('/')] = `symlink:${item.target}`;
+    else if (item.type === 'file') out[item.rel.split(path.sep).join('/')] = crypto.createHash('sha256').update(fs.readFileSync(item.full)).digest('hex');
+  }
+  return out;
+}
+
 /** 复制文件/目录到目标；拒绝符号链接逃逸（只复制内容，不保留链接）。 */
 export function copyPath(source, dest) {
   const src = path.resolve(source);

@@ -10,6 +10,13 @@ export const MANIFEST_FILES = {
   agent: 'agents.json',
 };
 
+// 统一外部能力模型的字段枚举（Source / Asset / Adapter / Mount / Load Policy / Execution Model 分开表达）。
+export const ADAPTERS = ['mcp-stdio', 'mcp-http', 'filesystem', 'git', 'cli', 'http', 'a2a', 'acp', 'hook', 'context-provider', 'toolkit-workflow', 'host'];
+export const LOAD_POLICIES = ['always', 'metadata-only', 'on-demand', 'task-match', 'explicit', 'lifecycle'];
+export const EXECUTION_MODELS = ['prompt-inject', 'file-read', 'mcp-tool', 'http', 'cli', 'context-retrieval', 'lifecycle-hook', 'external-agent', 'toolkit-workflow'];
+export const SCOPES = ['global', 'host', 'member', 'project', 'workspace', 'task', 'session'];
+export const TRUST_LEVELS = ['trusted', 'verified', 'unverified', 'external'];
+
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const TYPE_PLURALS = { mcp: 'mcps', skill: 'skills', rule: 'rules', agent: 'agents' };
 const SECRET_KEY_RE = /^(?:token|password|passwd|secret|apikey|api_key|authorization|cookie|credential|privatekey|private_key)$/i;
@@ -55,12 +62,59 @@ function validateSource(source, id, file) {
   if (source.ref !== undefined) assertConfig(typeof source.ref === 'string' && source.ref !== '', 'MANIFEST_BAD_SOURCE', `${file}:${id} source.ref 必须是非空字符串`);
 }
 
+/** 统一外部能力模型的附加字段校验（全部可选；缺省由 catalog 推导默认值）。 */
+function validateCatalogFields(asset, id, file) {
+  const where = `${file}:${id}`;
+  if (asset.name !== undefined) assertConfig(typeof asset.name === 'string' && asset.name.trim() !== '' && asset.name.length <= 120, 'MANIFEST_BAD_FIELD', `${where} name 必须是非空字符串（≤120 字）`);
+  if (asset.adapter !== undefined) assertConfig(ADAPTERS.includes(asset.adapter), 'MANIFEST_BAD_FIELD', `${where} adapter 只能是 ${ADAPTERS.join('/')}`);
+  if (asset.loadPolicy !== undefined) assertConfig(LOAD_POLICIES.includes(asset.loadPolicy), 'MANIFEST_BAD_FIELD', `${where} loadPolicy 只能是 ${LOAD_POLICIES.join('/')}`);
+  if (asset.executionModel !== undefined) assertConfig(EXECUTION_MODELS.includes(asset.executionModel), 'MANIFEST_BAD_FIELD', `${where} executionModel 只能是 ${EXECUTION_MODELS.join('/')}`);
+  if (asset.scope !== undefined) assertConfig(SCOPES.includes(asset.scope), 'MANIFEST_BAD_FIELD', `${where} scope 只能是 ${SCOPES.join('/')}`);
+  if (asset.trustLevel !== undefined) assertConfig(TRUST_LEVELS.includes(asset.trustLevel), 'MANIFEST_BAD_FIELD', `${where} trustLevel 只能是 ${TRUST_LEVELS.join('/')}`);
+  if (asset.requiredCapabilities !== undefined) {
+    assertConfig(Array.isArray(asset.requiredCapabilities) && asset.requiredCapabilities.every((item) => typeof item === 'string' && item.trim() !== ''), 'MANIFEST_BAD_FIELD', `${where} requiredCapabilities 必须是非空字符串数组`);
+  }
+  if (asset.dependencies !== undefined) {
+    assertConfig(Array.isArray(asset.dependencies), 'MANIFEST_BAD_FIELD', `${where} dependencies 必须是数组`);
+    for (const dep of asset.dependencies) {
+      const key = typeof dep === 'string' ? dep : (dep && typeof dep === 'object' ? dep.key : '');
+      assertConfig(typeof key === 'string' && /^[a-z]+:[a-z0-9][a-z0-9._-]{0,79}$/.test(key), 'MANIFEST_BAD_FIELD', `${where} dependencies 项必须是 type:id（如 mcp:github-mcp）`);
+    }
+  }
+  if (asset.compatibility !== undefined) {
+    assertConfig((typeof asset.compatibility === 'string') || (asset.compatibility && typeof asset.compatibility === 'object' && !Array.isArray(asset.compatibility)), 'MANIFEST_BAD_FIELD', `${where} compatibility 必须是字符串或对象`);
+  }
+  if (asset.localOverride !== undefined) {
+    assertConfig(asset.localOverride && typeof asset.localOverride === 'object' && !Array.isArray(asset.localOverride), 'MANIFEST_BAD_FIELD', `${where} localOverride 必须是对象`);
+    assertConfig(typeof asset.localOverride.path === 'string' && asset.localOverride.path.trim() !== '', 'MANIFEST_BAD_FIELD', `${where} localOverride 需要 path`);
+    if (asset.localOverride.subpath !== undefined) assertConfig(typeof asset.localOverride.subpath === 'string', 'MANIFEST_BAD_FIELD', `${where} localOverride.subpath 必须是字符串`);
+  }
+}
+
+/** 资产的生效来源：有 localOverride 时用本地覆盖目录，否则用声明的 source。 */
+export function effectiveSource(asset) {
+  const override = asset?.localOverride;
+  if (override && typeof override === 'object' && typeof override.path === 'string' && override.path.trim() !== '') {
+    return { type: 'local', path: override.path, ...(override.subpath ? { subpath: override.subpath } : {}) };
+  }
+  return asset?.source ?? null;
+}
+
+/** 依赖归一化：[{ key, optional }]（字符串或 { key, optional }）。 */
+export function normalizeDependencies(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map((item) => (typeof item === 'string'
+    ? { key: item, optional: false }
+    : { key: String(item?.key ?? ''), optional: item?.optional === true })).filter((item) => item.key !== '');
+}
+
 function validateAsset(type, id, asset, file) {
   assertConfig(ID_RE.test(id), 'MANIFEST_BAD_ID', `${file}: 资产 id「${id}」不合法（小写字母/数字/._-）`);
   assertConfig(asset && typeof asset === 'object' && !Array.isArray(asset), 'MANIFEST_BAD_ASSET', `${file}:${id} 不是对象`);
   assertConfig(asset.type === type, 'MANIFEST_TYPE_MISMATCH', `${file}:${id} 的 type 应为 ${type}`);
   assertConfig(typeof asset.description === 'string' && asset.description.trim() !== '', 'MANIFEST_NO_DESCRIPTION', `${file}:${id} 缺少 description`);
   validateSource(asset.source, id, file);
+  validateCatalogFields(asset, id, file);
   if (asset.version !== undefined) assertConfig(typeof asset.version === 'string' && asset.version.trim() !== '', 'MANIFEST_BAD_VERSION', `${file}:${id} version 必须是非空字符串`);
   if (type === 'mcp') {
     assertConfig(['stdio', 'http'].includes(asset.transport ?? 'stdio'), 'MANIFEST_BAD_TRANSPORT', `${file}:${id} transport 只能是 stdio 或 http`);

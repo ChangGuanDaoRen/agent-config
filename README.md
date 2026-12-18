@@ -51,6 +51,16 @@ agent-config/
 2. **Package Management**：`install` 登记/克隆并写入 Lockfile（commit + SHA-256 内容哈希），`update` 显式刷新锁定；`sync` 只使用已锁定版本，发现内容漂移时拒绝写入并提示先 `update`，不会在 Host 启动时悄悄拉最新版本。
 3. **Runtime Management**：MCP 由各 Host 按需启动和连接；agent-config 不保留常驻进程、不保存连接/Worker/Workflow 状态。
 
+## 统一外部能力目录（Catalog）
+
+`catalog` 把 Manifest / Lockfile / Profile 合成一张表，把 Source、Asset、Adapter、Mount、Load Policy、Execution Model 六个概念分开（详见 `docs/CATALOG.md`）：
+
+- 每个条目含 `id/name/type/source/sourceRef/version/commit/contentHash/adapter/entry/dependencies/compatibility/scope/loadPolicy/executionModel/trustLevel/requiredCapabilities/status/provenance`。
+- 新增 Manifest 可选字段：`name`、`adapter`、`loadPolicy`、`executionModel`、`scope`、`trustLevel`、`requiredCapabilities`、`dependencies`、`compatibility`、`localOverride`；旧 Manifest/Profile/Lockfile 完全兼容（新字段可选，Lockfile schemaVersion 仍为 1）。
+- 操作：`catalog`（发现）、`inspect`（单资产体检）、`diff`（更新预览：本地文件级 diff / Git commit 对比）、`rollback`（回滚到最近快照）、`doctor|health`（健康检查含依赖缺失/依赖环/重复来源/兼容性）。
+- 更新前自动留快照（`state/backups/catalog/`），回滚恢复锁定与 Git 安装目录；`localOverride` 可用本地目录覆盖来源但仍记来源追踪。
+- 目录只做登记/检查/锁定，不执行第三方代码、不启动 MCP；`trustLevel` 是标签不是沙箱，不提升委员权限。
+
 ## 配置路径约定
 
 - 所有路径支持相对 `AGENT_CONFIG_HOME`（默认本仓库根）或 `${ENV_VAR}` 占位符；默认变量：
@@ -138,10 +148,15 @@ Profile 只描述启用关系与目标路径，不包含运行时状态、任务
 ```bash
 node src/cli/main.mjs --help
 node src/cli/main.mjs list [--type mcp|skill|rule|agent]
+node src/cli/main.mjs catalog [--type mcp|skill|rule|agent]
+node src/cli/main.mjs inspect skill:browser
+node src/cli/main.mjs diff skill:browser
 node src/cli/main.mjs status [--host my-agent]
 node src/cli/main.mjs doctor
+node src/cli/main.mjs health
 node src/cli/main.mjs install mcp:github-mcp
 node src/cli/main.mjs update skill:browser
+node src/cli/main.mjs rollback skill:browser
 node src/cli/main.mjs sync --host my-agent --dry-run
 node src/cli/main.mjs sync --host my-agent
 node src/cli/main.mjs enable pi skill:browser

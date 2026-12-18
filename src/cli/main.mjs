@@ -6,7 +6,7 @@ import { ConfigError } from '../errors.mjs';
 import { normalizeType, loadManifests, findAsset } from '../manifests/load.mjs';
 import { listProfiles, loadProfile, enableAsset, disableAsset } from '../profiles/load.mjs';
 import { doctor } from '../doctor/doctor.mjs';
-import { createContext, listAssets, statusAll, installByKey, updateByKey, uninstallByKey, syncProfiles, resolveHome } from '../index.mjs';
+import { createContext, listAssets, statusAll, installByKey, updateByKey, uninstallByKey, syncProfiles, resolveHome, catalogAll, inspectByKey, diffByKey, rollbackByKey } from '../index.mjs';
 
 const HELP = `agent-config — 本地资产与配置管理（MCP / Skills / Rules / Agent）
 
@@ -14,11 +14,15 @@ const HELP = `agent-config — 本地资产与配置管理（MCP / Skills / Rule
 
 命令:
   list [--type mcp|skill|rule|agent]      列出已登记资产
+  catalog [--type ...]                    统一外部能力目录（adapter/loadPolicy/executionModel/trust/status/provenance）
+  inspect <type:id>                       单个资产详情：来源、锁定、依赖、兼容性、覆盖与体检
+  diff <type:id>                          更新预览（只读）：来源与锁定内容的文件级/commit 级差异
   status [--host <host>]                  安装状态、版本、启用关系
-  doctor                                  检查 Manifest/Profile/Lockfile/路径/内容哈希
+  doctor | health                         检查 Manifest/Profile/Lockfile/路径/内容哈希/依赖
   sync [--host <host>] [--dry-run]        按 Profile 同步 Host 配置（修改前备份）
   install <type:id> [--force]             安装/登记资产并锁定 commit/哈希
-  update <type:id>                        显式更新资产并刷新锁定
+  update <type:id>                        显式更新资产并刷新锁定（旧版本留快照）
+  rollback <type:id>                      回滚到最近一次 install/update 前的快照
   uninstall <type:id> [--delete-files]    卸载登记（默认保留文件，备份后移走克隆）
   enable <host> <type:id>                 修改 Host Profile 启用资产
   disable <host> <type:id>                修改 Host Profile 禁用资产
@@ -101,6 +105,42 @@ function humanDoctor(result) {
   return lines.join('\n');
 }
 
+function humanCatalog(result) {
+  const lines = [`统一资产目录：${result.entries.length} 个（home: ${result.home}）`];
+  for (const entry of result.entries) {
+    const hosts = entry.enabledHosts.length ? entry.enabledHosts.join(',') : '—';
+    lines.push(`- [${entry.type}] ${entry.id}  status=${entry.status}  trust=${entry.trustLevel}  adapter=${entry.adapter}  load=${entry.loadPolicy}  exec=${entry.executionModel}  scope=${entry.scope}  hosts=${hosts}`);
+  }
+  for (const issue of result.issues ?? []) lines.push(`${String(issue.severity ?? 'warning').toUpperCase()} ${issue.code} ${issue.message}`);
+  return lines.join('\n');
+}
+
+function humanInspect(result) {
+  const lines = [`${result.key}: ${result.ok ? '体检通过' : '体检发现问题'}`];
+  const e = result.entry;
+  lines.push(`  status=${e.status} trust=${e.trustLevel} adapter=${e.adapter} loadPolicy=${e.loadPolicy} executionModel=${e.executionModel} scope=${e.scope}`);
+  lines.push(`  source=${e.sourceRef}${e.localOverride ? '（本地覆盖）' : ''}`);
+  lines.push(`  version=${e.version ?? '—'} commit=${e.commit ? e.commit.slice(0, 7) : '—'} hash=${e.contentHash ? e.contentHash.slice(0, 12) : '—'}`);
+  if (e.dependencies.length) lines.push(`  dependencies=${e.dependencies.map((d) => `${d.key}${d.optional ? '(可选)' : ''}`).join(',')}`);
+  if (e.requiredCapabilities.length) lines.push(`  requiredCapabilities=${e.requiredCapabilities.join(',')}`);
+  for (const check of result.checks) lines.push(`  ${check.ok ? 'OK ' : 'BAD'} ${check.code} ${check.message}`);
+  return lines.join('\n');
+}
+
+function humanDiff(result) {
+  if (!result.ok) return `diff 失败：${result.code} ${result.message}`;
+  if (!result.changed) return `${result.key}: 无变化（${result.note ?? ''}）`;
+  const lines = [`${result.key}: 有变化（${result.note ?? ''}）`];
+  if (result.files) {
+    lines.push(`  新增 ${result.files.added.length} / 修改 ${result.files.changed.length} / 删除 ${result.files.removed.length}${result.files.truncated ? '（列表已截断）' : ''}`);
+    for (const rel of result.files.added.slice(0, 20)) lines.push(`  + ${rel}`);
+    for (const rel of result.files.changed.slice(0, 20)) lines.push(`  ~ ${rel}`);
+    for (const rel of result.files.removed.slice(0, 20)) lines.push(`  - ${rel}`);
+  }
+  if (result.commit) lines.push(`  commit ${String(result.commit.from).slice(0, 7)} → ${String(result.commit.to).slice(0, 7)}`);
+  return lines.join('\n');
+}
+
 function humanSync(result) {
   const lines = [`sync${result.dryRun ? '（dry-run）' : ''}: ${result.results.length} 个 Host`];
   for (const host of result.results) {
@@ -125,13 +165,41 @@ export function runCli(argv, { cwd = process.cwd() } = {}) {
     return result.errors?.length ? 1 : 0;
   }
 
+  if (options.command === 'catalog') {
+    const result = catalogAll(home, { type: normalizeType(options.type || '') || '' });
+    if (options.json) printJson(result); else out(humanCatalog(result));
+    return result.issues.some((issue) => issue.severity === 'error') ? 1 : 0;
+  }
+
+  if (options.command === 'inspect') {
+    const key = splitKey(options.args[0], options.type);
+    const result = inspectByKey(home, key);
+    if (options.json) printJson(result); else out(humanInspect(result));
+    return result.ok ? 0 : 1;
+  }
+
+  if (options.command === 'diff') {
+    const key = splitKey(options.args[0], options.type);
+    const result = diffByKey(home, key);
+    if (options.json) printJson(result); else out(humanDiff(result));
+    return result.ok ? 0 : 1;
+  }
+
+  if (options.command === 'rollback') {
+    const key = splitKey(options.args[0], options.type);
+    const result = rollbackByKey(home, key);
+    if (options.json) printJson(result);
+    else out(result.ok ? `${result.key}: 已回滚到 ${result.restoredAt} 的快照${result.restoredDir ? `（安装目录已恢复：${result.restoredDir}）` : ''}` : `${result.key}: 回滚失败 ${result.code} ${result.message ?? ''}`);
+    return result.ok ? 0 : 1;
+  }
+
   if (options.command === 'status') {
     const result = statusAll(home, { host: options.host });
     if (options.json) printJson(result); else out(humanStatus(result));
     return 0;
   }
 
-  if (options.command === 'doctor') {
+  if (options.command === 'doctor' || options.command === 'health') {
     const result = doctor({ home });
     if (options.json) printJson(result); else out(humanDoctor(result));
     return result.ok ? 0 : 1;

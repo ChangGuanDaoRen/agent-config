@@ -120,7 +120,21 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.deepEqual(loaded.errors, []);
   assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 8);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
-  assert.equal(Object.keys(loaded.manifests.skill.assets).length, 2);
+  // Skill 资产：browser、agent-toolkit，以及统一入口 office
+  // （office 技能内部路由 docx / xlsx / pptx / pdf 四类格式，见下；不再断言过期的 2 项）。
+  const skillAssets = loaded.manifests.skill.assets;
+  assert.deepEqual(Object.keys(skillAssets).sort(), ['agent-toolkit', 'browser', 'office']);
+  assert.equal(skillAssets.browser.source.subpath, 'skills/browser');
+  assert.equal(skillAssets['agent-toolkit'].source.subpath, 'skills/agent-toolkit');
+  assert.equal(skillAssets.office.source.subpath, 'skills/office');
+  assert.match(skillAssets.office.description, /Word[\s\S]*Excel[\s\S]*PowerPoint[\s\S]*PDF/);
+  const officeSkillFile = path.resolve(REPO, '..', 'agent-skills', 'skills', 'office', 'SKILL.md');
+  if (fs.existsSync(officeSkillFile)) {
+    const officeSkill = fs.readFileSync(officeSkillFile, 'utf8');
+    for (const fmt of ['docx', 'xlsx', 'pptx', 'pdf']) {
+      assert.ok(officeSkill.includes(`references/${fmt}.md`), `office 技能必须路由到 ${fmt}`);
+    }
+  }
   assert.ok(Object.keys(loaded.manifests.rule.assets).length >= 10);
   const my = loadProfile(REPO, 'my-agent');
   assert.ok(my.enable.mcps.includes('github-mcp'));

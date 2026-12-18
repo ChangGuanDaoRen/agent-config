@@ -8,6 +8,8 @@ export * from './lockfile/lock.mjs';
 export * from './installers/install.mjs';
 export * from './doctor/doctor.mjs';
 export * from './adapters/index.mjs';
+export * from './catalog/catalog.mjs';
+export * from './catalog/snapshot.mjs';
 
 import { resolveHome } from './config/paths.mjs';
 import { loadManifests, findAsset } from './manifests/load.mjs';
@@ -16,6 +18,7 @@ import { listProfiles, loadProfile } from './profiles/load.mjs';
 import { readHostState, syncHost } from './adapters/index.mjs';
 import { installAsset, updateAsset, uninstallAsset } from './installers/install.mjs';
 import { doctor } from './doctor/doctor.mjs';
+import { buildCatalog, findCatalogEntry, inspectAsset, diffAsset, rollbackAsset } from './catalog/catalog.mjs';
 
 export function createContext(homeInput) {
   const home = resolveHome(homeInput);
@@ -23,34 +26,58 @@ export function createContext(homeInput) {
   return { home, manifests: loaded.manifests, byId: loaded.byId, errors: loaded.errors, lock: readLock(home) };
 }
 
+/** 统一资产目录（含 Source/Adapter/Mount/LoadPolicy/ExecutionModel/信任/状态/来源追踪）。 */
+export function catalogAll(homeInput, { type = '' } = {}) {
+  const home = resolveHome(homeInput);
+  const catalog = buildCatalog(home);
+  return {
+    home,
+    entries: type ? catalog.entries.filter((entry) => entry.type === type) : catalog.entries,
+    issues: catalog.issues,
+  };
+}
+
 export function listAssets(homeInput, { type = '' } = {}) {
-  const ctx = createContext(homeInput);
-  const assets = [];
-  for (const assetType of ['mcp', 'skill', 'rule', 'agent']) {
-    if (type && assetType !== type) continue;
-    for (const asset of Object.values(ctx.manifests[assetType]?.assets ?? {})) {
-      const entry = ctx.lock.assets[`${asset.type}:${asset.id}`] ?? null;
-      assets.push({
-        key: `${asset.type}:${asset.id}`,
-        id: asset.id,
-        type: asset.type,
-        description: asset.description,
-        source: asset.source,
-        version: asset.version ?? null,
-        installed: Boolean(entry),
-        commit: entry?.commit ?? null,
-        contentHash: entry?.contentHash ?? null,
-        enabledHosts: listProfiles(homeInput).filter((host) => {
-          try {
-            const profile = loadProfile(ctx.home, host);
-            const listKey = { mcp: 'mcps', skill: 'skills', rule: 'rules', agent: 'agents' }[asset.type];
-            return (profile.enable[listKey] ?? []).includes(asset.id);
-          } catch { return false; }
-        }),
-      });
-    }
-  }
-  return { home: ctx.home, assets, errors: ctx.errors };
+  const catalog = catalogAll(homeInput, { type });
+  const assets = catalog.entries.map((entry) => ({
+    key: entry.key,
+    id: entry.id,
+    name: entry.name,
+    type: entry.type,
+    description: entry.description,
+    source: entry.source,
+    sourceRef: entry.sourceRef,
+    version: entry.version,
+    installed: Boolean(entry.provenance.lockEntry),
+    commit: entry.commit,
+    contentHash: entry.contentHash,
+    enabledHosts: entry.enabledHosts,
+    // 统一外部能力模型字段
+    adapter: entry.adapter,
+    loadPolicy: entry.loadPolicy,
+    executionModel: entry.executionModel,
+    scope: entry.scope,
+    trustLevel: entry.trustLevel,
+    status: entry.status,
+    dependencies: entry.dependencies,
+    requiredCapabilities: entry.requiredCapabilities,
+    compatibility: entry.compatibility,
+    localOverride: entry.localOverride,
+    provenance: entry.provenance,
+  }));
+  return { home: catalog.home, assets, errors: catalog.issues.filter((issue) => issue.severity === 'error') };
+}
+
+export function inspectByKey(homeInput, key) {
+  return inspectAsset(resolveHome(homeInput), key);
+}
+
+export function diffByKey(homeInput, key) {
+  return diffAsset(resolveHome(homeInput), key);
+}
+
+export function rollbackByKey(homeInput, key) {
+  return rollbackAsset(resolveHome(homeInput), key);
 }
 
 export function statusAll(homeInput, { host = '' } = {}) {
@@ -96,4 +123,4 @@ export function syncProfiles(homeInput, { host = '', dryRun = false } = {}) {
   return { home: ctx.home, dryRun, results };
 }
 
-export { doctor };
+export { doctor, findCatalogEntry };

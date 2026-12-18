@@ -2,10 +2,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defaultVars, expandTemplate } from '../config/paths.mjs';
-import { loadManifests, assetKey } from '../manifests/load.mjs';
+import { loadManifests, assetKey, effectiveSource } from '../manifests/load.mjs';
 import { enabledIds, listProfiles, loadProfile } from '../profiles/load.mjs';
 import { lockInstalledPath, readLock } from '../lockfile/lock.mjs';
 import { verifyLockedAsset } from '../installers/install.mjs';
+import { catalogIssues } from '../catalog/catalog.mjs';
+
+function sourceDescriptorFor(asset) {
+  const source = effectiveSource(asset);
+  return source?.type === 'local'
+    ? { type: 'local', path: source.path, ...(source.subpath ? { subpath: source.subpath } : {}) }
+    : { type: 'git', url: source.url, ref: source.ref ?? null, ...(source.subpath ? { subpath: source.subpath } : {}) };
+}
 
 export function doctor({ home }) {
   const issues = [];
@@ -28,12 +36,13 @@ export function doctor({ home }) {
       } else {
         const check = verifyLockedAsset(home, asset, entry);
         if (!check.ok) add(check.code === 'LOCK_DRIFT' ? 'warning' : 'error', check.code, check.message, { asset: key });
-        if (JSON.stringify(entry.source) !== JSON.stringify(asset.source)) add('error', 'LOCK_SOURCE_MISMATCH', `${key} 锁定来源与 Manifest 不一致（需要重新 install 或 update）`, { asset: key });
+        if (JSON.stringify(entry.source) !== JSON.stringify(sourceDescriptorFor(asset))) add('error', 'LOCK_SOURCE_MISMATCH', `${key} 锁定来源与 Manifest 不一致（需要重新 install 或 update）`, { asset: key });
       }
-      if (asset.source.type === 'local') {
+      const source = effectiveSource(asset);
+      if (source.type === 'local') {
         try {
-          const base = path.resolve(home, expandTemplate(asset.source.path, defaultVars(home)));
-          const target = asset.source.subpath ? path.resolve(base, asset.source.subpath) : base;
+          const base = path.resolve(home, expandTemplate(source.path, defaultVars(home)));
+          const target = source.subpath ? path.resolve(base, source.subpath) : base;
           if (!fs.existsSync(target)) add('error', 'ASSET_SOURCE_MISSING', `${key} 本地来源不存在：${target}`, { asset: key });
         } catch (error) {
           add('error', 'PATH_VAR_MISSING', `${key} 来源路径变量无法展开：${error?.message ?? error}`, { asset: key });
@@ -43,6 +52,11 @@ export function doctor({ home }) {
   }
   for (const key of lockKeys) {
     if (!manifestKeys.has(key)) add('warning', 'LOCK_ORPHAN', `锁文件中的 ${key} 已不在 Manifest 中`);
+  }
+
+  // 统一目录检查：依赖缺失/依赖环/重复来源。
+  for (const issue of catalogIssues(home)) {
+    add(issue.severity ?? 'warning', issue.code, issue.message, issue.asset ? { asset: issue.asset } : {});
   }
 
   const vars = defaultVars(home);
