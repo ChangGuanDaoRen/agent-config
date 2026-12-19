@@ -294,6 +294,24 @@
       "installKind": "local",
       "updatedAt": "2026-12-16T08:41:19.544Z"
     },
+    "skill:computer-use": {
+      "assetId": "computer-use",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/computer-use"
+      },
+      "installedPath": "../agent-skills/skills/computer-use",
+      "commit": "d9594de7c4b2698aa76013db4aab1a30e6acf793",
+      "contentHash": "25227401671a46a3b778ca2fd95af3008962f6a3a5deda5afc5090171a3b4096",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "SKILL.md": "bcb3f0cac3dbc38cb3e06532671851c6a8e2414dbcb547c3f6349c366fa365fb"
+      },
+      "updatedAt": "2026-12-19T01:39:55.248Z"
+    },
     "skill:office": {
       "assetId": "office",
       "type": "skill",

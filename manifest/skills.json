@@ -10,6 +10,15 @@
         "subpath": "skills/browser"
       }
     },
+    "computer-use": {
+      "type": "skill",
+      "description": "Windows 桌面 GUI 操作：看屏幕、点鼠标、键盘输入，小步操作并截图复核",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/computer-use"
+      }
+    },
     "agent-toolkit": {
       "type": "skill",
       "description": "使用 agent-toolkit 执行多步能力与 Workflow（查合同、预检、运行、验收）",

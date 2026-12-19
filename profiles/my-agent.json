@@ -21,7 +21,8 @@
     "skills": [
       "browser",
       "agent-toolkit",
-      "office"
+      "office",
+      "computer-use"
     ],
     "rules": [
       "global-00-instruction-priority",
