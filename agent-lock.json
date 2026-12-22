@@ -279,6 +279,24 @@
       "installKind": "local",
       "updatedAt": "2026-12-16T08:41:19.715Z"
     },
+    "skill:blender": {
+      "assetId": "blender",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/blender"
+      },
+      "installedPath": "../agent-skills/skills/blender",
+      "commit": "bd2adbf8aa24a2c52b5f8be7774430c01bd2ae01",
+      "contentHash": "64597df01e6acafc7626a66eab3d923b29167e06836c60f50261e93bbf707692",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "SKILL.md": "706ccecdd7865f69defa15b2980cfea0d2e7bf04968e6e2566fded3c0550e404"
+      },
+      "updatedAt": "2026-12-22T04:06:57.898Z"
+    },
     "skill:browser": {
       "assetId": "browser",
       "type": "skill",

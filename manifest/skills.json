@@ -36,6 +36,15 @@
         "path": "../agent-skills",
         "subpath": "skills/office"
       }
+    },
+    "blender": {
+      "type": "skill",
+      "description": "在正在运行的 Blender 里建模、材质与 UV、烘焙、绑骨、动画、物理、灯光渲染、导出交接（MifBlender MCP）",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/blender"
+      }
     }
   }
 }

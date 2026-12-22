@@ -10,13 +10,16 @@
   "enable": {
     "mcps": [
       "agent-browser",
-      "machine-facts-mcp",
       "agent-search",
       "github-mcp",
+      "machine-facts-mcp",
       "memory"
     ],
     "skills": [
+      "agent-toolkit",
+      "blender",
       "browser",
+      "computer-use",
       "office"
     ],
     "rules": [
