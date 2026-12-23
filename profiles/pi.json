@@ -11,9 +11,15 @@
     "mcps": [
       "agent-browser",
       "agent-search",
-      "github-mcp",
       "machine-facts-mcp",
-      "memory"
+      "memory",
+      "github-pi",
+      "cloudflare",
+      "email-pi",
+      "computer-use",
+      "context7",
+      "mifblender",
+      "zotero"
     ],
     "skills": [
       "agent-toolkit",

@@ -118,8 +118,11 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 8);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 15);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
+  assert.equal(loaded.manifests.mcp.assets.cloudflare.transport, 'http');
+  assert.equal(loaded.manifests.mcp.assets['github-pi'].runtime, 'command');
+  assert.ok(loaded.manifests.mcp.assets['github-pi'].hostKey.pi === 'github');
   // Skill 资产：通用技能（含统一入口 office，内部路由 docx / xlsx / pptx / pdf）
   // 与三个本机指针技能（machine-facts / personal-memory / proxy，2026-12-23 从 pi 收录）。
   const skillAssets = loaded.manifests.skill.assets;
@@ -148,6 +151,8 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.ok(my.enable.rules.every((id) => !id.startsWith('hosts-pi-')));
   const pi = loadProfile(REPO, 'pi');
   assert.equal(pi.enable.mcps.includes('memory'), true);
+  assert.equal(pi.enable.mcps.includes('cloudflare'), true);
+  assert.equal(pi.enable.mcps.length, 11);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
   assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-my-agent-')), false);
   const tk = loadProfile(REPO, 'toolkit');
@@ -453,6 +458,114 @@ test('doctor 与 enable/disable：检查未知引用、缺失文件与漂移；C
   } finally {
     delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
+  }
+});
+
+test('Manifest 校验：HTTP headers 动态命令与占位符、hostKey、runtime=command', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-http-'));
+  tempDirs.push(dir);
+  write(path.join(dir, 'manifest', 'mcps.json'), {
+    schemaVersion: 1,
+    assets: {
+      'http-ok': {
+        type: 'mcp', description: 'HTTP MCP', transport: 'http', url: 'https://example.com/mcp',
+        headers: { Authorization: '!${NODE_EXE} script.mjs --vault ${MY_KEY_DIR}/vault.json' },
+        hostKey: { pi: 'cloudflare' },
+      },
+      'http-template': {
+        type: 'mcp', description: 'HTTP template', transport: 'http', url: 'https://example.com/other',
+        headers: { Authorization: 'Bearer ${CF_TOKEN}' },
+      },
+      'cmd-ok': {
+        type: 'mcp', description: 'command MCP', runtime: 'command', command: '${NODE_EXE}', args: ['serve'],
+        hostKey: { pi: 'github' },
+      },
+    },
+  });
+  const loaded = loadManifests(dir);
+  assert.deepEqual(loaded.errors, []);
+  assert.equal(loaded.manifests.mcp.assets['http-ok'].url, 'https://example.com/mcp');
+  assert.equal(loaded.manifests.mcp.assets['cmd-ok'].command, '${NODE_EXE}');
+
+  const badAuthDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-http-badauth-'));
+  tempDirs.push(badAuthDir);
+  write(path.join(badAuthDir, 'manifest', 'mcps.json'), {
+    schemaVersion: 1,
+    assets: {
+      'bad-auth': { type: 'mcp', description: '坏 Authorization', transport: 'http', url: 'https://example.com/mcp', headers: { Authorization: 'Bearer plaintext-token' } },
+    },
+  });
+  assert.ok(loadManifests(badAuthDir).errors.some((item) => item.code === 'MANIFEST_SECRET_INLINE'));
+
+  const badKeyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-http-badkey-'));
+  tempDirs.push(badKeyDir);
+  write(path.join(badKeyDir, 'manifest', 'mcps.json'), {
+    schemaVersion: 1,
+    assets: {
+      'bad-key': { type: 'mcp', description: '坏 hostKey', transport: 'http', url: 'https://example.com/mcp', hostKey: { pi: 'bad key' } },
+    },
+  });
+  assert.ok(loadManifests(badKeyDir).errors.some((item) => item.code === 'MANIFEST_BAD_HOST_KEY'));
+});
+
+test('Pi Adapter：hostKey 映射、HTTP headers、runtime=command、无 source 资产与预检原子性', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-mapped-'));
+  tempDirs.push(base);
+  const home = path.join(base, 'agent-config');
+  const piDir = path.join(base, 'pi-agent');
+  const myDir = path.join(base, 'my-agent');
+  write(path.join(base, 'browser-src', 'mcp_server.py'), 'print(1)\n');
+  write(path.join(piDir, 'mcp.json'), { mcpServers: { keepMe: { url: 'https://keep.example/mcp' } } });
+  write(path.join(home, 'manifest', 'mcps.json'), {
+    schemaVersion: 1,
+    assets: {
+      'browser-src': { type: 'mcp', description: '浏览器', source: { type: 'local', path: '../browser-src' }, entry: 'mcp_server.py', runtime: 'python', hostKey: { pi: 'browser', 'my-agent': 'browser' }, pi: { exposure: 'direct', timeout: 300 } },
+      'github-cmd': { type: 'mcp', description: 'GitHub', runtime: 'command', command: '${NODE_EXE}', args: ['stdio'], hostKey: { pi: 'github' }, pi: { exposure: 'deferred', timeout: 120 } },
+      'cloudflare-http': { type: 'mcp', description: 'Cloudflare', transport: 'http', url: 'https://mcp.cloudflare.com/mcp', headers: { Authorization: '!${NODE_EXE} ${AGENT_CONFIG_HOME}/../cloudflare-mcp/scripts/vault-token.mjs --vault ${MY_KEY_DIR}/vault.json' }, hostKey: { pi: 'cloudflare' }, pi: { exposure: 'deferred', timeout: 120, toolExposure: { submit_feedback: 'hidden', '*': 'codemode' } } },
+    },
+  });
+  write(path.join(home, 'manifest', 'skills.json'), { schemaVersion: 1, assets: {} });
+  write(path.join(home, 'manifest', 'rules.json'), { schemaVersion: 1, assets: {} });
+  write(path.join(home, 'profiles', 'pi.json'), {
+    schemaVersion: 1, host: 'pi',
+    targets: { mcpConfig: '${PI_AGENT_DIR}/mcp.json', skillsDir: '${PI_AGENT_DIR}/skills', rulesDir: '${PI_AGENT_DIR}/rules' },
+    enable: { mcps: ['browser-src', 'github-cmd', 'cloudflare-http'], skills: [], rules: [] },
+  });
+  write(path.join(home, 'profiles', 'my-agent.json'), {
+    schemaVersion: 1, host: 'my-agent',
+    targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json', skillsConfig: '${MY_AGENT_HOME}/data/skills.json', rulesConfig: '${MY_AGENT_HOME}/data/rules.json' },
+    enable: { mcps: ['browser-src', 'cloudflare-http'], skills: [], rules: [] },
+  });
+  const prevPi = process.env.PI_AGENT_DIR;
+  const prevMy = process.env.MY_AGENT_HOME;
+  process.env.PI_AGENT_DIR = piDir;
+  process.env.MY_AGENT_HOME = myDir;
+  try {
+    installByKey(home, 'mcp:browser-src');
+    const dry = syncProfiles(home, { host: 'pi', dryRun: true });
+    assert.equal(dry.results[0].changed, true);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers.browser, undefined, 'dry-run 不写文件');
+    const result = syncProfiles(home, { host: 'pi' });
+    assert.equal(result.results[0].changed, true);
+    const mcp = JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers;
+    assert.deepEqual(Object.keys(mcp).sort(), ['browser', 'cloudflare', 'github', 'keepMe']);
+    assert.equal(mcp.browser.transport, undefined, 'Pi 配置不写 transport');
+    assert.equal(mcp.browser.exposure, 'direct');
+    assert.equal(mcp.github.command, process.execPath.replace(/\\/g, '\\'));
+    assert.deepEqual(mcp.github.args, ['stdio'], 'runtime=command 不把 entry 拼到参数前');
+    assert.equal(mcp.cloudflare.url, 'https://mcp.cloudflare.com/mcp');
+    assert.equal(mcp.cloudflare.headers.Authorization.startsWith('!'), true);
+    assert.equal(mcp.cloudflare.headers.Authorization.includes('${NODE_EXE}'), false);
+    assert.equal(mcp.cloudflare.toolExposure.submit_feedback, 'hidden');
+    assert.equal(mcp.cloudflare.transport, undefined);
+
+    // my-agent 拒绝 HTTP 资产；预检失败不应写文件
+    assert.throws(() => syncProfiles(home, { host: 'my-agent' }), /HOST_MCP_TRANSPORT_UNSUPPORTED/);
+    const myMcpPath = path.join(myDir, 'data', 'mcp.json');
+    assert.equal(fs.existsSync(myMcpPath), false, '预检失败前不创建 my-agent 配置');
+  } finally {
+    if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
+    if (prevMy === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevMy;
   }
 });
 

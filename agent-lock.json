@@ -9,11 +9,33 @@
         "path": "../agent-browser"
       },
       "installedPath": "../agent-browser",
-      "commit": "eb1f0e4b8d3ac37dbae290938f0c66c11b3f6aa9",
-      "contentHash": "b665ce365c9c9e4028522c3bfbb9a221a02201d8e80796f52d79907a1d2a29f7",
+      "commit": "fd092a43de5c0cb742b60af869c333e007e1fb80",
+      "contentHash": "2dd6f74bb936c38867cbf1f8ec20ed5a7a860586469f30a21a6327f9dd3dbab4",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-17T03:00:46.682Z"
+      "files": {
+        ".gitattributes": "208a8ee3d7a61a056c87540983ec8b58161ef0c7b8679768709459df36b84640",
+        ".gitignore": "da247cec5d8246339e4a9369346dbc7d895cabfb41933d7b1fd2f80523bb3656",
+        "启动调试浏览器-Chrome.vbs": "e54b34ecf6a0f285bcac04f23eb14bbd8507d44799cf6ffcd6ee6790d3a1b964",
+        "bin/chrome.exe": "07b35b0ecb134eb148c98a889bc9f836196825d51d11af775e5bcb1932cb3d31",
+        "browser_cdp.py": "6fae6295382343333f42de1b449983ff4724398f7e02b52b0f2316cb5e287644",
+        "browser_owner.py": "4aa0d7b4af0ee66580abfda4389ec647d3f7bb893ff4a390f0601ccd40560eb8",
+        "chrome/config.json": "f008fe060fbb2a68bfe2bc6eb8bf9541e9a2e6de18e8c979032efd6135600ad5",
+        "chrome/debug_browser.py": "77ea865ab336c2e5ce5d00849237efa5764f98850aa0eccaa63fb89dda7f8d38",
+        "chrome/proxy.pac": "52817f4e48f31c0113ed2228a1e6aeae59be253097a1d84e89dda23dfbbcb6d0",
+        "config.json": "5fe155b6f3bb716aceec4e34f831b42bafe895ba1d97f1ae6b1c2ddb9657fb0d",
+        "debug_browser.py": "030d8c4340767bb2c0b40df994c2651c353e74ea45c9f379b83b176fa62b7dbb",
+        "health.py": "a4c618f2cbfc12dceb47b613983226d53f910a593f458f7c0c2e9c033ea0557e",
+        "LICENSE": "f685cda04a9aa0c7ad506f041f2ba7da3b1b2c22a3da1eff16262cba7451e809",
+        "mcp_server.py": "40b659d85092a10918e57e352324f6af0a95a7f53082a3168d635c7921cbcf37",
+        "proxy.pac": "52817f4e48f31c0113ed2228a1e6aeae59be253097a1d84e89dda23dfbbcb6d0",
+        "README.md": "92e23f4e35df53cb87dcac861fdad66a3fc6a66c815b46fa3939e5795ac3ebce",
+        "requirements.txt": "9841aa85b99c0a149f13cbc6a2b55d4000f768b3e5dfe833906c21760e5cf803",
+        "smoke.py": "d5ced8a2da5a47bf3a4313b6864af3d6e16b7c25bac3712a31ba3a13ee61cf77",
+        "src/chrome_launcher.c": "0b76b083caae60fd47289b9fc0b41e40c3352ac0d25872ff74b9771b4b5bef22",
+        "test_cli.py": "2d826d556597a3e457a3e5afe1bfdf2ba129671ecbf21619a7d842b3e9070fce"
+      },
+      "updatedAt": "2026-12-23T08:17:34.019Z"
     },
     "mcp:agent-search": {
       "assetId": "agent-search",
@@ -23,11 +45,71 @@
         "path": "../agent-search"
       },
       "installedPath": "../agent-search",
-      "commit": "e13aa8b491391023fc14b7486c410a1da3bdb722",
-      "contentHash": "34055936b9ff02326df96f08a6d3547e9cca76823b326cce659073cf3b39afc4",
+      "commit": "e4987c49351831bec06af491f0a3f5ca9df71f1f",
+      "contentHash": "c6072d52b3a1471697ab738433935110aaf5ad7c6bb7385a173dddaf01aef914",
       "version": "1.1.0",
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:40:07.982Z"
+      "files": {
+        ".github/workflows/test.yml": "aa967c7773aa9bad33c96e3669513b5ef2491a7128b8bcff7a33072f3a0ebfd6",
+        ".gitignore": "f0c63f24a5b5547d03ce5e69cc4c560a24b4b09a1f7bc472ed4681f86c09546b",
+        "AGENTS.md": "1652b4ca65cbaa01e684232002e7e63fc0e742de1e8de7e43aeef0e1442ef6e2",
+        "data/cache.db": "08c77f396f20e758e4f7eb3b8eaa2617f3fcfec06e4c26b66655e4edfd622381",
+        "data/cache.db-shm": "f7635efe7b0675f134c59b6505002fe3e77c09e451f0e01400896648d99cbedb",
+        "data/cache.db-wal": "94535d36ce9284d98254ac12b20879dbff2c48d77e0ed048c21ac4948330c403",
+        "package.json": "e35ff15fc4e9822ac616565886c64831805796cfced0b4f1d58dd71d9263c20f",
+        "README.md": "26ee07d585ecd119c5c09a40247e9b36a7138a6025dcfd95041f7ca7ddf2ea8e",
+        "scripts/check.mjs": "3be51d431b6c9f05d5b1595ef91ad766f2e69d8d22882ab2f0eaa0b4bfdef69d",
+        "scripts/test-helpers.mjs": "69180468c3ad555369a7840eda72382676d0b3b8646bd89e90ad8465a88fe5db",
+        "server.mjs": "9a3767369211bb00be29e5e05ef9a3218041e6ccc2821154457015855f75ea4f",
+        "src/cache/key.mjs": "1c5031c7df330dd727b551e94cd81316c27459937e385b1fe294febb18a06eb1",
+        "src/cache/store.mjs": "5d03675b3230faeeac8a0a75cea122af08624b1dca5d7da1134fc7a6c7f34130",
+        "src/config.mjs": "72a02b65fef309187277951f35ed958eb5de86b456b8dcaf85195c84b1b46185",
+        "src/content/excerpt.mjs": "8dd27e270f7711ee2319fa228fec1d2ba1a39463f8bfd0e4fdf7801c0cf5c6bc",
+        "src/content/extract.mjs": "e3bb5a18f7a7489499769446b991878d25498b8a3495ba7105f0178db3980f6d",
+        "src/content/html.mjs": "51146f12abefed368f356c3a662c000e64fe17cee408a2e9cd6e9f7423641f1f",
+        "src/content/tokens.mjs": "e924f04db7b08b7ffdaa4eb0f61694ec453dadc264ebe63a61c50787aad19d92",
+        "src/errors.mjs": "390af4e80e1ef4612ca45cc7747c1e134e0b267c618acec53a5ad6072244bdf0",
+        "src/network/body.mjs": "2d40b5576560e40ad6d00182d3534b95b98cda52e24020fd4a5e98c057e0546a",
+        "src/network/policy.mjs": "28600d7c45d2a55819cb1515500228df49f736b980b43d00f27f95341d35a08c",
+        "src/network/transport.mjs": "3e3cfed606910e21d70e7885e9c503865bfaf946e540433bd25f03f190f2a287",
+        "src/search/breaker.mjs": "c4553f820a3b9eb4eb4a18c8529bcccec569e7f653e0dfc21b98573cbd7a005d",
+        "src/search/deep.mjs": "71c244503e19a3e358090808a009c722f68c5ef15d2e25aea2329c599724a785",
+        "src/search/fusion.mjs": "89cfb14c538d3cd737a9d2a5fbf70e042913366019f022363deb798e31134126",
+        "src/search/index.mjs": "40aecb773731ab1b3f14c70ff56ce3ebe0d790f80a87465ebfea5b33c41c43db",
+        "src/search/normalize.mjs": "554984ae3609dd5d176431fa9cfdeea06ef289c5115e7c2f9e9a305b069ddfe7",
+        "src/search/providers/bing.mjs": "1c4056e723d8188724e5d61179b933fadc1f89ab9b0380d8602400a93fa5c9cf",
+        "src/search/providers/brave.mjs": "927dba17d39a96082933a7b2309cc69861f8f633df977aac4fcc53bb6311e666",
+        "src/search/providers/contract.mjs": "6e84cd60bfd68450743fb9a3ef6663eb6048d6605116b1fba02d5b7ca04e834b",
+        "src/search/providers/ddg-lite.mjs": "ee080907307fcb5990da27f5c8225155c24c90f0a9d8f2629ee55e07ae114da9",
+        "src/search/providers/ddg.mjs": "bfd131ff66ceafad49e1a32aabd71d0305c869e33dbb6e7568386f09c8575b36",
+        "src/search/providers/so360.mjs": "d6172d9ae3ff0fd7af162e88f4173c458feb8ead22acb9dccf84991ac5bb373e",
+        "src/search/scheduler.mjs": "4880459afab34d704c0e81d9d939bac52c611c950cc62c54028b8bdbe6b0e1db",
+        "test/breaker.test.mjs": "3b321e321f8db4e31a1d41bbddd4a2c2c45b8ee79516fbefa626edc331c50fa2",
+        "test/cache.test.mjs": "cd438c34d12cd6ea6ca47dbf8e84d23a435b70864dbd2581d65f08fb18a9ab63",
+        "test/config.test.mjs": "bfbf64924817f3ecd69b1a08f43d82ee26b02f3522b787d545ba1b651790569a",
+        "test/contract.test.mjs": "79f3e138935cc8e3f00e3a6f0c1fd959321042396dc334742574612ab71d25f3",
+        "test/excerpt.test.mjs": "b0e83ff57566a342add4b15000695ad7aa499b54f1a728cd00d3269644fd16cd",
+        "test/fetch.test.mjs": "d964be008c1c14c0deb24640789c059433d19da7a9d52d1b0543db172726fc50",
+        "test/fixtures/article.html": "44274a5b6ec30b6cf69d6f21b78d2c7d3825a44b84fa9b5d00f88af47668cac4",
+        "test/fixtures/bing.html": "7cbdc8276c3bb77f5dbd2e16882bfa72b8ab525d5bcf870fda23c8907dc9f7f9",
+        "test/fixtures/ddg-lite.html": "e4c78dc23e9a010bc23e2b87c97413b76337c7484930dafed87069b39605d9ba",
+        "test/fixtures/ddg.html": "84720f70b047e228d1b9fb5ad3dfb48c2d78621a7a0c85070adbf342895abf31",
+        "test/fixtures/localhost-cert.pem": "1029e8321154d7af7ef6be6259a20bbc8342e7e21b1ab2575e12038496e14dca",
+        "test/fixtures/localhost-key.pem": "42f1befc486e1343ce06990304ec777662c7e800e972a4d17ac784bd57ba9ecd",
+        "test/fixtures/so360-p2.html": "f1b85e89bdd489cab4f345f0e80b0bb6f485dae8c350e92a1417158fdda09458",
+        "test/fixtures/so360.html": "90b3372ea9ec1ac4a8b46b3a49edf2dfeea17f225a79e28f0f740e434630166c",
+        "test/fusion.test.mjs": "9b935c457bed7a0fba9bb29ac8c60e9418ffab1db4203cb27020dd6dd9363a15",
+        "test/network.test.mjs": "8ba6e2712f14640fda46cdc71de5eb4e5f320ab4b133398be74d784e7efbb6de",
+        "test/normalize.test.mjs": "96d88e6d3ee639942f671aa0f5afd07a28aee93b5531f06587bf7b1da2c24bf2",
+        "test/protocol.test.mjs": "5af5f83409491dabd3b88c26c23dff09c14f3e4a2056f78ad842b6b775b68d31",
+        "test/providers-so360.test.mjs": "b93e59bc8f60b26729280b5e803f42d063b2da77ea502338befa5b8e8613899d",
+        "test/scheduler.test.mjs": "ebedd2b77806d1ed8c4e41ac760237cfb8e4ad91f6ac821474a8e8fdca387306",
+        "test/search-advanced.test.mjs": "60d2e6a08a5b8e0f41348750395abd614236827b3c60fc12f6d1cdf2a97c0fcb",
+        "test/search.test.mjs": "b90d2e996630339893f22f275306907d592b5ce15c7eb0a884b3d08762fa0a62",
+        "test/security.test.mjs": "d648bf142c33f9237a1d8f96c911babe354d0b14742d2948518fb76f8993eb8c",
+        "test/tools-params.test.mjs": "0039fdae05547eca45415028fc941f00cab8e27d10f7192bd8f3776421398526"
+      },
+      "updatedAt": "2026-12-23T08:12:33.066Z"
     },
     "mcp:agent-toolkit": {
       "assetId": "agent-toolkit",
@@ -57,6 +139,25 @@
       "installKind": "local",
       "updatedAt": "2026-12-16T08:40:07.530Z"
     },
+    "mcp:computer-use": {
+      "assetId": "computer-use",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../computer-use-mcp"
+      },
+      "installedPath": "../computer-use-mcp",
+      "commit": "b4e04a4e1adb862ed2a86f9b883b5c3e89b6b9cf",
+      "contentHash": "d6d2132ef02e7f1d38c5046210d9d419e4f9f686afe93103804fecdcf20169ab",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "package-lock.json": "d334c973c97dfdc0a43a7992eb18d4115fd60864dbca7e540831ae913bfb3c97",
+        "package.json": "5aadad72185b92efc3ff86855e7571ab90d0282e5cfc90fb72bb4cbd7adebe73",
+        "README.md": "78700d51008a086afff52cb160ce81240f61babcf8ef2d4914373cf6469450b3"
+      },
+      "updatedAt": "2026-12-23T08:12:38.735Z"
+    },
     "mcp:email-mcp": {
       "assetId": "email-mcp",
       "type": "mcp",
@@ -70,6 +171,51 @@
       "version": null,
       "installKind": "local",
       "updatedAt": "2026-12-16T08:41:14.456Z"
+    },
+    "mcp:email-pi": {
+      "assetId": "email-pi",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../email-mcp"
+      },
+      "installedPath": "../email-mcp",
+      "commit": "47d131365f787b537462e87ca9c12bd207acd823",
+      "contentHash": "6ee1abf9747b8be228de230537bd4ba67765ee2133d5e9bcd6843e5a11757bbc",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        ".github/workflows/test.yml": "d5467b6295c83644856d9c4ad6c74a25c010096af3fe4251a2e7d361f5ab0852",
+        ".gitignore": "2f6f90f5c8c8716ee636633e870c1d61184267644f36b2a83a5198309c67139a",
+        "AGENTS.md": "252b4a5f2d4968931a8c51263b3c9416153c84bad88ecb69f69e330647b2353f",
+        "email_mcp/__init__.py": "d331f4206bfe113deea817e39662bc1b59a91503a0f680a6068d60de6443b979",
+        "email_mcp/config.py": "f2cd626763a9c9ab01486a1f19623d96cf5f23f27c4d3cb30bca1e6b0f0a7997",
+        "email_mcp/imap_client.py": "f95a777b9779fb42b4c597a8da5870451bb5949b47dccf2f5005e93e48777c74",
+        "email_mcp/mime_parser.py": "605bccdc083da26173cf8cea13c9de966e0e60964ebb71db9c6407a638179591",
+        "email_mcp/protocol.py": "326903d2932d467240ec1219ec123ceae5fbd0afe0fb2c501bec5324566d2de0",
+        "email_mcp/security.py": "360f29638b61de3efb8a2d957ba01f0101d195a05d1a5c835b43386d5b07a274",
+        "email_mcp/smtp_client.py": "ec9f763a68235e5fcdc8fcb5464dd9ef3fa0e8f5aaf18463461c2af6e727fa9d",
+        "email_mcp/tools/__init__.py": "99b6e33aafaf9a0b38cbcc93e68b33a808b1f23055f923d5d4ab75478877aa2c",
+        "email_mcp/tools/accounts.py": "ec5d552c059d527faab04ef7ff7c7bdfcf714588d501814a6931d23e6d93b12e",
+        "email_mcp/tools/messages.py": "b9a28489356bacb476e5d5a5b71362f3f4c11c3d9254cc15adee15f8dea07d1c",
+        "email_mcp/tools/schemas.py": "f0d50957b7ed49d9bd39fa54ffb58ffb096609aea740c978667872a1ecc38e3a",
+        "email_mcp/tools/send.py": "b0ee215996f702d2a4e36e47702d0fd0d9f8f688a2d7869ddf4f9e6cb33d4466",
+        "email_mcp/tools/validation.py": "e97cb2a90ded3958e9d5ab127896bf653632293bd69f86e9e343e75889e5ed85",
+        "email_mcp/vault.py": "f2352f288cbee1e48396dc84163e54e385704529ec45b413a8725f3d639e1728",
+        "README.md": "69a5cf5d1ca7e4babfe14bc6075ca224b49e2f4e588de29a6fa09110c11a80dc",
+        "server.py": "063d63355fe2a78ba24711e0469fd5ca0b383e4756d0c6240103fd9a14b9d62b",
+        "test/fixtures/test-local-cert.pem": "5e8d48d3c5912592c4ea6daf940b4062e913a8d775737648f60fc73ca6c27a3d",
+        "test/fixtures/test-local-key.pem": "d1f5f76ec595aed0c8b0b5eb0fb0d2934b6a7d9ddc2cc1c0fb8aab2cb65729ef",
+        "test/helpers.py": "e81dca6eaa4d6fe9cc13cdbc70c21fc530ae6413f59d662b765009391ea83362",
+        "test/test_email_mcp.py": "7cb7edcc44fb7855e501e2e78505d08d743a107e5633627f7e925bf28ab0f998",
+        "test/test_imap.py": "febaef3c7aa8acc844dbacfddf7340f1e4de861f3659350a67cb483a944c1a1b",
+        "test/test_mime.py": "3c36060654662ec4c7a1b802529c901e06a7106792194173d6a4e725e99d74ae",
+        "test/test_protocol.py": "7216d5a8b9828b65a3023f7b837d7919d329ce7c95881d80356611076b76d65d",
+        "test/test_security.py": "6d4188d991466462f0c0a7a659d94e1cd7b8e7b0802ad4c73ee26246e5e0aa57",
+        "test/test_smtp.py": "27e7578150bdd0346fc386d3be8943ddb25b45a939c8a90207d0db14a384e762",
+        "test/test_tools.py": "2f06568362f46e086ed9317d4de127abbef75664456b97020afaf9e5c457adc2"
+      },
+      "updatedAt": "2026-12-23T08:12:38.261Z"
     },
     "mcp:github-mcp": {
       "assetId": "github-mcp",
@@ -94,10 +240,40 @@
       },
       "installedPath": "../machine-facts",
       "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
-      "contentHash": "1d5087cf96b54cf9351bce6535c8876a9df5793faacc03f177276926eced385a",
+      "contentHash": "715d54b65b3b36398660e58b76a6801a40bfe3acbe23a102169d1bdc03c362a1",
       "version": "2.0.0",
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:40:08.249Z"
+      "files": {
+        ".gitattributes": "56b3c96468577c8fbe5c7b3969460e95b1619fd200baad2d3adcdc408eca4c9a",
+        ".github/workflows/test.yml": "f3ae279cc0e6ad49464bca2175ef4aa04f50bacee59865362bd4921553a46838",
+        ".gitignore": "47b275e1e43870797fd0f56b24f57a884a66ecf7979f6b19fcdd264c92d39564",
+        "doctor.mjs": "63b307c082e65672a3fa2fb1bf645b4698a93ae16addfc2ea3d5c7fc70259edd",
+        "machine-lint/machine-lint.ps1": "19795db2ea0c154a4f0a05a59a7df705c6c13d5d684bf3b2f1744f5d648840d2",
+        "machine-lint/README.md": "6fdf80cee41221cb01f65ee39c089ac1867641cb563c01238498b2695944cb5c",
+        "package.json": "c43bb26b2caa4435e17b959e7d5472f7222e1de10253a083a71a739db83ecb25",
+        "README.local.md": "e9157ccbb68662fd10634447efbda188f24ca48a447e0f01e0d4fa9ef498fc2d",
+        "README.md": "cd929cada41bfc5a43eaf3217ff4e1d920dbbde0ddafd926dc78ee0f8c04649b",
+        "references/accounts.md": "b3010b1e627fc0bf670a445e2eca7891266c596ec2bdedfe3fabb7fae6dc8a03",
+        "references/core.md": "ebdbd3bdf163c8f09891f75cd1bb42c857ea59bc50ed084bef8a4fac888b90e0",
+        "references/mcp.md": "1671f0d84c5fec6c1519ce22ff1f01792d772feb3b46fbac2013ea85aa2e90a4",
+        "references/network.md": "af5953d3762f0ef40f8af5852cd15041d0db8daadc0884dd95e8eb9e1fac9b73",
+        "references/pitfalls.md": "6ad383f506e08e5ec45de808eb91fed117232a31a7368e8c341ba3a919b7fe55",
+        "references/projects.md": "95acdfd865e56fb628848d6398689fde0f16cceca80155e9fb6e1f1e7eb3eaa2",
+        "references/README.md": "e90f1b08ff868bf15b317392fd515142f1f97019b1d2801d097232d6f7ec9fab",
+        "references/tools.md": "7379dacb82e4d7f0688051adf791d63669582fc13281cd963df9b8a008d61bae",
+        "server.mjs": "d7f316347430360f28b3215197c01e3747ff03c22522d63dcf51438dde742c67",
+        "smoke.mjs": "4d7593df21a95f31af13c397183bd8a4450c38eed2b259060a894cabc9f73bcb",
+        "tests/concurrency.test.mjs": "1c6698f563195a3e355b3c4e3dbd490e91c72d6f8c95afb752cc4ca1e0255695",
+        "tests/doctor.test.mjs": "a2353cc8851dcc0e610bf9743945138ee71636d1d84010a10efe9e6c9e5b342d",
+        "tests/facts.test.mjs": "36bbb67f042216538cdd875c960d149d0665ea148fcdf634496970e89e04e050",
+        "tests/guards.test.mjs": "8ea6bcce763ac8050e2e765136928cc35cf25c29f2ecc1b696c9ab4b59dc753e",
+        "tests/helpers.mjs": "ee3bf2799d63b6563b132474eaf9799e6f61e09c77e23a31bfb73a19e87b06b4",
+        "tests/lock.test.mjs": "1be04129bb124db6f5063ada010a32f4186b9588c25032e51eda6ddb9625609f",
+        "tests/protocol.test.mjs": "9acfd5460a50a6369e265afcd2192e93c3d64456aac9498d1db2b84553d89667",
+        "tests/rules.test.mjs": "26f9961ace48f3cbd968bbcd6c5446fb43421434c079aa0eb3057ef166ec7788",
+        "tests/server.test.mjs": "2f43291856f12cba9e23524ed6a9359c3f80766f4f0a15b088175677a1b4c93d"
+      },
+      "updatedAt": "2026-12-23T08:12:34.758Z"
     },
     "mcp:memory": {
       "assetId": "memory",
@@ -108,11 +284,83 @@
         "subpath": "engine"
       },
       "installedPath": "../../my/memory/engine",
-      "commit": "45ba5c61126e453127bfab20eeb2f70010eac09b",
-      "contentHash": "2829753bcd934162d5fc4f53d8f4f97ccf37c320a0fa1fa5e133f1f62c197ebb",
+      "commit": "52a7baabd4a664f1dc0e3c825761b9bc618c1ec1",
+      "contentHash": "685b4f8fd3559dd7d7163f82d340c8c831b08afbce19358bbbbda139abaa5059",
       "version": "0.2.0",
       "installKind": "local",
-      "updatedAt": "2026-12-17T03:00:47.754Z"
+      "files": {
+        ".gitignore": "e2b28750d711e04cd7e38d86e1526d9fe976f16b581a48e291b7b5f9496b76fe",
+        "config.json": "1c8f24baddb8b679d5e8cb854d4e096ed44259e483ff380a73c7d0297465b675",
+        "package.json": "2c3ed5ec370d690571046c465e229a544eebb756082e9378bff9f5d5ebb88265",
+        "prompts/daily_consolidation.md": "adb1141ae245f8ae589f1e7e97ffc00dcd378d79d1507fbf29eaf90d97d2c7f6",
+        "prompts/turn_consolidation.md": "dc46d66d06b2395503814ff0e3be64e26481eeae1f171ffd75336305c00e9fef",
+        "README.md": "c8b51653e6e019e367c7eb0d8e5a3f0b8762f5bbe00ddefdc1f24a2ab898b2cd",
+        "reports/verify-20261130-200105.json": "41477ee822fa9937bf35679471b4fe55bc5ae89f921c52278dbb7735a8f28296",
+        "reports/verify-20261130-203725.json": "df5e572d29c95c2d55386753eb357f6484a39d08726a417a71cf4959358620f5",
+        "reports/verify-20261130-203731.json": "9d5566f5ca4a62bb923fbed873d868fb753d19b9bb06c3de9f485c6099c55baa",
+        "reports/verify-20261201-070747.json": "f79c786e9c77a7757b0a5b6999fae6d834c464a214afc73ccefea14aa2ba4f74",
+        "reports/verify-20261201-070806.json": "d8478cc9032a5b2057ba221c23c490c6a4771fe30e0239451234b6d8f9bc4806",
+        "reports/verify-20261201-200700.json": "d7cbddbb2eaaacd7256634bd1b58bcb323cfada7420fee052585dc3d0650718c",
+        "src/access.mjs": "13264c789ce54aa16f7b893174507467539d2ae8062ffb92fb3cfc24801c4db3",
+        "src/apply-draft.mjs": "8200f00737c42e0acbd1a0063f256faadd0457f689beecd1d5d2fea493ae8c81",
+        "src/audit-content.mjs": "589d56939ac892f252f4a4dae84da9a52f131686f2ae10b9e1595e85b7c6092e",
+        "src/consolidate-run.mjs": "c1e344dc0b6a55a5e70caec0471c2756172bcd11ccd3cca086d62d7f768f3363",
+        "src/consolidate.mjs": "45e59d0b082cb4861abe707d60694e9b80cfae06686a3f3915bb2f951708e795",
+        "src/context.mjs": "1c3a551aa81a01cad5ccde8b4c7d7c28fe30130869335c130a614ae67aa17ff4",
+        "src/diag-recall.mjs": "a72708e717c34a6c5dabf35305ef5ad8e07fb5add8d1cf988f7f3312c1a3b341",
+        "src/events/adapters/index.mjs": "c5e7558f78b71ba1000f6758c8e03afd3089c52e4d3162b087418d9024409ee8",
+        "src/events/adapters/my-agent.mjs": "f184fc6884552605ad293471d5ad204177ca8505894fc54be9061970516cfee5",
+        "src/events/adapters/pi.mjs": "d8ab929f8de6a71997d422dc98e79686325bc83870936813652298e0aa3ceb73",
+        "src/events/collector.mjs": "60bbfbbe94ebd9621645e78b81add8bff07b1424e96ad8b878a977d435ebac10",
+        "src/events/cursor.mjs": "3d1a360aa42322eacca2cd3be5f35bddf66b664c1916784d2d70b4a9ce5dd7e1",
+        "src/events/normalizer.mjs": "3af3d5e4773ddbb22ea9a38835a277de1347f4d1236b6e9e51509c890e09076e",
+        "src/events/redactor.mjs": "c6f1b14cb41abdda35379adf315b73e27444ad8ebee021ad72d4b7119923e2ec",
+        "src/events-collect.mjs": "19b046506479b41d51661d3068bc70fe15c530913e41be2fffa1af0799d3b4bf",
+        "src/events.mjs": "e8d178bd4c279723662893e29da71f5f7d0eac87ffa670a4a73a8685aea177c1",
+        "src/lifecycle.mjs": "161189f1b1d247b4fd0211428a942374c1ff558b01ceb7383b52ee4b05285a62",
+        "src/llm.mjs": "5dd2e2cb9995ad6d8583627a78b23430d145a0ae276756624f7bd2a264870de8",
+        "src/mcp-server.mjs": "4b8202e4de025eefc9ae20a292622dbf25573b01841f054f3f8fc042e9d7621a",
+        "src/parse.mjs": "d80a766d7ad6a7d982742ec6ca4d4cdcdf1a9835d63ea8f3fb32fe4caf71afbb",
+        "src/retrieve.mjs": "074fb70da671cebe3e9a9cde2b6e9856311154ca68d160b5c038df69aa7f68eb",
+        "src/retriever.mjs": "1b718a7fcf4b615e2ca38906636ba190a293e0e5ba3fa4ee4ef70f18892a0ea3",
+        "src/scope.mjs": "e4b37ad38916f0b5ce1cb7b7e7ea55648b96df17b2066bfbb27683b27143b42e",
+        "src/selfcheck.mjs": "e44c15b56c5fb1add7cfe0472db6df038bff9d68586b370c8680dd53dd8816be",
+        "src/settle-gate.mjs": "5aa24f8db04bca194dd7f517061e626b50eb46c3856b85838e3ca59249494222",
+        "src/settle-queue.mjs": "5f076b5cd0d0094e7c439b34b0ef1d09f2bcd3f720dc0b952ee3007c5d22b1ce",
+        "src/stopchars.mjs": "621da73619f4b4d630ccd33db84f3ce94bdfbaa077c9ab905e546cd456e88815",
+        "src/supersede.mjs": "288f7ea7558d9851d8f5ea6655b4e295eac98bbc9cac62a8bcc977c6afb53f3f",
+        "src/tokenize.mjs": "bed5c85592c628c39965683eab0fea6e55a95965b9a716271f71548d09e55592",
+        "src/turn-run.mjs": "e066cdc4d1e75bc9d15e436ef5d590f34347aa7403ebcc0d91e5c797296cb387",
+        "src/vcs.mjs": "3a3f982e20f213b030e1b4728967eb5c361ce9af25dd673e86609c6875f79633",
+        "src/verify.mjs": "c966bf84dd99db3a87d82dfcd8e4c88bfc7da57b992b204f1f34e683c375d10b",
+        "src/write-entry.mjs": "c844141d1258eb70bb3bb8a9d8d452568b4205626d9e63eceeb478c0f3cae198",
+        "src/writer.mjs": "53c5b09ea42ec8f03055a10d6efdec0a6fd33ae087da6b0dbb2980a26f0ed79c",
+        "test/apply-draft.test.mjs": "d9d5929a752dcc4c4f56917ad7d9291c972f3818b66abc223b8fb90f887e42fb",
+        "test/consolidate.test.mjs": "b2820286fc06bb39b6d1838cb9b2cd4c5e2fb9fd155a71ff2cd8f5a42ae796ea",
+        "test/context.test.mjs": "5e1d644e3343d359aa3de340888cb5db4cc43be6a9c53e40d13ddbc69c14d826",
+        "test/events-adapters.test.mjs": "7bbcc6200622ef1c87b88152262991f18ad0c2922e9f19dd9398b1582e37ff21",
+        "test/events-collect-cli.test.mjs": "9de587c1a61250a13ed9c8957aafb140706314e28bc4e90218c54da3fd50c0ef",
+        "test/events.test.mjs": "c9e242737135e52fdea915022db288d558e517f0eddf88aa83d40e621d55cbf7",
+        "test/helpers/add-child.mjs": "1895fe44b4960f4212c15b60bd57b4396c7408c9451378360a7f2617a357fc80",
+        "test/lifecycle.test.mjs": "1cdf29790e8178c3007169d92b1257b2b4ad605f16be5303b91ea5595b6480cc",
+        "test/llm-config.test.mjs": "305afd7bc6cfa12b883804537f69b18ce1f9f5c8168d1b83d75ae97a28ac4ffe",
+        "test/manual-queries.mjs": "22d420d268516e3e1851fb9a6d250560d6e124aba9f84f5f7d06e5bf20375b62",
+        "test/mcp-modern.test.mjs": "af136673fa694d4b576036eade42b08e3c1f0c1d115888305c0ec5abfe8b730b",
+        "test/mcp.test.mjs": "a77bb9fb9e6ad59b9a8c052dbee93be7b23e01b331b225acd2e1ee912ae19a63",
+        "test/parse.test.mjs": "97c803b5be37ef6a0cf20606d34cc35b54878b300e531d05228aac2d413d9c6a",
+        "test/retrieve.test.mjs": "0dd1a6e8e925a096960f5ac7bbfcc982b00c34ceb3bd7ac4540fd74e5ada5d74",
+        "test/scope-access.test.mjs": "d1097d6d45ca92400788bb05164550d1663379e796cb70f43f9511fc2e7f2437",
+        "test/settle-gate.test.mjs": "61fee3ab92f883e3802fe7659d1d7bff21bced14d1e9052981aec347e1abd878",
+        "test/settle-queue.test.mjs": "0dd13a12dd3b2a5c7f795a6a149343e964aad104e64c2800408ca0df6b8fab56",
+        "test/supersede-git.test.mjs": "28d6b063be7f664c6c71d181ddc5cc5fc13ab67b6bb7889ea54078f65a2c612f",
+        "test/supersede-lock.test.mjs": "041af7e5da58bbdea022b772f75da306975a2c0565514703bdcf2fd2d6353a0d",
+        "test/transactions.test.mjs": "c91cb1e61c5444056c601d5419547dc14b642b2736a246501f362124d0d94d1c",
+        "test/turn-run.test.mjs": "ae40566c9a8977cd1d73d289ecf925fe1602e46686f7222e69ad1b48eddc4a07",
+        "test/vcs.test.mjs": "b30026119ccf400c162722bf7015cd40951ffd2359be00bd957537cd89cf6246",
+        "test/write-entry.test.mjs": "b276d873ed48fba808f6d67ca4a98b4f5b1f1ce522d5742501342d633e400f8e",
+        "test/writer.test.mjs": "21269c32539423d5f31199222d6e6d7d0c1ac455070657c2424bde597d7a9a8b"
+      },
+      "updatedAt": "2026-12-23T08:12:37.335Z"
     },
     "rule:global-00-instruction-priority": {
       "assetId": "global-00-instruction-priority",
@@ -123,11 +371,14 @@
         "subpath": "global/00-instruction-priority.md"
       },
       "installedPath": "../agent-rules/global/00-instruction-priority.md",
-      "commit": "aaf23b3c43f0eba283e2e5fc5df29c59a99dd673",
-      "contentHash": "df8ed5d2423677c74f5363d2842217b2f428d05678ae89f12a074e646bd8b968",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
+      "contentHash": "4b6135a11f5632457ddde05538529cf82b88b9345122899414a73be580ab52d8",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T12:16:57.597Z"
+      "files": {
+        "": "2194592c509536ac8c1ed39fa59da7df3760d014bd2db9138cef95ee0d6efa3e"
+      },
+      "updatedAt": "2026-12-23T08:13:58.090Z"
     },
     "rule:global-10-authorization-and-data": {
       "assetId": "global-10-authorization-and-data",
@@ -138,11 +389,14 @@
         "subpath": "global/10-authorization-and-data.md"
       },
       "installedPath": "../agent-rules/global/10-authorization-and-data.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
       "contentHash": "0145ba215e64838f187fbcce061bccb4282cfe6c93b6aef2e58f83b5ccd5ba03",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:19.905Z"
+      "files": {
+        "": "8f38e27abe87abd59dc89a68ad2b66ebae3a8d9282de87922a5caecb52b14b57"
+      },
+      "updatedAt": "2026-12-23T08:13:58.626Z"
     },
     "rule:global-20-engineering-and-files": {
       "assetId": "global-20-engineering-and-files",
@@ -153,11 +407,14 @@
         "subpath": "global/20-engineering-and-files.md"
       },
       "installedPath": "../agent-rules/global/20-engineering-and-files.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
-      "contentHash": "46179ad7874985e9d2353d6a3fa891eece138df08fa4e9c0cf67fde1548c4c91",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
+      "contentHash": "22ca50ce360d95ca725fa879002f3fe1794decfc36e05d57c6d7fa51a18887e4",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:19.993Z"
+      "files": {
+        "": "fa65fcf4c466645d2ccbce8eae6b0b32885795ed7f2d04f4ca1484f8a805c3e9"
+      },
+      "updatedAt": "2026-12-23T08:13:59.163Z"
     },
     "rule:global-30-facts-and-verification": {
       "assetId": "global-30-facts-and-verification",
@@ -168,11 +425,14 @@
         "subpath": "global/30-facts-and-verification.md"
       },
       "installedPath": "../agent-rules/global/30-facts-and-verification.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
       "contentHash": "39e674d0ecbb91fb43a65fefc73d3aea15ebbcbce4ba7689e12d3d4f9621a4ad",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:20.087Z"
+      "files": {
+        "": "a291c6a182131cd65407f6c0ca1916d06eac39625c1866564aa0c726a79381a2"
+      },
+      "updatedAt": "2026-12-23T08:13:59.721Z"
     },
     "rule:global-40-collaboration-memory-records": {
       "assetId": "global-40-collaboration-memory-records",
@@ -183,11 +443,14 @@
         "subpath": "global/40-collaboration-memory-records.md"
       },
       "installedPath": "../agent-rules/global/40-collaboration-memory-records.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
       "contentHash": "6820f5c9d3fdfa8f140bda60599c535007da0d057eafa14d3f42c710077fe987",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:20.171Z"
+      "files": {
+        "": "fd687dbb19e029be56cfe7140105e8df11fefad6263b73d52eac327ba0e1f3e8"
+      },
+      "updatedAt": "2026-12-23T08:14:00.230Z"
     },
     "rule:global-50-tools-external-content-security": {
       "assetId": "global-50-tools-external-content-security",
@@ -198,11 +461,14 @@
         "subpath": "global/50-tools-external-content-security.md"
       },
       "installedPath": "../agent-rules/global/50-tools-external-content-security.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
       "contentHash": "9e91bf9506e59954b4334b1406b49076baa399aa0d8fcf88fddf08680adefe6b",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:20.264Z"
+      "files": {
+        "": "2f62779a43582869f2a0e64b08cc817f100eef1a4814f52d60ad830e592a499b"
+      },
+      "updatedAt": "2026-12-23T08:14:00.741Z"
     },
     "rule:global-60-reporting-and-completion": {
       "assetId": "global-60-reporting-and-completion",
@@ -213,11 +479,14 @@
         "subpath": "global/60-reporting-and-completion.md"
       },
       "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
-      "contentHash": "2a2a407fc6b2fa978410fd493428c4033c54cc7cd9dfd06bef0dfab2385e2572",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
+      "contentHash": "29c2f6c13bb4836ff59213c10762b69a069ba07d48438f43372c670809a9e9f6",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:20.386Z"
+      "files": {
+        "": "e2fdb047ee6cfc5f13863637e43195381ab634b0f255f6a2bebada9c90d66748"
+      },
+      "updatedAt": "2026-12-23T08:14:01.180Z"
     },
     "rule:hosts-my-agent-00-host": {
       "assetId": "hosts-my-agent-00-host",
@@ -243,11 +512,14 @@
         "subpath": "hosts/pi/00-host.md"
       },
       "installedPath": "../agent-rules/hosts/pi/00-host.md",
-      "commit": "a406aee7c7fef7f383975bcc6a5440207123108a",
+      "commit": "3f9f417759f3c1d14ec0e7d09684586f3b4fb3c4",
       "contentHash": "f75c0e6f644b5c8abf40479474100e4fc4180c2e0cc732cfbd270b44f97b4c56",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:20.654Z"
+      "files": {
+        "": "1e628a881a2df8d2784653379e5e17e61f5501404849505e1694f3bfe92e5102"
+      },
+      "updatedAt": "2026-12-23T08:14:01.607Z"
     },
     "rule:hosts-toolkit-00-host": {
       "assetId": "hosts-toolkit-00-host",
@@ -273,11 +545,14 @@
         "subpath": "skills/agent-toolkit"
       },
       "installedPath": "../agent-skills/skills/agent-toolkit",
-      "commit": "8fe6bdaf1678f3491cf19da26add260df5611c56",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "a1b4c744ab1c36a7ca3c493a5b30fe757d33040343e936713bf3d2fa6b59da21",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:19.715Z"
+      "files": {
+        "SKILL.md": "c645d6a3dccff4ed869a3b0fdd0a77791df99a99521e2e320cc0c0ccbc1882d0"
+      },
+      "updatedAt": "2026-12-23T08:13:50.910Z"
     },
     "skill:blender": {
       "assetId": "blender",
@@ -288,14 +563,14 @@
         "subpath": "skills/blender"
       },
       "installedPath": "../agent-skills/skills/blender",
-      "commit": "bd2adbf8aa24a2c52b5f8be7774430c01bd2ae01",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "64597df01e6acafc7626a66eab3d923b29167e06836c60f50261e93bbf707692",
       "version": null,
       "installKind": "local",
       "files": {
         "SKILL.md": "706ccecdd7865f69defa15b2980cfea0d2e7bf04968e6e2566fded3c0550e404"
       },
-      "updatedAt": "2026-12-22T04:06:57.898Z"
+      "updatedAt": "2026-12-23T08:13:51.258Z"
     },
     "skill:browser": {
       "assetId": "browser",
@@ -306,11 +581,15 @@
         "subpath": "skills/browser"
       },
       "installedPath": "../agent-skills/skills/browser",
-      "commit": "8fe6bdaf1678f3491cf19da26add260df5611c56",
-      "contentHash": "857ac7333c89676b13db744f45acdb7326bd69df5f9783c73c692165fd8e7ba5",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
+      "contentHash": "fc5e624a0bb3687cdca415a7cb33a7ac6e15c38c4742d6842c9a8b07b6bbf632",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-16T08:41:19.544Z"
+      "files": {
+        "references/operations.md": "3f8382e69c695ed47ee66bacc2d9ba01e436e5b14de7648eab5d215f827c2dc4",
+        "SKILL.md": "aab14635ab42c456d140ce649f10b055a5ab694d8b45dc8ebf9159b6d1a88972"
+      },
+      "updatedAt": "2026-12-23T08:13:51.792Z"
     },
     "skill:computer-use": {
       "assetId": "computer-use",
@@ -321,14 +600,14 @@
         "subpath": "skills/computer-use"
       },
       "installedPath": "../agent-skills/skills/computer-use",
-      "commit": "d9594de7c4b2698aa76013db4aab1a30e6acf793",
-      "contentHash": "25227401671a46a3b778ca2fd95af3008962f6a3a5deda5afc5090171a3b4096",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
+      "contentHash": "b3db85c4e4639361b6bc185cecb77b1d3587db7c2e864a26ea113ba5d84a42bf",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "bcb3f0cac3dbc38cb3e06532671851c6a8e2414dbcb547c3f6349c366fa365fb"
+        "SKILL.md": "f6b6fc9c7560a30cece2d4d71a55e6becd9b6bdc52f06f696ceebefb556e29ee"
       },
-      "updatedAt": "2026-12-19T01:39:55.248Z"
+      "updatedAt": "2026-12-23T08:13:52.385Z"
     },
     "skill:machine-facts": {
       "assetId": "machine-facts",
@@ -339,14 +618,14 @@
         "subpath": "skills/machine-facts"
       },
       "installedPath": "../agent-skills/skills/machine-facts",
-      "commit": "87e55502aefa67f6bd4dc8a9bbdd58eaf117a4ed",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "e2cdfe5ba2a6fd06d72892d1adf5dc603284c719874a55955f60c6ed7560d7d9",
       "version": null,
       "installKind": "local",
       "files": {
         "SKILL.md": "f1129b8011b26834e85541f509b9444c7c6c417acfcc215f48764e229e92c14f"
       },
-      "updatedAt": "2026-12-23T06:27:48.615Z"
+      "updatedAt": "2026-12-23T08:13:53.157Z"
     },
     "skill:office": {
       "assetId": "office",
@@ -357,11 +636,96 @@
         "subpath": "skills/office"
       },
       "installedPath": "../agent-skills/skills/office",
-      "commit": "f52990286c51adce766c1daaf7283176584130ed",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "36800280fbae369d344bef6b103b779a477df5fccd464aa718ed90a524e1925e",
       "version": null,
       "installKind": "local",
-      "updatedAt": "2026-12-17T06:59:20.117Z"
+      "files": {
+        "references/docx.md": "f9c0be98eb44a291eb470cb8a49e80a6b93074deff7868a7cbca93622a3860b8",
+        "references/licenses/Apache-2.0.txt": "49bbe9114e49214df2ccc324cb3ac8d1d1aa1c3a0947f94c286765e86647b32e",
+        "references/licenses/NOTICE.md": "f78bf614a680de2c7271deedaafc0dc70bd72981dd6e5614c6285715600f626a",
+        "references/pdf_forms.md": "bb649d8fa8c9b4061b8a027865333847b7fb8f3792633bfc87e5087b44484d0e",
+        "references/pdf_reference.md": "b12b821b0a862460d9ab9e9600de1db32d489396b0d3af6e941d5f0458570d6c",
+        "references/pdf.md": "b735d87edf5552f8914fb90b5557a6fab11effb0ad89fb322839d7e44013874a",
+        "references/pptx.md": "0ae41105b6ad89c74d807360f9dae5271e4510bc45a1b01a66ad1b90c0577cd1",
+        "references/xlsx.md": "77052c0ce3d0d3809dc6249faef0ca6647918bca3d4a1a04923c9d4c046f220c",
+        "scripts/docx/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+        "scripts/docx/accept_changes.py": "e051704ecb935637c40a6fd8e3e98ab5cd69ce0a6c152d1edf01862a7c7de8ac",
+        "scripts/docx/comment.py": "983f774fc48eacbe001b697d29b8483b9299d68b498e07314426967d0fd76ba8",
+        "scripts/docx/merge_runs.py": "d84356020fb7a0eb543728d43ad18595dc123c5b73d1c2aa686dbbbafe5cf2f4",
+        "scripts/docx/templates/comments.xml": "c89bad9ffa3b3fc843d10b1542b54ede87b5c3f3bbf8a12b791ea35f6bac3f73",
+        "scripts/docx/templates/commentsExtended.xml": "1e630582dbb214661b00588d3937722588405374b6d444cc1f0601506c402a3b",
+        "scripts/docx/templates/commentsExtensible.xml": "0bd252f89a34dcbfec414a88fba101b77726ed7c87fdc96a76dc9b54304bb4a7",
+        "scripts/docx/templates/commentsIds.xml": "84cdf36ba354077a87c8ac5448d68ada3737d747e1a8a7b6e38c060049975a47",
+        "scripts/docx/templates/people.xml": "3d3273c725e85f7dce810103055072d6c1577c7e51d88b2f7794b647e7a9cc37",
+        "scripts/office/helpers/__init__.py": "76f39741394ce04105ee578a1cbf784e61987c4077da1fe45d85c03cf0bfba52",
+        "scripts/office/helpers/pptx_chart.py": "4e50694720d6efcf6d308b1b8e6fdb8f797981afddb49b33ea6d2c4a755246aa",
+        "scripts/office/helpers/pptx_slide.py": "e2b8176fa850674d653044642fe741b346221d14fd4f1d93250021e1d99d34b5",
+        "scripts/office/helpers/pptx_theme.py": "903ad967f6bd11bde628f74d39a9f8c1f5ade40c7cc85f96143781e29463bbcd",
+        "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd": "49ec1c03440a9b5590e69acdf92b200fe133697de0b05f43a129fb94d1885026",
+        "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd": "69688ea15f82a870053b9a60c79359063dbcfeec9cdabafabad51a53934bc35b",
+        "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd": "ee7e7e1b9a1340536e25e87c8650a2b90a43b0e67d02d6746cd430048b3c1439",
+        "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd": "607ffb6879cf5d5d765bfdfb2548f3f427ea964ddee6d08a15f0dc781749866d",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd": "4de4390a26e7e44e682ed98b39872cce2620f807f5b0de421567a43f74526388",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd": "71a6e04d3dbb21e4b705da8bb9a3c71e4295a389c15c09bd255f216de238097b",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd": "809f77f658f71e10f5cfbf99e25c895a23a4e62c81210b59a2fe8c7fb24849d2",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd": "06555ced1e626ebcd9bb4a495b78d9596555f945b09161dea6c4cd4d8874a0ba",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd": "6978ba7e889070b0c3cb5b546b23e5a6c3516134afc53b87a21f482ca33f3858",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd": "17581a2683f0ecbfd4c64656f1dff7236a4563127b5d056da750a9fd61e26f67",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd": "aabcbb126609a518a78b007c1e6ab76e1016f136964f3afb3a5eda51584e983d",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd": "2dbfd4719505bf39b568005994a433997cbeac59cebc9d4867d564c94e9ba03a",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd": "39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd": "57567431dcaf5dae08c5f7ae1eeb2c9a4d2d762a912cd09758f620469d226947",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd": "6ec3425c89d6bf6eec5dd0d82c0ed0fb606064b6d4692a696323ee86814de0e4",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd": "d90722af8f1439ae6b82d57858ee0b0720e320eb309cf30371666338aa66d106",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd": "1624b1ee04781508421fd5d8a7a8fd054196be5e1e122736c7ed350161bf4b89",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd": "4048c35b8949bab9f8ac58c2fcd0b534c5626fbe1d2bc88522a3724a0514d091",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd": "7f112630ff0a2bf450fb80ccc7d891fb2bfd70866c4913590d3a91f43744d4ec",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd": "2dd1b7ce7cf5be453fd2db72b6d6072259ede8193db7518c72439fa26fd7ad72",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd": "ec24c8039acb44422b65c2d99af82d4f21007d17bc33c87d36549904a29702d8",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd": "f812dffca0bb66db6e2ec2e01dd19258636b2a5a3a0bb949a2e7295665e0ce61",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd": "2a6b823a7c6da33bedb8ea9be74199db8a907530ecf9d3b31f31f92c4539a4c2",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd": "495debc8fa967b77ed37799747b049832f2c95b2ecdb9f19ddcd68f8c9f96ab9",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd": "335e9ecd40bb594ec4b916ac8c7b9eead4e16fe1b79f9d4105fdb1c43b66bb1c",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd": "86c9ac8549d84af107daac8f6b3b0b9ed1113eae22be8fef4c5f2b606f23ae36",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd": "db28df195a3a1da2c749162c4e5736c94fc4e3d5e20d767d5ff68a37fdd46fd5",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd": "2f7c6b2a8a9d7a7e0dfa32ff3f13856275d83d0bbe968c7fc9954d0f665e7588",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd": "f5e69bc0280a2aae659766f782d2af47738c6c97ffabb0b10a871489f60280bc",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd": "a5db454991de6c9d52db8d2dda43d2f27f4cfa2e62c012d6bf202deef90659ce",
+        "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd": "70a3c67959f9ad2333016328716101bf8b476e682f29830cc9ee8da63dca7cc2",
+        "scripts/office/schemas/mce/mc.xsd": "fc3d4398375c68a8aa0d608dad9003a3e5cc566f3d16a443f92fca3799ed2df3",
+        "scripts/office/schemas/microsoft/wml-2010.xsd": "60580c222b22548a4c306438a631ae2355db889ff59847cfcfd47943445a7132",
+        "scripts/office/schemas/microsoft/wml-2012.xsd": "85e17de88d4c1af45a571732eb862024cd7897e380efa5825bcfdbe57db21a64",
+        "scripts/office/schemas/microsoft/wml-2018.xsd": "b8bf0d8670a8ba8ea2dd441e7f22a81be7dfca520ca93306e99e4403c234a3b2",
+        "scripts/office/schemas/microsoft/wml-cex-2018.xsd": "6731624fcb1b0df9ab0533bc8fa2d8caa09d419b2280285bdda6c9e94d874f7d",
+        "scripts/office/schemas/microsoft/wml-cid-2016.xsd": "73dde8f5752d4047975fe2948d2ea99d26c1dab981a9739e77624a666090272a",
+        "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd": "441556f2bfff0b49a3a4bae82cac5188aaee5419ddfa288dc0a58ce271f2237d",
+        "scripts/office/schemas/microsoft/wml-symex-2015.xsd": "1973a7ede01d55d351c50422ff451a1ad1f8f52cc792178f14b62f75c123e01f",
+        "scripts/office/soffice.py": "1c74202410fc16e0b5378b9f973e2dee96c949b8d748483ff9f1129e3032589e",
+        "scripts/office/validate.py": "a665e391b6d85dfd982d697b108b9707bde90fb87bf89e7a6eec259179001de0",
+        "scripts/office/validators/__init__.py": "09a53b0969b042794ce29e5ee2487db365d57f7e95d691b145f5c60cb98144df",
+        "scripts/office/validators/base.py": "906056aeb02255c4cc0d7f7ad4db28712e238e18995b68bdaf3d445c1b39a3e6",
+        "scripts/office/validators/docx.py": "760e1ba11f707e804adc865eeb82a14ee41810e199ef54765caacdafc20cd962",
+        "scripts/office/validators/pptx.py": "670a057b2348def8a579903599fdcab9dad1c00bb89a009e8ef9a5545a354e20",
+        "scripts/office/validators/redlining.py": "04092727b041df9613d0dbd7cddd3af695acac22872c790376adcd24165d5e9e",
+        "scripts/pdf/check_bounding_boxes.py": "da8ef6c5dac036b39636b1e9b89600f87791190873d21adbf518023deea49a0a",
+        "scripts/pdf/check_fillable_fields.py": "6575c07d6c687483013f5bcf429264d63639d4690279fb235cb01859c257a6aa",
+        "scripts/pdf/convert_pdf_to_images.py": "489abb23e89417d58b344c19a4cd6f846b6a79a1d453aa9349cc295339846838",
+        "scripts/pdf/create_validation_image.py": "7086c2951718080c74034ebbec31f2be136645a968674f0053e484138e7d94c8",
+        "scripts/pdf/extract_form_field_info.py": "1fd07e40d6ce7417df142e397da2036449b50a0d22e86ccb555cda3f145afb9a",
+        "scripts/pdf/extract_form_structure.py": "e81c6f43e3c253c8f5edaf277bbcdec70e1b5e133b675c6dbd35471438a5f550",
+        "scripts/pdf/fill_fillable_fields.py": "6691ee0fd6944a333e81c588bb53f07aa8a838ca6e1116ce7861677f348f2b52",
+        "scripts/pdf/fill_pdf_form_with_annotations.py": "a91969ba615747a32222aa3627cf0d4af70ad021bed440baac3707daab34a08f",
+        "scripts/pptx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/pptx/add_slide.py": "16915b9f0eb49e8fc27c08e36b452248ac8748fbcbd7f1a954353b6b3ffcaf98",
+        "scripts/pptx/apply_theme.js": "e39fd3eee1f7868cae0aceafe890963733646493d7b835bdfe3206e95e58a643",
+        "scripts/pptx/clean.py": "1752e70f2e3e5d2009360fdc957488d5aceb8b180ff485376b604307a994cfef",
+        "scripts/pptx/slide_text.py": "de6865239a8969d257592844888fda4b7b1b0fe78c9fdde11c9430176d446b27",
+        "scripts/pptx/thumbnail.py": "79645dd7e4f42ed0f2cdd652a629d31b9a21f952b7a5a34329ccc1ddb37de7ed",
+        "scripts/xlsx/recalc.py": "caf2b6211711d9cd6cbbe70cc62bf8dc2bffbc02fe492f1424ffb5124bde9111",
+        "SKILL.md": "4c124148044ab8d10f2a41305ff8e1b5b08f889533cd37c2da19bc25c4ee36b7"
+      },
+      "updatedAt": "2026-12-23T08:13:56.041Z"
     },
     "skill:personal-memory": {
       "assetId": "personal-memory",
@@ -372,14 +736,14 @@
         "subpath": "skills/personal-memory"
       },
       "installedPath": "../agent-skills/skills/personal-memory",
-      "commit": "87e55502aefa67f6bd4dc8a9bbdd58eaf117a4ed",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "731ad28640878a16112e530261abc78aaa5258e9e26f7219d2f23d92fa89fe34",
       "version": null,
       "installKind": "local",
       "files": {
         "SKILL.md": "cb8be2a126edc19a38e7368fe956ee470de5d0ca06610afbafa2fcd4be14207b"
       },
-      "updatedAt": "2026-12-23T06:27:48.817Z"
+      "updatedAt": "2026-12-23T08:13:56.461Z"
     },
     "skill:proxy": {
       "assetId": "proxy",
@@ -390,14 +754,14 @@
         "subpath": "skills/proxy"
       },
       "installedPath": "../agent-skills/skills/proxy",
-      "commit": "87e55502aefa67f6bd4dc8a9bbdd58eaf117a4ed",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "aff9e741653a70c3ce95f1ce068b1d2290695ae71ff6ca81ad4c0ddffb002396",
       "version": null,
       "installKind": "local",
       "files": {
         "SKILL.md": "59185ebec95c42f19ca1531432df6477f2260d06971f96dc351f1f27d219fffe"
       },
-      "updatedAt": "2026-12-23T06:27:49.059Z"
+      "updatedAt": "2026-12-23T08:13:56.880Z"
     },
     "skill:zotero": {
       "assetId": "zotero",
@@ -408,7 +772,7 @@
         "subpath": "skills/zotero"
       },
       "installedPath": "../agent-skills/skills/zotero",
-      "commit": "7b61fe8d014e8e5a94a3afaec6a26e04fee4a65a",
+      "commit": "176860b5dbc74402a19ed743376644f25142449d",
       "contentHash": "1dd5b98793ea0c7f59c0215fe660cdbc37380aa48a0bd4f82d2d67d3132d3ca4",
       "version": null,
       "installKind": "local",
@@ -416,7 +780,7 @@
         "references/cli-reference.md": "0d4a2ce691edad96533101edc112611d1d838cb0c0d23bc3fd9147e2aaa4d362",
         "SKILL.md": "a09c824ced68103cb7e047f841d20a760af9ba6b43bd7b28f729fae97fb9d42c"
       },
-      "updatedAt": "2026-12-23T01:38:13.990Z"
+      "updatedAt": "2026-12-23T08:13:57.499Z"
     }
   }
 }

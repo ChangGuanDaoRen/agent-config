@@ -82,7 +82,9 @@ export function hashBuffer(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
-const SKIP_NAMES = new Set(['.git', 'node_modules', '.agent-toolkit', '.my-workshop', '.archive']);
+const SKIP_NAMES = new Set(['.git', 'node_modules', '.agent-toolkit', '.my-workshop', '.archive', '__pycache__', 'profiles', 'browser-profiles', '.wrangler']);
+const SKIP_FILE_NAMES = new Set(['login_state.json']);
+const SKIP_FILE_RE = /\.(?:log|pyc)$/i;
 
 function collectFiles(target, rel = '') {
   const full = rel ? path.join(target, rel) : target;
@@ -93,6 +95,7 @@ function collectFiles(target, rel = '') {
   const out = [];
   for (const entry of fs.readdirSync(full, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (SKIP_NAMES.has(entry.name)) continue;
+    if (entry.isFile() && (SKIP_FILE_NAMES.has(entry.name) || SKIP_FILE_RE.test(entry.name))) continue;
     out.push(...collectFiles(target, rel ? path.join(rel, entry.name) : entry.name));
   }
   return out;

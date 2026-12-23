@@ -47,7 +47,7 @@ export function setLockEntry(home, asset, entry) {
   lock.assets[key] = {
     assetId: asset.id,
     type: asset.type,
-    source: asset.source,
+    source: asset.source ?? null,
     ...entry,
     ...(previous?.installedAt ? { installedAt: previous.installedAt } : {}),
     updatedAt: new Date().toISOString(),
@@ -75,7 +75,8 @@ export function relativeInstalledPath(home, target) {
 }
 
 export function sourceDescriptor(source) {
-  return source?.type === 'local'
+  if (!source) return null;
+  return source.type === 'local'
     ? { type: 'local', path: source.path, ...(source.subpath ? { subpath: source.subpath } : {}) }
     : { type: 'git', url: source.url, ref: source.ref ?? null, ...(source.subpath ? { subpath: source.subpath } : {}) };
 }

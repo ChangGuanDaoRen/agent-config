@@ -36,6 +36,7 @@ function gitHeadOf(localPath) {
 
 export function sourcePathForLocal(asset, home, vars = {}) {
   const source = effectiveSource(asset);
+  if (!source) throw new ConfigError('ASSET_NO_SOURCE', `${assetKey(asset)} 没有本地/Git来源`);
   const base = path.resolve(home, expandTemplate(source.path, { ...defaultVars(home), ...vars }));
   return source.subpath ? path.resolve(base, source.subpath) : base;
 }
@@ -82,6 +83,7 @@ function gitCloneAsset(asset, home, vars = {}) {
 /** 计算并返回资产当前来源信息（不写 lockfile）。 */
 export function resolveAssetSource(asset, home, vars = {}) {
   const source = effectiveSource(asset);
+  if (!source) throw new ConfigError('ASSET_NO_SOURCE', `${assetKey(asset)} 没有本地/Git来源，无需安装锁定`);
   if (source.type === 'local') {
     const base = path.resolve(home, expandTemplate(source.path, { ...defaultVars(home), ...vars }));
     const assetDir = assertSourceExists(source.subpath ? path.resolve(base, source.subpath) : base, asset);

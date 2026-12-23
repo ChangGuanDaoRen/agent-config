@@ -66,7 +66,7 @@ agent-config/
 - 所有路径支持相对 `AGENT_CONFIG_HOME`（默认本仓库根）或 `${ENV_VAR}` 占位符；默认变量：
   - `MY_AGENT_HOME`：默认 `../my-agent`
   - `PI_AGENT_DIR`：默认 `~/.pi/agent`
-  - `MY_KEY_DIR`：默认 `../my/key`
+  - `MY_KEY_DIR`：默认 `../../my/key`
   - `MEMORY_REPO_PATH`：Memory 引擎代码仓库（默认 `../../my/memory`；只锁定 `engine/` 子目录）
   - `MEMORY_ROOT`：私人记忆数据目录（默认同上；不得指向 agent-config 仓库内部或 Memory 代码目录内部）
 - Manifest/Profile 只写占位符与相对路径，不写死机器绝对路径。默认变量展开成绝对路径后交给 Host 配置（例如 my-agent `data/mcp.json` 的 `command`/`args`）。
@@ -118,6 +118,10 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
 
 - `source.type`：`local`（`path` 相对 agent-config 根，可加 `subpath`）或 `git`（`url` + `ref`，可选 `subpath`）。
 - MCP：`transport`（stdio/http）、`entry`、`runtime`（node/python/command）、可选 `args`、`env`、`workspaceArg`、`timeoutMs`、Pi 展示字段 `pi`。
+  - `transport: 'http'` 使用 `url` 和可选 `headers`；`headers` 值支持 `${VAR}` 占位符或 `!command` 动态命令（例如从 vault 取 Bearer），明文凭据仍被拒绝。HTTP MCP 不需要本地 `source`/安装锁定。
+  - `runtime: 'command'` 使用展开后的 `command` 与 `args`，不再把 `entry` 拼到参数前面；可省略 `source`，也不要求安装锁定（可用于 `github-mcp-server.exe`、`uvx`、`zotero-mcp.exe` 等外部命令）。
+  - `hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser", "my-agent": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
+  - `sync` 在写任何 Host 文件前完成资产存在性、键名冲突、安装哈希与技能/规则文件预检；Pi 配置不写入 `transport` 字段。
 - Skill：`source.subpath` 必须指向具体技能目录（含 `SKILL.md`）。
 - Rule：`ruleScope`（global/host/project）、host 规则的 `host`、`rulePath`（相对 rules 根，如 `global/00-x.md`）。
 - 禁止在 Manifest 写明文 Token/密码/密钥（校验会报 `MANIFEST_SECRET_INLINE`）；环境变量值使用 `${VAR}` 占位符。

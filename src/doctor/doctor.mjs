@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defaultVars, expandTemplate } from '../config/paths.mjs';
-import { loadManifests, assetKey, effectiveSource } from '../manifests/load.mjs';
+import { loadManifests, assetKey, effectiveSource, mcpRequiresInstall } from '../manifests/load.mjs';
 import { enabledIds, listProfiles, loadProfile } from '../profiles/load.mjs';
 import { lockInstalledPath, readLock } from '../lockfile/lock.mjs';
 import { verifyLockedAsset } from '../installers/install.mjs';
@@ -10,7 +10,8 @@ import { catalogIssues } from '../catalog/catalog.mjs';
 
 function sourceDescriptorFor(asset) {
   const source = effectiveSource(asset);
-  return source?.type === 'local'
+  if (!source) return null;
+  return source.type === 'local'
     ? { type: 'local', path: source.path, ...(source.subpath ? { subpath: source.subpath } : {}) }
     : { type: 'git', url: source.url, ref: source.ref ?? null, ...(source.subpath ? { subpath: source.subpath } : {}) };
 }
@@ -30,16 +31,8 @@ export function doctor({ home }) {
       const key = assetKey(asset);
       manifestKeys.add(key);
       const entry = lock.assets[key] ?? null;
-      if (type === 'agent') continue; // Agent 声明资产不要求安装锁定；只校验声明与来源存在性（下方 local source 检查）
-      if (!entry) {
-        add('warning', 'ASSET_NOT_INSTALLED', `${key} 尚未安装（agent-config install ${type}:${asset.id}）`);
-      } else {
-        const check = verifyLockedAsset(home, asset, entry);
-        if (!check.ok) add(check.code === 'LOCK_DRIFT' ? 'warning' : 'error', check.code, check.message, { asset: key });
-        if (JSON.stringify(entry.source) !== JSON.stringify(sourceDescriptorFor(asset))) add('error', 'LOCK_SOURCE_MISMATCH', `${key} 锁定来源与 Manifest 不一致（需要重新 install 或 update）`, { asset: key });
-      }
       const source = effectiveSource(asset);
-      if (source.type === 'local') {
+      if (source && source.type === 'local') {
         try {
           const base = path.resolve(home, expandTemplate(source.path, defaultVars(home)));
           const target = source.subpath ? path.resolve(base, source.subpath) : base;
@@ -47,6 +40,16 @@ export function doctor({ home }) {
         } catch (error) {
           add('error', 'PATH_VAR_MISSING', `${key} 来源路径变量无法展开：${error?.message ?? error}`, { asset: key });
         }
+      }
+      if (type === 'agent') continue; // Agent 声明资产不要求安装锁定；只校验声明与来源存在性
+      const needsLock = type !== 'mcp' || mcpRequiresInstall(asset);
+      if (!needsLock) continue;
+      if (!entry) {
+        add('warning', 'ASSET_NOT_INSTALLED', `${key} 尚未安装（agent-config install ${type}:${asset.id}）`);
+      } else {
+        const check = verifyLockedAsset(home, asset, entry);
+        if (!check.ok) add(check.code === 'LOCK_DRIFT' ? 'warning' : 'error', check.code, check.message, { asset: key });
+        if (JSON.stringify(entry.source) !== JSON.stringify(sourceDescriptorFor(asset))) add('error', 'LOCK_SOURCE_MISMATCH', `${key} 锁定来源与 Manifest 不一致（需要重新 install 或 update）`, { asset: key });
       }
     }
   }
@@ -76,7 +79,8 @@ export function doctor({ home }) {
           add('error', 'PROFILE_UNKNOWN_ASSET', `${host} 启用了不存在的 ${type}:${id}`, { host, asset: `${type}:${id}` });
           continue;
         }
-        if (!lock.assets[assetKey(asset)]) add('warning', 'PROFILE_ASSET_NOT_INSTALLED', `${host} 启用的 ${type}:${id} 尚未安装`, { host, asset: assetKey(asset) });
+        const needsLock = type !== 'mcp' || mcpRequiresInstall(asset);
+        if (needsLock && !lock.assets[assetKey(asset)]) add('warning', 'PROFILE_ASSET_NOT_INSTALLED', `${host} 启用的 ${type}:${id} 尚未安装`, { host, asset: assetKey(asset) });
       }
     }
     for (const [name, value] of Object.entries(profile.targets ?? {})) {

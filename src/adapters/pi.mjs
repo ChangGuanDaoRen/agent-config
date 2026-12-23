@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ConfigError, assertConfig } from '../errors.mjs';
-import { archivePath, assetKey, mcpEntryForHost, profileVars, readManagedMarker, requireInstalled, ruleRelativePath, ruleScope, syncDirEntry, targetPath, writeConfigJson, writeManagedFile, writeManagedMarker } from './common.mjs';
+import { archivePath, assetKey, mcpEntryForHost, mcpKeyForHost, profileVars, readManagedMarker, requireInstalled, ruleRelativePath, ruleScope, syncDirEntry, targetPath, writeConfigJson, writeManagedFile, writeManagedMarker } from './common.mjs';
+import { mcpRequiresInstall } from '../manifests/load.mjs';
 import { enabledIds, isEnabled } from '../profiles/load.mjs';
 import { ensureDir, readJson, stampNow } from '../util/fs.mjs';
 
@@ -16,8 +17,9 @@ function targetsFor(home, profile) {
 
 function piMcpEntry(asset, entry) {
   const pi = asset.pi && typeof asset.pi === 'object' ? asset.pi : {};
+  const { transport: _transport, ...rest } = entry;
   return {
-    ...entry,
+    ...rest,
     ...(asset.description ? { description: asset.description } : {}),
     ...(pi.exposure ? { exposure: pi.exposure } : {}),
     ...(pi.timeout ? { timeout: pi.timeout } : {}),
@@ -55,26 +57,41 @@ export function syncPi(home, ctx, profile, { dryRun = false } = {}) {
   const results = [];
   const warnings = [];
 
-  // 1) MCP：保留 mcpServers 里非本工具管理的条目（例如用户自己的 context7 / memory）。
+  // 1) MCP：保留非受管条目；按 Host 键名映射写入/清理；先完成所有校验再写文件。
   validateEnabledExist(ctx, profile, 'mcp');
+  validateEnabledExist(ctx, profile, 'skill');
+  validateEnabledExist(ctx, profile, 'rule');
   const oldMcp = readJson(targets.mcpConfig, { mcpServers: {} });
   assertConfig(oldMcp && typeof oldMcp === 'object' && !Array.isArray(oldMcp), 'HOST_CONFIG_INVALID', `${targets.mcpConfig} 顶层必须是对象`);
   const oldServers = oldMcp.mcpServers && typeof oldMcp.mcpServers === 'object' ? oldMcp.mcpServers : {};
   const nextServers = { ...oldServers };
-  for (const id of Object.keys(ctx.manifests.mcp?.assets ?? {})) {
-    if (isEnabled(profile, 'mcp', id)) {
-      const asset = ctx.manifests.mcp.assets[id];
-      const { installedPath } = requireInstalled(ctx, asset);
-      nextServers[id] = piMcpEntry(asset, mcpEntryForHost(asset, { home, vars, installedPath }));
-    } else {
-      delete nextServers[id];
+  const enabledMcpKeys = new Map();
+  const mcpWrites = new Map();
+  for (const id of enabledIds(profile, 'mcp')) {
+    const asset = ctx.manifests.mcp.assets[id];
+    const key = mcpKeyForHost(asset, 'pi');
+    if (enabledMcpKeys.has(key)) {
+      throw new ConfigError('HOST_MCP_KEY_CONFLICT', `pi 的 MCP 键 ${key} 被多个资产占用：${enabledMcpKeys.get(key)} 与 ${id}`);
     }
+    enabledMcpKeys.set(key, id);
+    const installedPath = mcpRequiresInstall(asset) ? requireInstalled(ctx, asset).installedPath : '';
+    mcpWrites.set(key, piMcpEntry(asset, mcpEntryForHost(asset, { home, vars, installedPath })));
+  }
+  for (const id of enabledIds(profile, 'skill')) requireInstalled(ctx, ctx.manifests.skill.assets[id]);
+  for (const id of enabledIds(profile, 'rule')) {
+    const asset = ctx.manifests.rule.assets[id];
+    const { installedPath } = requireInstalled(ctx, asset);
+    if (!fs.existsSync(installedPath) || !fs.statSync(installedPath).isFile()) throw new ConfigError('ASSET_RULE_MISSING', `${assetKey(asset)} 规则文件不存在：${installedPath}`);
+  }
+  for (const [key, entry] of mcpWrites) nextServers[key] = entry;
+  for (const asset of Object.values(ctx.manifests.mcp?.assets ?? {})) {
+    const key = mcpKeyForHost(asset, 'pi');
+    if (!enabledMcpKeys.has(key)) delete nextServers[key];
   }
   const mcpWritten = writeConfigJson(targets.mcpConfig, { ...oldMcp, mcpServers: nextServers }, { dryRun, backupDir });
   results.push({ path: targets.mcpConfig, ...mcpWritten });
 
   // 2) Skills：复制启用的已安装技能到 Pi skills 目录；不覆盖未受管理的同名目录。
-  validateEnabledExist(ctx, profile, 'skill');
   ensureDir(targets.skillsDir);
   const skillsMarker = readManagedMarker(targets.skillsDir);
   const nextSkillItems = { ...(skillsMarker.items ?? {}) };
@@ -111,7 +128,6 @@ export function syncPi(home, ctx, profile, { dryRun = false } = {}) {
   if (markerWritten.changed) skillsChanged = true;
 
   // 3) Rules：按 global / hosts/pi 目录写入启用规则；删除只针对 markers 中受管理文件（归档不物理删）。
-  validateEnabledExist(ctx, profile, 'rule');
   ensureDir(targets.rulesDir);
   const rulesMarker = readManagedMarker(targets.rulesDir);
   const nextRuleItems = { ...(rulesMarker.items ?? {}) };

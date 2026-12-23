@@ -20,6 +20,14 @@ export const TRUST_LEVELS = ['trusted', 'verified', 'unverified', 'external'];
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const TYPE_PLURALS = { mcp: 'mcps', skill: 'skills', rule: 'rules', agent: 'agents' };
 const SECRET_KEY_RE = /^(?:token|password|passwd|secret|apikey|api_key|authorization|cookie|credential|privatekey|private_key)$/i;
+const SAFE_SECRET_TEMPLATE_RE = /^(?:Bearer\s+)?\$\{[A-Za-z_][A-Za-z0-9_]*\}$/i;
+
+export function mcpRequiresInstall(asset) {
+  if (asset?.type !== 'mcp') return true;
+  if ((asset.transport ?? 'stdio') === 'http') return false;
+  if ((asset.runtime ?? 'node') === 'command') return false;
+  return true;
+}
 
 export function normalizeType(type) {
   const key = String(type ?? '').trim().toLowerCase();
@@ -41,8 +49,12 @@ function scanSecrets(value, trail = '') {
   if (!value || typeof value !== 'object') return issues;
   for (const [key, child] of Object.entries(value)) {
     const nextTrail = trail ? `${trail}.${key}` : key;
-    if (SECRET_KEY_RE.test(key) && typeof child === 'string' && !/^\$\{[A-Za-z_][A-Za-z0-9_]*\}$/.test(child)) {
-      issues.push({ path: nextTrail, message: 'Manifest 禁止保存明文凭据/密钥，请改用环境变量占位符' });
+    if (SECRET_KEY_RE.test(key) && typeof child === 'string') {
+      const trimmed = child.trim();
+      const dynamicCommand = trimmed.startsWith('!') && trimmed.length > 1;
+      if (!dynamicCommand && !SAFE_SECRET_TEMPLATE_RE.test(trimmed)) {
+        issues.push({ path: nextTrail, message: 'Manifest 禁止保存明文凭据/密钥，请改用环境变量占位符或 !command 动态命令' });
+      }
       continue;
     }
     if (child && typeof child === 'object') issues.push(...scanSecrets(child, nextTrail));
@@ -113,17 +125,38 @@ function validateAsset(type, id, asset, file) {
   assertConfig(asset && typeof asset === 'object' && !Array.isArray(asset), 'MANIFEST_BAD_ASSET', `${file}:${id} 不是对象`);
   assertConfig(asset.type === type, 'MANIFEST_TYPE_MISMATCH', `${file}:${id} 的 type 应为 ${type}`);
   assertConfig(typeof asset.description === 'string' && asset.description.trim() !== '', 'MANIFEST_NO_DESCRIPTION', `${file}:${id} 缺少 description`);
-  validateSource(asset.source, id, file);
   validateCatalogFields(asset, id, file);
   if (asset.version !== undefined) assertConfig(typeof asset.version === 'string' && asset.version.trim() !== '', 'MANIFEST_BAD_VERSION', `${file}:${id} version 必须是非空字符串`);
-  if (type === 'mcp') {
-    assertConfig(['stdio', 'http'].includes(asset.transport ?? 'stdio'), 'MANIFEST_BAD_TRANSPORT', `${file}:${id} transport 只能是 stdio 或 http`);
-    if ((asset.transport ?? 'stdio') === 'stdio') {
-      assertConfig(typeof asset.entry === 'string' && asset.entry.trim() !== '', 'MANIFEST_MCP_NO_ENTRY', `${file}:${id} stdio MCP 缺少 entry`);
-      assertConfig(['node', 'python', 'command'].includes(asset.runtime ?? 'node'), 'MANIFEST_BAD_RUNTIME', `${file}:${id} runtime 只能是 node/python/command`);
-    } else {
-      assertConfig(typeof asset.url === 'string' && asset.url.trim() !== '', 'MANIFEST_MCP_NO_URL', `${file}:${id} http MCP 缺少 url`);
+  if (asset.hostKey !== undefined) {
+    assertConfig(asset.hostKey && typeof asset.hostKey === 'object' && !Array.isArray(asset.hostKey), 'MANIFEST_BAD_HOST_KEY', `${file}:${id} hostKey 必须是对象`);
+    for (const [host, key] of Object.entries(asset.hostKey)) {
+      assertConfig(host.trim() !== '' && typeof key === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(key), 'MANIFEST_BAD_HOST_KEY', `${file}:${id} hostKey.${host} 必须是合法服务器名`);
     }
+  }
+  if (asset.headers !== undefined) {
+    assertConfig(asset.headers && typeof asset.headers === 'object' && !Array.isArray(asset.headers), 'MANIFEST_BAD_HEADERS', `${file}:${id} headers 必须是对象`);
+    for (const [name, value] of Object.entries(asset.headers)) {
+      assertConfig(name.trim() !== '' && typeof value === 'string' && value.trim() !== '', 'MANIFEST_BAD_HEADERS', `${file}:${id} headers.${name} 必须是非空字符串`);
+    }
+  }
+  if (type === 'mcp') {
+    const transport = asset.transport ?? 'stdio';
+    const runtime = asset.runtime ?? 'node';
+    assertConfig(['stdio', 'http'].includes(transport), 'MANIFEST_BAD_TRANSPORT', `${file}:${id} transport 只能是 stdio 或 http`);
+    const sourceOptional = transport === 'http' || runtime === 'command';
+    if (!sourceOptional || asset.source !== undefined) validateSource(asset.source, id, file);
+    if (transport === 'http') {
+      assertConfig(typeof asset.url === 'string' && asset.url.trim() !== '', 'MANIFEST_MCP_NO_URL', `${file}:${id} http MCP 缺少 url`);
+    } else {
+      assertConfig(['node', 'python', 'command'].includes(runtime), 'MANIFEST_BAD_RUNTIME', `${file}:${id} runtime 只能是 node/python/command`);
+      if (runtime === 'command') {
+        assertConfig(typeof asset.command === 'string' && asset.command.trim() !== '', 'MANIFEST_MCP_NO_COMMAND', `${file}:${id} runtime=command 的 MCP 缺少 command`);
+      } else {
+        assertConfig(typeof asset.entry === 'string' && asset.entry.trim() !== '', 'MANIFEST_MCP_NO_ENTRY', `${file}:${id} stdio MCP 缺少 entry`);
+      }
+    }
+  } else {
+    validateSource(asset.source, id, file);
   }
   if (type === 'skill') {
     if (asset.source.type === 'local') {

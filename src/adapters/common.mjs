@@ -39,13 +39,30 @@ export function expandEnvMap(env, home, vars) {
   return out;
 }
 
-export function runtimeCommand(asset) {
+export function runtimeCommand(asset, vars = {}) {
   if (asset.runtime === 'command') {
     assertConfig(typeof asset.command === 'string' && asset.command.trim() !== '', 'MANIFEST_BAD_COMMAND', `${assetKey(asset)} runtime=command 需要 command`);
-    return asset.command;
+    return expandTemplate(asset.command, vars);
   }
   if (asset.runtime === 'python') return process.env.AGENT_CONFIG_PYTHON || 'python';
   return process.execPath; // node：用当前运行 agent-config 的 Node，避免写死机器路径
+}
+
+export function mcpKeyForHost(asset, host) {
+  const map = asset?.hostKey && typeof asset.hostKey === 'object' && !Array.isArray(asset.hostKey) ? asset.hostKey : null;
+  return map && typeof map[host] === 'string' && map[host] ? map[host] : asset.id;
+}
+
+export function expandHeaders(headers, vars = {}) {
+  if (!headers) return undefined;
+  const out = {};
+  for (const [name, value] of Object.entries(headers)) {
+    let expanded = expandTemplate(value, vars);
+    // Pi 的 !command 头部按 shell token 解析，Windows 下统一成正斜杠更稳。
+    if (expanded.startsWith('!')) expanded = expanded.replace(/\\/g, '/');
+    out[name] = expanded;
+  }
+  return out;
 }
 
 /** MEMORY_ROOT 私人数据路径保护：不能落在 agent-config 仓库或安装状态目录里（避免被复制/提交）。 */
@@ -72,31 +89,48 @@ function assertMemoryDataRoot(env, { home, installedPath }) {
 
 export function mcpEntryForHost(asset, { home, vars, installedPath }) {
   if ((asset.transport ?? 'stdio') === 'http') {
-    return { url: expandTemplate(asset.url, vars), transport: 'http' };
+    const headers = expandHeaders(asset.headers, vars);
+    return {
+      url: expandTemplate(asset.url, vars),
+      transport: 'http',
+      ...(headers && Object.keys(headers).length > 0 ? { headers } : {}),
+    };
+  }
+  const env = expandEnvMap(asset.env, home, vars);
+  if (asset.id === 'memory' || Object.prototype.hasOwnProperty.call(env, 'MEMORY_ROOT')) {
+    assertMemoryDataRoot(env, { home, installedPath: installedPath || path.join(home, '__external__') });
+  }
+  const options = asset.options && typeof asset.options === 'object' ? asset.options : {};
+  const applyOptions = (entry) => {
+    if (asset.workspaceArg === true) entry.workspaceArg = true;
+    if (asset.timeoutMs) entry.timeoutMs = asset.timeoutMs;
+    if (asset.listTimeoutMs) entry.listTimeoutMs = asset.listTimeoutMs;
+    for (const [key, value] of Object.entries(options)) {
+      if (['transport', 'command', 'args', 'env'].includes(key)) continue;
+      entry[key] = value;
+    }
+    return entry;
+  };
+  if ((asset.runtime ?? 'node') === 'command') {
+    const command = runtimeCommand(asset, vars);
+    const args = Array.isArray(asset.args) ? asset.args.map((item) => expandTemplate(String(item), vars)) : [];
+    return applyOptions({
+      transport: 'stdio',
+      command,
+      args,
+      ...(Object.keys(env).length > 0 ? { env } : {}),
+    });
   }
   assertConfig(asset.entry, 'MANIFEST_MCP_NO_ENTRY', `${assetKey(asset)} 缺少 entry`);
   const entryPath = path.resolve(installedPath, asset.entry);
   if (!fs.existsSync(entryPath)) throw new ConfigError('ASSET_ENTRY_MISSING', `${assetKey(asset)} 入口不存在：${entryPath}`);
   const args = [entryPath, ...(Array.isArray(asset.args) ? asset.args.map((item) => expandTemplate(String(item), vars)) : [])];
-  const env = expandEnvMap(asset.env, home, vars);
-  if (asset.id === 'memory' || Object.prototype.hasOwnProperty.call(env, 'MEMORY_ROOT')) {
-    assertMemoryDataRoot(env, { home, installedPath });
-  }
-  const entry = {
+  return applyOptions({
     transport: 'stdio',
     command: runtimeCommand(asset),
     args,
     ...(Object.keys(env).length > 0 ? { env } : {}),
-  };
-  const options = asset.options && typeof asset.options === 'object' ? asset.options : {};
-  if (asset.workspaceArg === true) entry.workspaceArg = true;
-  if (asset.timeoutMs) entry.timeoutMs = asset.timeoutMs;
-  if (asset.listTimeoutMs) entry.listTimeoutMs = asset.listTimeoutMs;
-  for (const [key, value] of Object.entries(options)) {
-    if (['transport', 'command', 'args', 'env'].includes(key)) continue;
-    entry[key] = value;
-  }
-  return entry;
+  });
 }
 
 export function ruleRelativePath(asset) {

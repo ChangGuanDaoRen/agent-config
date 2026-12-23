@@ -22,7 +22,9 @@ const DEFAULT_ADAPTER = { mcp: 'mcp-stdio', skill: 'filesystem', rule: 'filesyst
 const DEFAULT_LOAD_POLICY = { mcp: 'metadata-only', skill: 'on-demand', rule: 'always', agent: 'explicit' };
 const DEFAULT_EXECUTION_MODEL = { mcp: 'mcp-tool', skill: 'prompt-inject', rule: 'prompt-inject', agent: 'external-agent' };
 const ENABLE_KEY = { mcp: 'mcps', skill: 'skills', rule: 'rules', agent: 'agents' };
-const SKIP_NAMES = new Set(['.git', 'node_modules', '.agent-toolkit', '.my-workshop', '.archive']);
+const SKIP_NAMES = new Set(['.git', 'node_modules', '.agent-toolkit', '.my-workshop', '.archive', '__pycache__', 'profiles', 'browser-profiles', '.wrangler']);
+const SKIP_FILE_NAMES = new Set(['login_state.json']);
+const SKIP_FILE_RE = /\.(?:log|pyc)$/i;
 
 export function sourceRefOf(source) {
   if (!source || typeof source !== 'object') return '';
@@ -96,6 +98,13 @@ function statusOf(asset, lockEntry, verify, target) {
 function describeAsset(asset, { home, lockEntry, hosts, vars }) {
   const key = assetKey(asset);
   const source = effectiveSource(asset);
+  const sourceRef = source
+    ? sourceRefOf(source)
+    : asset.transport === 'http'
+      ? `http:${asset.url ?? ''}`
+      : asset.runtime === 'command'
+        ? `command:${asset.command ?? ''}`
+        : '';
   const adapter = adapterOf(asset);
   const target = localTarget(asset, home, vars);
   let verify = null;
@@ -111,7 +120,7 @@ function describeAsset(asset, { home, lockEntry, hosts, vars }) {
     description: asset.description ?? '',
     // Source
     source,
-    sourceRef: sourceRefOf(source),
+    sourceRef,
     declaredSource: asset.source,
     localOverride: asset.localOverride ? { ...asset.localOverride } : null,
     // Asset / 版本与完整性
@@ -193,11 +202,13 @@ export function analyzeEntries(entries) {
   // 同类型、同一来源引用被两个不同 id 登记：提示可能的重复/冲突（不自动合并）。
   const seen = new Map();
   for (const entry of entries) {
-    const ref = `${entry.type}::${entry.sourceRef}`;
-    if (seen.has(ref) && seen.get(ref) !== entry.key) {
-      issues.push({ severity: 'warning', code: 'CATALOG_DUPLICATE_SOURCE', asset: entry.key, message: `${entry.key} 与 ${seen.get(ref)} 使用同一来源 ${entry.sourceRef}` });
-    } else {
-      seen.set(ref, entry.key);
+    if (entry.sourceRef) {
+      const ref = `${entry.type}::${entry.sourceRef}`;
+      if (seen.has(ref) && seen.get(ref) !== entry.key) {
+        issues.push({ severity: 'warning', code: 'CATALOG_DUPLICATE_SOURCE', asset: entry.key, message: `${entry.key} 与 ${seen.get(ref)} 使用同一来源 ${entry.sourceRef}` });
+      } else {
+        seen.set(ref, entry.key);
+      }
     }
     const compatHosts = Array.isArray(entry.compatibility?.hosts) ? entry.compatibility.hosts : null;
     if (compatHosts) {
@@ -281,6 +292,7 @@ function collectFileHashes(dir) {
     try { names = fs.readdirSync(full, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)); } catch { return; }
     for (const item of names) {
       if (SKIP_NAMES.has(item.name)) continue;
+      if (item.isFile() && (SKIP_FILE_NAMES.has(item.name) || SKIP_FILE_RE.test(item.name))) continue;
       walk(rel ? path.join(rel, item.name) : item.name);
     }
   };
@@ -335,6 +347,7 @@ export function diffAsset(home, key) {
   const lockEntry = lock.assets[entry.key] ?? null;
   if (!lockEntry) return { ok: false, code: 'ASSET_NOT_INSTALLED', message: `${entry.key} 尚未安装，无锁定版本可比较` };
   const source = entry.source;
+  if (!source) return { ok: false, code: 'ASSET_NO_SOURCE', message: `${entry.key} 没有本地/Git来源，无需锁定版本比较` };
   if (source.type === 'local') {
     let sourceDir;
     try {
@@ -439,7 +452,7 @@ export function inspectAsset(home, key) {
   const add = (ok, code, message) => checks.push({ ok, code, message });
   add(entry.status === 'installed' || entry.type === 'agent' || entry.status === 'available', 'STATUS', `状态：${entry.status}${entry.statusDetail ? `（${entry.statusDetail}）` : ''}`);
   if (entry.localOverride) add(true, 'LOCAL_OVERRIDE', '正在使用本地覆盖（localOverride）；锁定来源以覆盖为准');
-  if (entry.source.type === 'local') {
+  if (entry.source && entry.source.type === 'local') {
     const target = localTarget(entry, home, defaultVars(home));
     add(Boolean(target && fs.existsSync(target)), 'SOURCE_EXISTS', target && fs.existsSync(target) ? `本地来源存在：${relativeToHome(home, target)}` : `本地来源不存在：${target ?? '(路径无法展开)'}`);
   }
