@@ -54,6 +54,33 @@
         "path": "../agent-skills",
         "subpath": "skills/zotero"
       }
+    },
+    "machine-facts": {
+      "type": "skill",
+      "description": "本机事实库的读法：machine MCP 查询顺序、事实带复核日期、不写凭证、就地改数值（machine-facts）",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/machine-facts"
+      }
+    },
+    "personal-memory": {
+      "type": "skill",
+      "description": "长期记忆库读写纪律：唯一入口是记忆引擎，禁止直读索引与条目，写入只走 memory_add / memory_supersede（memory）",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/personal-memory"
+      }
+    },
+    "proxy": {
+      "type": "skill",
+      "description": "本机代理管理器的只读排查：端口与角色、只读检查顺序、内核启停属高危、端口被占不杀进程（proxy）",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/proxy"
+      }
     }
   }
 }

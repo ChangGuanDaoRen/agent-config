@@ -120,10 +120,16 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.deepEqual(loaded.errors, []);
   assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 8);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
-  // Skill 资产：browser、agent-toolkit，以及统一入口 office
-  // （office 技能内部路由 docx / xlsx / pptx / pdf 四类格式，见下；不再断言过期的 2 项）。
+  // Skill 资产：通用技能（含统一入口 office，内部路由 docx / xlsx / pptx / pdf）
+  // 与三个本机指针技能（machine-facts / personal-memory / proxy，2026-12-23 从 pi 收录）。
   const skillAssets = loaded.manifests.skill.assets;
-  assert.deepEqual(Object.keys(skillAssets).sort(), ['agent-toolkit', 'browser', 'office']);
+  assert.deepEqual(Object.keys(skillAssets).sort(), [
+    'agent-toolkit', 'blender', 'browser', 'computer-use', 'machine-facts',
+    'office', 'personal-memory', 'proxy', 'zotero',
+  ]);
+  for (const id of Object.keys(skillAssets)) {
+    assert.equal(skillAssets[id].source.subpath, `skills/${id}`, `${id} 必须指向 agent-skills 下同名目录`);
+  }
   assert.equal(skillAssets.browser.source.subpath, 'skills/browser');
   assert.equal(skillAssets['agent-toolkit'].source.subpath, 'skills/agent-toolkit');
   assert.equal(skillAssets.office.source.subpath, 'skills/office');

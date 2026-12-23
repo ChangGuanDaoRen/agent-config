@@ -330,6 +330,24 @@
       },
       "updatedAt": "2026-12-19T01:39:55.248Z"
     },
+    "skill:machine-facts": {
+      "assetId": "machine-facts",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/machine-facts"
+      },
+      "installedPath": "../agent-skills/skills/machine-facts",
+      "commit": "87e55502aefa67f6bd4dc8a9bbdd58eaf117a4ed",
+      "contentHash": "e2cdfe5ba2a6fd06d72892d1adf5dc603284c719874a55955f60c6ed7560d7d9",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "SKILL.md": "f1129b8011b26834e85541f509b9444c7c6c417acfcc215f48764e229e92c14f"
+      },
+      "updatedAt": "2026-12-23T06:27:48.615Z"
+    },
     "skill:office": {
       "assetId": "office",
       "type": "skill",
@@ -344,6 +362,42 @@
       "version": null,
       "installKind": "local",
       "updatedAt": "2026-12-17T06:59:20.117Z"
+    },
+    "skill:personal-memory": {
+      "assetId": "personal-memory",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/personal-memory"
+      },
+      "installedPath": "../agent-skills/skills/personal-memory",
+      "commit": "87e55502aefa67f6bd4dc8a9bbdd58eaf117a4ed",
+      "contentHash": "731ad28640878a16112e530261abc78aaa5258e9e26f7219d2f23d92fa89fe34",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "SKILL.md": "cb8be2a126edc19a38e7368fe956ee470de5d0ca06610afbafa2fcd4be14207b"
+      },
+      "updatedAt": "2026-12-23T06:27:48.817Z"
+    },
+    "skill:proxy": {
+      "assetId": "proxy",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/proxy"
+      },
+      "installedPath": "../agent-skills/skills/proxy",
+      "commit": "87e55502aefa67f6bd4dc8a9bbdd58eaf117a4ed",
+      "contentHash": "aff9e741653a70c3ce95f1ce068b1d2290695ae71ff6ca81ad4c0ddffb002396",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "SKILL.md": "59185ebec95c42f19ca1531432df6477f2260d06971f96dc351f1f27d219fffe"
+      },
+      "updatedAt": "2026-12-23T06:27:49.059Z"
     },
     "skill:zotero": {
       "assetId": "zotero",

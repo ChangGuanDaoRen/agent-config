@@ -20,7 +20,10 @@
       "blender",
       "browser",
       "computer-use",
+      "machine-facts",
       "office",
+      "personal-memory",
+      "proxy",
       "zotero"
     ],
     "rules": [
