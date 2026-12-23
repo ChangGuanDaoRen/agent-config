@@ -20,7 +20,8 @@
       "blender",
       "browser",
       "computer-use",
-      "office"
+      "office",
+      "zotero"
     ],
     "rules": [
       "global-00-instruction-priority",

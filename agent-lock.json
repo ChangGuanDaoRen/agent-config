@@ -344,6 +344,25 @@
       "version": null,
       "installKind": "local",
       "updatedAt": "2026-12-17T06:59:20.117Z"
+    },
+    "skill:zotero": {
+      "assetId": "zotero",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/zotero"
+      },
+      "installedPath": "../agent-skills/skills/zotero",
+      "commit": "7b61fe8d014e8e5a94a3afaec6a26e04fee4a65a",
+      "contentHash": "1dd5b98793ea0c7f59c0215fe660cdbc37380aa48a0bd4f82d2d67d3132d3ca4",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "references/cli-reference.md": "0d4a2ce691edad96533101edc112611d1d838cb0c0d23bc3fd9147e2aaa4d362",
+        "SKILL.md": "a09c824ced68103cb7e047f841d20a760af9ba6b43bd7b28f729fae97fb9d42c"
+      },
+      "updatedAt": "2026-12-23T01:38:13.990Z"
     }
   }
 }
