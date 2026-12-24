@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "host": "codex",
+  "description": "Codex CLI Host：MCP 写入 ~/.codex/config.toml 的 [mcp_servers.*]，规则物化到 ~/.codex/AGENTS.md（global + hosts/codex），技能复制到 ~/.agents/skills。",
+  "targets": {
+    "mcpConfig": "${CODEX_HOME}/config.toml",
+    "skillsDir": "${HOME}/.agents/skills",
+    "rulesFile": "${CODEX_HOME}/AGENTS.md"
+  },
+  "enable": {
+    "mcps": [
+      "agent-browser",
+      "agent-search",
+      "machine-facts-mcp",
+      "memory",
+      "github-pi",
+      "cloudflare",
+      "email-pi",
+      "computer-use",
+      "context7",
+      "mifblender",
+      "zotero"
+    ],
+    "skills": [
+      "agent-toolkit",
+      "animation-principles",
+      "blender",
+      "browser",
+      "computer-use",
+      "explainer-video",
+      "javascript-animation",
+      "machine-facts",
+      "office",
+      "personal-memory",
+      "proxy",
+      "zotero"
+    ],
+    "rules": [
+      "global-00-instruction-priority",
+      "global-10-authorization-and-data",
+      "global-20-engineering-and-files",
+      "global-30-facts-and-verification",
+      "global-40-collaboration-memory-records",
+      "global-50-tools-external-content-security",
+      "global-60-reporting-and-completion",
+      "global-70-user-preferences",
+      "hosts-codex-00-host"
+    ]
+  },
+  "vars": {
+    "MEMORY_AGENT_ID": "codex",
+    "MEMORY_ACCESS_PROFILE": "codex"
+  }
+}

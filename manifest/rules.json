@@ -113,6 +113,29 @@
       "ruleScope": "host",
       "host": "toolkit",
       "rulePath": "hosts/toolkit/00-host.md"
+    },
+    "hosts-codex-00-host": {
+      "type": "rule",
+      "description": "Codex Host 适配规则",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "hosts/codex/00-host.md"
+      },
+      "ruleScope": "host",
+      "host": "codex",
+      "rulePath": "hosts/codex/00-host.md"
+    },
+    "global-70-user-preferences": {
+      "type": "rule",
+      "description": "全局规则：70-user-preferences",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/70-user-preferences.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/70-user-preferences.md"
     }
   }
 }

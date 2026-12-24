@@ -9,7 +9,7 @@
 | 资产 Manifest（MCP / Skill / Rule / Agent 描述与来源） | `agent-config` |
 | Host Profile（各 Host 启用哪些资产、配置写到哪） | `agent-config` |
 | 版本锁定（Git commit / 内容哈希）与本地安装状态 | `agent-config` |
-| Host 配置格式转换与同步（my-agent / Pi；Toolkit 仅说明） | `agent-config` Adapter |
+| Host 配置格式转换与同步（my-agent / Pi / Codex；Toolkit 仅说明） | `agent-config` Adapter |
 | MCP 进程启动/连接/重连/工具注册 | 各 Host 自己的 Runtime Manager（如 `my-agent/kernel/mcp/`） |
 | Workflow / Capability 执行、审批、Worker | `agent-toolkit` |
 | Skills 资产内容 | `agent-skills` |
@@ -30,6 +30,7 @@ agent-config/
 ├── profiles/
 │   ├── my-agent.json   # my-agent 启用关系与真实配置目标
 │   ├── pi.json         # Pi 启用关系与真实配置目标
+│   ├── codex.json      # Codex CLI 启用关系与真实配置目标
 │   └── toolkit.json    # 明确不需要 Skills/Rules Profile，只记录原因
 ├── src/
 │   ├── cli/            # CLI 入口
@@ -38,7 +39,7 @@ agent-config/
 │   ├── profiles/       # Profile 读写与 enable/disable
 │   ├── installers/     # 本地引用 / Git 克隆、锁定、哈希校验
 │   ├── lockfile/       # agent-lock.json 读写
-│   ├── adapters/       # my-agent / pi / toolkit Host Adapter
+│   ├── adapters/       # my-agent / pi / codex / toolkit Host Adapter
 │   ├── doctor/         # 只读体检
 │   └── util/           # 原子写、备份、路径哈希、复制
 ├── tests/
@@ -66,6 +67,7 @@ agent-config/
 - 所有路径支持相对 `AGENT_CONFIG_HOME`（默认本仓库根）或 `${ENV_VAR}` 占位符；默认变量：
   - `MY_AGENT_HOME`：默认 `../my-agent`
   - `PI_AGENT_DIR`：默认 `~/.pi/agent`
+  - `CODEX_HOME`：默认 `~/.codex`（或环境变量 `CODEX_HOME`）
   - `MY_KEY_DIR`：默认 `../../my/key`
   - `MEMORY_REPO_PATH`：Memory 引擎代码仓库（默认 `../../my/memory`；只锁定 `engine/` 子目录）
   - `MEMORY_ROOT`：私人记忆数据目录（默认同上；不得指向 agent-config 仓库内部或 Memory 代码目录内部）
@@ -90,6 +92,14 @@ agent-config/
 - `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `exposure` / `timeout` / `description`。
 - `targets.skillsDir`（默认 `${PI_AGENT_DIR}/skills`）：把启用 Skill 从已安装路径复制到 `<skillsDir>/<name>/`；受管目录记录在 `.agent-config-managed.json`。不覆盖未受管理的同名目录；禁用/替换时把旧目录移到 `.agent-config-archive/` 而不是物理删除。
 - `targets.rulesDir`（默认 `${PI_AGENT_DIR}/rules`）：按 `global/` 与 `hosts/pi/` 写入启用规则文件；同样使用受管标记，禁用时归档。Pi 的 `rules.js` 扩展从该目录加载 `global/*.md` + `hosts/pi/*.md`。
+
+### Codex Adapter
+
+Codex CLI（`codex`）的配置格式是 TOML + `AGENTS.md`，与 Pi 的 JSON 不同：
+
+- `targets.mcpConfig`（默认 `${CODEX_HOME}/config.toml`）：在 `config.toml` 末尾维护 `[mcp_servers.<key>]` 段（由 `manifest/mcps.json` 的 `hostKey.codex` 映射键名）；只重写本 Adapter 受管的 MCP 段（受管键记在 `${CODEX_HOME}/.agent-config-managed.json`），保留其余配置。`toolExposure` 里 `hidden` 的映射为 `disabled_tools`；`headers` 里 `!命令` 动态头映射为 `http_headers_helper`（`scripts/codex-http-headers-helper.mjs` 包装成 JSON 头对象）；资产可声明 `codex.stdioBridge = true`，用 `scripts/codex-mcp-bridge.mjs` 包住 stdio server，拦截 Codex 0.180 先发的 MCP 2026-07-28 `server/discover` 探针并回 `-32601`（老 FastMCP 服务器如 zotero-mcp 不会应答该探针）。不映射 pi 的 `exposure`（deferred）：本机网关内核会丢弃 Codex 的 `type: tool_search` 工具，deferred 工具将无法被发现，所以 MCP 工具一律保持 direct。
+- `targets.skillsDir`（默认 `${HOME}/.agents/skills`）：把启用的 Skill 从已安装路径复制到 `<skillsDir>/<name>/`（Codex 用户级技能发现路径；`$CODEX_HOME/skills` 也兼容但已标 deprecated）；受管标记与归档方式同 Pi。
+- `targets.rulesFile`（默认 `${CODEX_HOME}/AGENTS.md`）：把启用的 `global/*.md` + `hosts/codex/*.md` 按顺序拼成单个 `AGENTS.md`（Codex 启动会话时读一次全局 `AGENTS.md` 与项目链上的 `AGENTS.md`；规则改动后需重新 `sync --host codex` 并新开会话）。
 
 ### agent-toolkit
 
@@ -178,7 +188,7 @@ node src/cli/main.mjs disable pi skill:browser
 npm test
 ```
 
-测试覆盖 Manifest/Profile 校验、明文凭据拒绝、Lockfile 固定与显式更新、本地/Git 来源安装、my-agent/Pi Adapter 同步与备份、禁用归档、漂移检测、CLI 退出码与真实仓库 manifest 校验。
+测试覆盖 Manifest/Profile 校验、明文凭据拒绝、Lockfile 固定与显式更新、本地/Git 来源安装、my-agent/Pi/Codex Adapter 同步与备份、禁用归档、漂移检测、CLI 退出码与真实仓库 manifest 校验。
 
 ## 许可证
 

@@ -24,6 +24,7 @@ export function defaultVars(home) {
     AGENT_CONFIG_HOME: base,
     MY_AGENT_HOME: process.env.MY_AGENT_HOME ? path.resolve(process.env.MY_AGENT_HOME) : path.resolve(base, '..', 'my-agent'),
     PI_AGENT_DIR: process.env.PI_AGENT_DIR ? path.resolve(process.env.PI_AGENT_DIR) : path.join(os.homedir(), '.pi', 'agent'),
+    CODEX_HOME: process.env.CODEX_HOME ? path.resolve(process.env.CODEX_HOME) : path.join(os.homedir(), '.codex'),
     MY_KEY_DIR: process.env.MY_KEY_DIR ? path.resolve(process.env.MY_KEY_DIR) : path.resolve(base, '..', '..', 'my', 'key'),
     MEMORY_REPO_PATH: process.env.MEMORY_REPO_PATH ? path.resolve(process.env.MEMORY_REPO_PATH) : defaultMemory,
     MEMORY_ROOT: process.env.MEMORY_ROOT ? path.resolve(process.env.MEMORY_ROOT) : defaultMemory,

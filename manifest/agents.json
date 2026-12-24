@@ -27,6 +27,15 @@
         "type": "local",
         "path": "../agent-toolkit"
       }
+    },
+    "host-codex": {
+      "type": "agent",
+      "host": "codex",
+      "description": "Codex CLI Host（全局规则物化到 AGENTS.md、技能到 ~/.agents/skills、MCP 到 config.toml；通过 Codex Adapter 同步）",
+      "source": {
+        "type": "local",
+        "path": "${CODEX_HOME}"
+      }
     }
   }
 }

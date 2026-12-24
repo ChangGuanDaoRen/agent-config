@@ -81,6 +81,33 @@
         "path": "../agent-skills",
         "subpath": "skills/proxy"
       }
+    },
+    "animation-principles": {
+      "type": "skill",
+      "description": "动画原理：缓动曲线、时长、过冲/回弹、错峰与节奏；评估和修正动作是否自然",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/animation-principles"
+      }
+    },
+    "explainer-video": {
+      "type": "skill",
+      "description": "30–90 秒讲解视频：脚本→分镜→场景搭建→旁白字幕同步→剪辑打磨",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/explainer-video"
+      }
+    },
+    "javascript-animation": {
+      "type": "skill",
+      "description": "纯 JS/Canvas 逐帧代码动画：零素材单文件 HTML，可 seek 可复现，渲染 MP4 并自检",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/javascript-animation"
+      }
     }
   }
 }

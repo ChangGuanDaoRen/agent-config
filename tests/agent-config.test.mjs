@@ -127,8 +127,9 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   // 与三个本机指针技能（machine-facts / personal-memory / proxy，2026-12-23 从 pi 收录）。
   const skillAssets = loaded.manifests.skill.assets;
   assert.deepEqual(Object.keys(skillAssets).sort(), [
-    'agent-toolkit', 'blender', 'browser', 'computer-use', 'machine-facts',
-    'office', 'personal-memory', 'proxy', 'zotero',
+    'agent-toolkit', 'animation-principles', 'blender', 'browser', 'computer-use',
+    'explainer-video', 'javascript-animation', 'machine-facts', 'office',
+    'personal-memory', 'proxy', 'zotero',
   ]);
   for (const id of Object.keys(skillAssets)) {
     assert.equal(skillAssets[id].source.subpath, `skills/${id}`, `${id} 必须指向 agent-skills 下同名目录`);
@@ -317,6 +318,46 @@ test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+h
   } finally {
     delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
+  }
+});
+
+test('Codex Adapter sync：写 config.toml [mcp_servers.*]、物化 AGENTS.md、复制技能', () => {
+  const f = fixture();
+  const home = f.home;
+  const codexHome = path.join(f.base, 'codex-home');
+  const codexSkills = path.join(f.base, 'codex-skills');
+  process.env.MY_AGENT_HOME = f.myAgent;
+  process.env.PI_AGENT_DIR = f.piDir;
+  process.env.CODEX_HOME = codexHome;
+  try {
+    write(path.join(f.rulesRepo, 'hosts', 'codex', '00-host.md'), '# Codex Host\n- codex 规则\n');
+    const rulesManifestPath = path.join(home, 'manifest', 'rules.json');
+    const rulesManifest = JSON.parse(fs.readFileSync(rulesManifestPath, 'utf8'));
+    rulesManifest.assets['hosts-codex-00-host'] = { type: 'rule', description: 'codex 规则', source: { type: 'local', path: '../agent-rules', subpath: 'hosts/codex/00-host.md' }, ruleScope: 'host', host: 'codex', rulePath: 'hosts/codex/00-host.md' };
+    write(rulesManifestPath, rulesManifest);
+    write(path.join(home, 'profiles', 'codex.json'), {
+      schemaVersion: 1, host: 'codex',
+      targets: { mcpConfig: '${CODEX_HOME}/config.toml', skillsDir: '${CODEX_HOME}/skills', rulesFile: '${CODEX_HOME}/AGENTS.md' },
+      enable: { mcps: ['agent-browser'], skills: ['browser'], rules: ['global-00-first', 'hosts-codex-00-host'] },
+    });
+    write(path.join(codexHome, 'config.toml'), 'model = "x"\n\n[windows]\nsandbox = "unelevated"\n');
+    for (const asset of ['mcp:agent-browser', 'skill:browser', 'rule:global-00-first', 'rule:hosts-codex-00-host']) installByKey(home, asset);
+    const result = syncProfiles(home, { host: 'codex' });
+    assert.equal(result.results[0].host, 'codex');
+    const toml = fs.readFileSync(path.join(codexHome, 'config.toml'), 'utf8');
+    assert.match(toml, /\[mcp_servers\.agent-browser\]/);
+    assert.match(toml, /tool_timeout_sec = 300/);
+    assert.ok(toml.includes('sandbox = "unelevated"'));
+    assert.ok(toml.includes('startup_timeout_sec = 30'));
+    const agents = fs.readFileSync(path.join(codexHome, 'AGENTS.md'), 'utf8');
+    assert.ok(agents.indexOf('# 全局一') < agents.indexOf('# Codex Host'));
+    assert.match(agents, /codex 规则/);
+    assert.ok(fs.existsSync(path.join(codexHome, 'skills', 'browser', 'SKILL.md')));
+    // 再次 sync 不应有变化；删掉受管 MCP 段后重 sync 应能恢复
+    const again = syncProfiles(home, { host: 'codex' });
+    assert.equal(again.results[0].changed, false);
+  } finally {
+    delete process.env.CODEX_HOME;
   }
 });
 

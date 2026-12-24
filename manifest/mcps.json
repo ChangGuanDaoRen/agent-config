@@ -10,7 +10,8 @@
         "Authorization": "!${NODE_EXE} ${AGENT_CONFIG_HOME}/../cloudflare-mcp/scripts/vault-token.mjs --vault ${MY_KEY_DIR}/vault.json"
       },
       "hostKey": {
-        "pi": "cloudflare"
+        "pi": "cloudflare",
+        "codex": "cloudflare"
       },
       "pi": {
         "exposure": "deferred",
@@ -59,7 +60,8 @@
         "actions_run_trigger,create_repository,create_repository_ruleset,custom_properties_write,delete_file,delete_repository,fork_repository,merge_pull_request"
       ],
       "hostKey": {
-        "pi": "github"
+        "pi": "github",
+        "codex": "github"
       },
       "pi": {
         "exposure": "deferred",
@@ -112,7 +114,8 @@
       "runtime": "node",
       "hostKey": {
         "pi": "search",
-        "my-agent": "search"
+        "my-agent": "search",
+        "codex": "search"
       },
       "pi": {
         "exposure": "direct",
@@ -134,7 +137,8 @@
       },
       "hostKey": {
         "pi": "machine",
-        "my-agent": "machine"
+        "my-agent": "machine",
+        "codex": "machine"
       },
       "pi": {
         "exposure": "direct",
@@ -153,7 +157,8 @@
       "runtime": "python",
       "hostKey": {
         "pi": "browser",
-        "my-agent": "browser"
+        "my-agent": "browser",
+        "codex": "browser"
       },
       "pi": {
         "exposure": "direct",
@@ -190,7 +195,8 @@
         "EMAIL_MCP_ENABLE_WRITE": "1"
       },
       "hostKey": {
-        "pi": "email"
+        "pi": "email",
+        "codex": "email"
       },
       "pi": {
         "exposure": "deferred",
@@ -219,7 +225,8 @@
       },
       "hostKey": {
         "pi": "computer-use",
-        "my-agent": "computer-use"
+        "my-agent": "computer-use",
+        "codex": "computer-use"
       },
       "pi": {
         "exposure": "deferred",
@@ -232,7 +239,8 @@
       "transport": "http",
       "url": "https://mcp.context7.com/mcp",
       "hostKey": {
-        "pi": "context7"
+        "pi": "context7",
+        "codex": "context7"
       },
       "pi": {
         "exposure": "deferred",
@@ -252,7 +260,8 @@
         "MIF_BLENDER_TIMEOUT": "180"
       },
       "hostKey": {
-        "pi": "mifblender"
+        "pi": "mifblender",
+        "codex": "mifblender"
       },
       "pi": {
         "exposure": "deferred",
@@ -277,7 +286,8 @@
         "ZOTERO_MCP_TOOLSETS": "all"
       },
       "hostKey": {
-        "pi": "zotero"
+        "pi": "zotero",
+        "codex": "zotero"
       },
       "pi": {
         "exposure": "deferred",
@@ -293,6 +303,9 @@
           "zotero_delete*": "codemode",
           "zotero_batch*": "codemode"
         }
+      },
+      "codex": {
+        "stdioBridge": true
       }
     },
     "agent-toolkit": {
@@ -326,7 +339,8 @@
       },
       "hostKey": {
         "pi": "memory",
-        "my-agent": "memory"
+        "my-agent": "memory",
+        "codex": "memory"
       },
       "pi": {
         "exposure": "direct",
