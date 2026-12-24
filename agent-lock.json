@@ -1754,7 +1754,7 @@
       },
       "installedPath": "../machine-facts",
       "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
-      "contentHash": "9585d606780cdfcfa9e28b9617f9630b8ecc00a9c2731f92f4acfe57ca3273f3",
+      "contentHash": "5a3b99827153b821f111a4c1840d2cb8a6c61714dde2d5c59ac42acd11f1df9e",
       "version": "2.0.0",
       "installKind": "local",
       "files": {
@@ -1769,9 +1769,9 @@
         "README.md": "cd929cada41bfc5a43eaf3217ff4e1d920dbbde0ddafd926dc78ee0f8c04649b",
         "references/accounts.md": "b3010b1e627fc0bf670a445e2eca7891266c596ec2bdedfe3fabb7fae6dc8a03",
         "references/core.md": "b7282cd9462cfeea364ff04407ad6b956ceaef1e1b2ccf1190ea3eb944b2c6f6",
-        "references/mcp.md": "2bf98872d7fdf4b1b4cfd110ece2f3a2cb7ce9a42073794792d953122a75e616",
+        "references/mcp.md": "123d3751420c05564cb0dc727e58efce6841413bff99d8e3f6f58ec2101f7776",
         "references/network.md": "af5953d3762f0ef40f8af5852cd15041d0db8daadc0884dd95e8eb9e1fac9b73",
-        "references/pitfalls.md": "5fff359c671441557fc0debbf38d4bab62eae131e28d89679bd76a3fd2db429a",
+        "references/pitfalls.md": "2c0ad468895bcccd864f3b6934bed7d18d0edf74adaf8b50fcfaf394c51df17c",
         "references/projects.md": "6ed5eaad0828f9d419d25e8c54b68a000432ab29cc47be7c677433bcab7de6df",
         "references/README.md": "e90f1b08ff868bf15b317392fd515142f1f97019b1d2801d097232d6f7ec9fab",
         "references/tools.md": "6be003d88ed8dd5909bc921a6967a7dc01ce1deae9079af4fb49ca2e202d9fa6",
@@ -1787,7 +1787,7 @@
         "tests/rules.test.mjs": "26f9961ace48f3cbd968bbcd6c5446fb43421434c079aa0eb3057ef166ec7788",
         "tests/server.test.mjs": "2f43291856f12cba9e23524ed6a9359c3f80766f4f0a15b088175677a1b4c93d"
       },
-      "updatedAt": "2026-12-24T02:46:38.625Z"
+      "updatedAt": "2026-12-24T03:32:15.776Z"
     },
     "mcp:memory": {
       "assetId": "memory",
