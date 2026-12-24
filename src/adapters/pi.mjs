@@ -75,7 +75,7 @@ export function syncPi(home, ctx, profile, { dryRun = false } = {}) {
     }
     enabledMcpKeys.set(key, id);
     const installedPath = mcpRequiresInstall(asset) ? requireInstalled(ctx, asset).installedPath : '';
-    mcpWrites.set(key, piMcpEntry(asset, mcpEntryForHost(asset, { home, vars, installedPath })));
+    mcpWrites.set(key, piMcpEntry(asset, mcpEntryForHost(asset, { home, vars, installedPath, host: 'pi' })));
   }
   for (const id of enabledIds(profile, 'skill')) requireInstalled(ctx, ctx.manifests.skill.assets[id]);
   for (const id of enabledIds(profile, 'rule')) {

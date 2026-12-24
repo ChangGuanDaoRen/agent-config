@@ -131,6 +131,7 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
   - `transport: 'http'` 使用 `url` 和可选 `headers`；`headers` 值支持 `${VAR}` 占位符或 `!command` 动态命令（例如从 vault 取 Bearer），明文凭据仍被拒绝。HTTP MCP 不需要本地 `source`/安装锁定。
   - `runtime: 'command'` 使用展开后的 `command` 与 `args`，不再把 `entry` 拼到参数前面；可省略 `source`，也不要求安装锁定（可用于 `github-mcp-server.exe`、`uvx`、`zotero-mcp.exe` 等外部命令）。
   - `hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser", "my-agent": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
+  - `hostOverrides` 可按 Host 覆盖同一来源资产的启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 与基础值合并；用于同一来源在不同 Host 上只读与可写、启动参数不同的情况（如 `github-mcp` 给 my-agent 加 `--read-only`，`email-mcp` 给 pi/codex 加 `EMAIL_MCP_ENABLE_WRITE=1`），避免同源重复登记触发 `CATALOG_DUPLICATE_SOURCE`。
   - `sync` 在写任何 Host 文件前完成资产存在性、键名冲突、安装哈希与技能/规则文件预检；Pi 配置不写入 `transport` 字段。
 - Skill：`source.subpath` 必须指向具体技能目录（含 `SKILL.md`）。
 - Rule：`ruleScope`（global/host/project）、host 规则的 `host`、`rulePath`（相对 rules 根，如 `global/00-x.md`）。

@@ -118,11 +118,16 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 15);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 13);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
   assert.equal(loaded.manifests.mcp.assets.cloudflare.transport, 'http');
-  assert.equal(loaded.manifests.mcp.assets['github-pi'].runtime, 'command');
-  assert.ok(loaded.manifests.mcp.assets['github-pi'].hostKey.pi === 'github');
+  assert.equal(loaded.manifests.mcp.assets['github-mcp'].runtime, 'command');
+  assert.ok(loaded.manifests.mcp.assets['github-mcp'].hostKey.pi === 'github');
+  assert.ok(loaded.manifests.mcp.assets['github-mcp'].hostOverrides['my-agent'].args.includes('--read-only'));
+  assert.equal(loaded.manifests.mcp.assets['email-mcp'].hostOverrides.codex.env.EMAIL_MCP_ENABLE_WRITE, '1');
+  // 同一来源只登记一条资产，不再有 github-pi / email-pi 变体
+  assert.equal(loaded.manifests.mcp.assets['github-pi'], undefined);
+  assert.equal(loaded.manifests.mcp.assets['email-pi'], undefined);
   // Skill 资产：通用技能（含统一入口 office，内部路由 docx / xlsx / pptx / pdf）
   // 与三个本机指针技能（machine-facts / personal-memory / proxy，2026-12-23 从 pi 收录）。
   const skillAssets = loaded.manifests.skill.assets;
@@ -358,6 +363,58 @@ test('Codex Adapter sync：写 config.toml [mcp_servers.*]、物化 AGENTS.md、
     assert.equal(again.results[0].changed, false);
   } finally {
     delete process.env.CODEX_HOME;
+  }
+});
+
+test('hostOverrides：同一来源按 Host 覆盖启动参数（args 替换、env 合并）', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-override-'));
+  tempDirs.push(base);
+  const home = path.join(base, 'agent-config');
+  const piDir = path.join(base, 'pi');
+  const myDir = path.join(base, 'my-agent');
+  const codexHome = path.join(base, 'codex');
+  write(path.join(home, 'manifest', 'mcps.json'), {
+    schemaVersion: 1,
+    assets: {
+      'shared-src': {
+        type: 'mcp', description: '同源示例', runtime: 'command', command: '${NODE_EXE}', args: ['stdio', '--write'], env: { BASE_FLAG: '1' },
+        hostKey: { pi: 'svc', codex: 'svc', 'my-agent': 'svc' },
+        hostOverrides: {
+          pi: { env: { WRITE_FLAG: '1' } },
+          'my-agent': { args: ['stdio', '--read-only'] },
+        },
+      },
+    },
+  });
+  write(path.join(home, 'manifest', 'skills.json'), { schemaVersion: 1, assets: {} });
+  write(path.join(home, 'manifest', 'rules.json'), { schemaVersion: 1, assets: {} });
+  write(path.join(home, 'profiles', 'pi.json'), { schemaVersion: 1, host: 'pi', targets: { mcpConfig: '${PI_AGENT_DIR}/mcp.json', skillsDir: '${PI_AGENT_DIR}/skills', rulesDir: '${PI_AGENT_DIR}/rules' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
+  write(path.join(home, 'profiles', 'my-agent.json'), { schemaVersion: 1, host: 'my-agent', targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json', skillsConfig: '${MY_AGENT_HOME}/data/skills.json', rulesConfig: '${MY_AGENT_HOME}/data/rules.json' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
+  write(path.join(home, 'profiles', 'codex.json'), { schemaVersion: 1, host: 'codex', targets: { mcpConfig: '${CODEX_HOME}/config.toml', skillsDir: '${CODEX_HOME}/skills', rulesFile: '${CODEX_HOME}/AGENTS.md' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
+  const prevPi = process.env.PI_AGENT_DIR;
+  const prevMy = process.env.MY_AGENT_HOME;
+  const prevCodex = process.env.CODEX_HOME;
+  process.env.PI_AGENT_DIR = piDir;
+  process.env.MY_AGENT_HOME = myDir;
+  process.env.CODEX_HOME = codexHome;
+  try {
+    syncProfiles(home, { host: 'pi' });
+    syncProfiles(home, { host: 'my-agent' });
+    syncProfiles(home, { host: 'codex' });
+    const pi = JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers.svc;
+    assert.deepEqual(pi.args, ['stdio', '--write']);
+    assert.deepEqual(pi.env, { BASE_FLAG: '1', WRITE_FLAG: '1' });
+    const my = JSON.parse(fs.readFileSync(path.join(myDir, 'data', 'mcp.json'), 'utf8')).svc;
+    assert.deepEqual(my.args, ['stdio', '--read-only']);
+    assert.deepEqual(my.env, { BASE_FLAG: '1' });
+    const toml = fs.readFileSync(path.join(codexHome, 'config.toml'), 'utf8');
+    assert.match(toml, /args = \["stdio", "--write"\]/);
+    assert.match(toml, /BASE_FLAG = "1"/);
+    assert.equal(toml.includes('WRITE_FLAG'), false);
+  } finally {
+    if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
+    if (prevMy === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevMy;
+    if (prevCodex === undefined) delete process.env.CODEX_HOME; else process.env.CODEX_HOME = prevCodex;
   }
 });
 

@@ -170,7 +170,7 @@ export function syncCodex(home, ctx, profile, { dryRun = false } = {}) {
     }
     newMcpKeys.add(key);
     const installedPath = mcpRequiresInstall(asset) ? requireInstalled(ctx, asset).installedPath : '';
-    const entry = mcpEntryForHost(asset, { home, vars, installedPath });
+    const entry = mcpEntryForHost(asset, { home, vars, installedPath, host: 'codex' });
     newMcpBlocks.push(codexMcpSections(asset, key, entry, { home, vars }));
   }
   for (const [itemKey, item] of Object.entries(nextMarkerItems)) {

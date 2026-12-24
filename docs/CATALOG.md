@@ -31,6 +31,7 @@
 | `dependencies` | `["mcp:github-mcp", { "key": "skill:x", "optional": true }]` |
 | `compatibility` | 字符串或对象（如 `{ "hosts": ["my-agent", "pi"] }`） |
 | `localOverride` | `{ "path": "../my-local-skill", "subpath"?: "..." }`：本地覆盖来源（仍是同一资产 id/type） |
+| `hostOverrides` | 按 Host 覆盖 MCP 启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 合并；同一来源只登记一条资产 |
 
 `provenance`（来源追踪）由目录计算，不写在 Manifest：`manifest`、`manifestKey`、`declaredSource`、`effectiveSource`、`override`、`lockFile`、`lockEntry`（installedPath/commit/contentHash/version/installKind/installedAt/updatedAt/override）。
 

@@ -87,33 +87,42 @@ function assertMemoryDataRoot(env, { home, installedPath }) {
   }
 }
 
-export function mcpEntryForHost(asset, { home, vars, installedPath }) {
-  if ((asset.transport ?? 'stdio') === 'http') {
-    const headers = expandHeaders(asset.headers, vars);
+/** 同源资产按 Host 覆盖启动参数（env 合并；args/command/url/headers/options 整体替换）。 */
+function hostEffectiveAsset(asset, host) {
+  const all = asset.hostOverrides && typeof asset.hostOverrides === 'object' && !Array.isArray(asset.hostOverrides) ? asset.hostOverrides : null;
+  const override = all && host && all[host] && typeof all[host] === 'object' ? all[host] : null;
+  if (!override) return asset;
+  return { ...asset, ...override, env: { ...(asset.env ?? {}), ...(override.env ?? {}) } };
+}
+
+export function mcpEntryForHost(asset, { home, vars, installedPath, host = '' }) {
+  const effective = hostEffectiveAsset(asset, host);
+  if ((effective.transport ?? 'stdio') === 'http') {
+    const headers = expandHeaders(effective.headers, vars);
     return {
-      url: expandTemplate(asset.url, vars),
+      url: expandTemplate(effective.url, vars),
       transport: 'http',
       ...(headers && Object.keys(headers).length > 0 ? { headers } : {}),
     };
   }
-  const env = expandEnvMap(asset.env, home, vars);
-  if (asset.id === 'memory' || Object.prototype.hasOwnProperty.call(env, 'MEMORY_ROOT')) {
+  const env = expandEnvMap(effective.env, home, vars);
+  if (effective.id === 'memory' || Object.prototype.hasOwnProperty.call(env, 'MEMORY_ROOT')) {
     assertMemoryDataRoot(env, { home, installedPath: installedPath || path.join(home, '__external__') });
   }
-  const options = asset.options && typeof asset.options === 'object' ? asset.options : {};
+  const options = effective.options && typeof effective.options === 'object' ? effective.options : {};
   const applyOptions = (entry) => {
-    if (asset.workspaceArg === true) entry.workspaceArg = true;
-    if (asset.timeoutMs) entry.timeoutMs = asset.timeoutMs;
-    if (asset.listTimeoutMs) entry.listTimeoutMs = asset.listTimeoutMs;
+    if (effective.workspaceArg === true) entry.workspaceArg = true;
+    if (effective.timeoutMs) entry.timeoutMs = effective.timeoutMs;
+    if (effective.listTimeoutMs) entry.listTimeoutMs = effective.listTimeoutMs;
     for (const [key, value] of Object.entries(options)) {
       if (['transport', 'command', 'args', 'env'].includes(key)) continue;
       entry[key] = value;
     }
     return entry;
   };
-  if ((asset.runtime ?? 'node') === 'command') {
-    const command = runtimeCommand(asset, vars);
-    const args = Array.isArray(asset.args) ? asset.args.map((item) => expandTemplate(String(item), vars)) : [];
+  if ((effective.runtime ?? 'node') === 'command') {
+    const command = runtimeCommand(effective, vars);
+    const args = Array.isArray(effective.args) ? effective.args.map((item) => expandTemplate(String(item), vars)) : [];
     return applyOptions({
       transport: 'stdio',
       command,
@@ -121,13 +130,13 @@ export function mcpEntryForHost(asset, { home, vars, installedPath }) {
       ...(Object.keys(env).length > 0 ? { env } : {}),
     });
   }
-  assertConfig(asset.entry, 'MANIFEST_MCP_NO_ENTRY', `${assetKey(asset)} 缺少 entry`);
-  const entryPath = path.resolve(installedPath, asset.entry);
-  if (!fs.existsSync(entryPath)) throw new ConfigError('ASSET_ENTRY_MISSING', `${assetKey(asset)} 入口不存在：${entryPath}`);
-  const args = [entryPath, ...(Array.isArray(asset.args) ? asset.args.map((item) => expandTemplate(String(item), vars)) : [])];
+  assertConfig(effective.entry, 'MANIFEST_MCP_NO_ENTRY', `${assetKey(effective)} 缺少 entry`);
+  const entryPath = path.resolve(installedPath, effective.entry);
+  if (!fs.existsSync(entryPath)) throw new ConfigError('ASSET_ENTRY_MISSING', `${assetKey(effective)} 入口不存在：${entryPath}`);
+  const args = [entryPath, ...(Array.isArray(effective.args) ? effective.args.map((item) => expandTemplate(String(item), vars)) : [])];
   return applyOptions({
     transport: 'stdio',
-    command: runtimeCommand(asset),
+    command: runtimeCommand(effective),
     args,
     ...(Object.keys(env).length > 0 ? { env } : {}),
   });

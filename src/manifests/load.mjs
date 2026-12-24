@@ -120,6 +120,34 @@ export function normalizeDependencies(list) {
     : { key: String(item?.key ?? ''), optional: item?.optional === true })).filter((item) => item.key !== '');
 }
 
+const HOST_OVERRIDE_KEYS = ['args', 'env', 'command', 'url', 'headers', 'options'];
+
+/** hostOverrides：同一来源按 Host 覆盖启动参数（env 合并；args/command/url/headers/options 整体替换）。 */
+function validateHostOverrides(asset, id, file) {
+  if (asset.hostOverrides === undefined) return;
+  const where = `${file}:${id}`;
+  assertConfig(asset.hostOverrides && typeof asset.hostOverrides === 'object' && !Array.isArray(asset.hostOverrides), 'MANIFEST_BAD_FIELD', `${where} hostOverrides 必须是对象`);
+  for (const [host, patch] of Object.entries(asset.hostOverrides)) {
+    assertConfig(/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(host), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host} 的 Host 名不合法`);
+    assertConfig(patch && typeof patch === 'object' && !Array.isArray(patch), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host} 必须是对象`);
+    for (const key of Object.keys(patch)) {
+      assertConfig(HOST_OVERRIDE_KEYS.includes(key), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.${key} 只能覆盖 ${HOST_OVERRIDE_KEYS.join('/')}`);
+    }
+    if (patch.args !== undefined) assertConfig(Array.isArray(patch.args) && patch.args.every((item) => typeof item === 'string'), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.args 必须是字符串数组`);
+    if (patch.env !== undefined) {
+      assertConfig(patch.env && typeof patch.env === 'object' && !Array.isArray(patch.env), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.env 必须是对象`);
+      for (const [name, value] of Object.entries(patch.env)) assertConfig(typeof value === 'string', 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.env.${name} 必须是字符串模板`);
+    }
+    if (patch.command !== undefined) assertConfig(typeof patch.command === 'string' && patch.command.trim() !== '', 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.command 必须是非空字符串`);
+    if (patch.url !== undefined) assertConfig(typeof patch.url === 'string' && patch.url.trim() !== '', 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.url 必须是非空字符串`);
+    if (patch.headers !== undefined) {
+      assertConfig(patch.headers && typeof patch.headers === 'object' && !Array.isArray(patch.headers), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.headers 必须是对象`);
+      for (const [name, value] of Object.entries(patch.headers)) assertConfig(typeof value === 'string' && value.trim() !== '', 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.headers.${name} 必须是非空字符串`);
+    }
+    if (patch.options !== undefined) assertConfig(patch.options && typeof patch.options === 'object' && !Array.isArray(patch.options), 'MANIFEST_BAD_FIELD', `${where} hostOverrides.${host}.options 必须是对象`);
+  }
+}
+
 function validateAsset(type, id, asset, file) {
   assertConfig(ID_RE.test(id), 'MANIFEST_BAD_ID', `${file}: 资产 id「${id}」不合法（小写字母/数字/._-）`);
   assertConfig(asset && typeof asset === 'object' && !Array.isArray(asset), 'MANIFEST_BAD_ASSET', `${file}:${id} 不是对象`);
@@ -133,6 +161,7 @@ function validateAsset(type, id, asset, file) {
       assertConfig(host.trim() !== '' && typeof key === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(key), 'MANIFEST_BAD_HOST_KEY', `${file}:${id} hostKey.${host} 必须是合法服务器名`);
     }
   }
+  validateHostOverrides(asset, id, file);
   if (asset.headers !== undefined) {
     assertConfig(asset.headers && typeof asset.headers === 'object' && !Array.isArray(asset.headers), 'MANIFEST_BAD_HEADERS', `${file}:${id} headers 必须是对象`);
     for (const [name, value] of Object.entries(asset.headers)) {

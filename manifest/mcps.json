@@ -41,7 +41,7 @@
       },
       "version": "0.1.0"
     },
-    "github-pi": {
+    "github-mcp": {
       "type": "mcp",
       "description": "GitHub（官方 v2.4.2 改造版，令牌读 vault；读工具 direct，写工具 codemode，破坏性已排除）",
       "source": {
@@ -61,7 +61,20 @@
       ],
       "hostKey": {
         "pi": "github",
-        "codex": "github"
+        "codex": "github",
+        "my-agent": "github"
+      },
+      "hostOverrides": {
+        "my-agent": {
+          "args": [
+            "stdio",
+            "--vault-path",
+            "${MY_KEY_DIR}/vault.json",
+            "--read-only",
+            "--toolsets",
+            "default,actions,governance"
+          ]
+        }
       },
       "pi": {
         "exposure": "deferred",
@@ -78,28 +91,6 @@
           "custom_properties_read": "direct",
           "*": "codemode"
         }
-      },
-      "version": "2.4.2+vault.1"
-    },
-    "github-mcp": {
-      "type": "mcp",
-      "description": "GitHub REST 服务（官方 v2.4.2 改造版，令牌读 vault，my-agent 只读）",
-      "source": {
-        "type": "local",
-        "path": "../github-mcp"
-      },
-      "runtime": "command",
-      "command": "${AGENT_CONFIG_HOME}/../github-mcp/bin/github-mcp-server.exe",
-      "args": [
-        "stdio",
-        "--vault-path",
-        "${MY_KEY_DIR}/vault.json",
-        "--read-only",
-        "--toolsets",
-        "default,actions,governance"
-      ],
-      "hostKey": {
-        "my-agent": "github"
       },
       "version": "2.4.2+vault.1"
     },
@@ -167,7 +158,7 @@
     },
     "email-mcp": {
       "type": "mcp",
-      "description": "邮箱 MCP（IMAP/SMTP，默认只读，发送结果不确定语义；密码只存 vault；my-agent 只读）",
+      "description": "邮箱（本地 email-mcp，凭据读 vault，4 个账号）：列账号/邮箱/邮件、搜索、读正文与附件，可发信与标记已读；发信前必须用户确认",
       "source": {
         "type": "local",
         "path": "../email-mcp"
@@ -178,25 +169,21 @@
         "EMAIL_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
       },
       "hostKey": {
-        "my-agent": "email"
-      }
-    },
-    "email-pi": {
-      "type": "mcp",
-      "description": "邮箱（本地 email-mcp，凭据读 vault，4 个账号）：列账号/邮箱/邮件、搜索、读正文与附件，可发信与标记已读；发信前必须用户确认",
-      "source": {
-        "type": "local",
-        "path": "../email-mcp"
-      },
-      "entry": "server.py",
-      "runtime": "python",
-      "env": {
-        "EMAIL_VAULT_PATH": "${MY_KEY_DIR}/vault.json",
-        "EMAIL_MCP_ENABLE_WRITE": "1"
-      },
-      "hostKey": {
         "pi": "email",
-        "codex": "email"
+        "codex": "email",
+        "my-agent": "email"
+      },
+      "hostOverrides": {
+        "pi": {
+          "env": {
+            "EMAIL_MCP_ENABLE_WRITE": "1"
+          }
+        },
+        "codex": {
+          "env": {
+            "EMAIL_MCP_ENABLE_WRITE": "1"
+          }
+        }
       },
       "pi": {
         "exposure": "deferred",
