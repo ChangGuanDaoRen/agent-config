@@ -9,8 +9,8 @@
         "path": "../agent-browser"
       },
       "installedPath": "../agent-browser",
-      "commit": "06377b2a1d437a900408b6835ae55dccbbdc6905",
-      "contentHash": "9f3b340684254def820877e39ef6b5d387f79f170ed64fc5c20e368236c58c13",
+      "commit": "9c77dc39876361ecb8b9fd463dea8f0792a50f86",
+      "contentHash": "2f7f9ad517789606d9d9a94c9988bb4217325d05984c19abb2f6abf105d77955",
       "version": null,
       "installKind": "local",
       "files": {
@@ -24,7 +24,7 @@
         "chrome/debug_browser.py": "77ea865ab336c2e5ce5d00849237efa5764f98850aa0eccaa63fb89dda7f8d38",
         "chrome/proxy.pac": "52817f4e48f31c0113ed2228a1e6aeae59be253097a1d84e89dda23dfbbcb6d0",
         "chrome-devtools/config/mcp.json": "132757a92ab2ed24ea2dcc90e0be78010e47ac9beaafde48f126adfdb3a68c11",
-        "chrome-devtools/launcher.mjs": "38c5989b659f60a9f6a6522f22f7cb7e27e5ce27be2ebc912b51f78414b8239b",
+        "chrome-devtools/launcher.mjs": "2119069e9de3992e9a2b0631f2058d6eb9d17dae54e9a594f95a564470976a40",
         "chrome-devtools/owner-state.mjs": "f5a2a66efa70eb87025868f1c623526b62b0b6c279c12a8801d613e1003aa4ab",
         "chrome-devtools/package-lock.json": "16bf1ff01fd50b62a6d23431e0c725ab65276c78c2a1bf3c2ca2548b068c7413",
         "chrome-devtools/package.json": "0e8bfcb665cb7a42652ccd5092362e412447af9cf37a824d0ca6896c5d36dc44",
@@ -42,13 +42,13 @@
         "LICENSE": "f685cda04a9aa0c7ad506f041f2ba7da3b1b2c22a3da1eff16262cba7451e809",
         "mcp_server.py": "dd390bf77eb278b951bd880c5382820e36086d8c18c3a37474ea04f0c0ad7157",
         "proxy.pac": "52817f4e48f31c0113ed2228a1e6aeae59be253097a1d84e89dda23dfbbcb6d0",
-        "README.md": "fb18f6e8561d91115f958453a303ef04d7f265cc8b9acddad9e23ad50442a69a",
+        "README.md": "305616774ac315d96e6fc7f54b552d73c80540e2cd4902ae0f63da112a45b591",
         "requirements.txt": "9841aa85b99c0a149f13cbc6a2b55d4000f768b3e5dfe833906c21760e5cf803",
         "smoke.py": "6c83356e6890467175d371e0cb73d0844b7cb82a0ae833bafaee1748f8283175",
         "src/chrome_launcher.c": "0b76b083caae60fd47289b9fc0b41e40c3352ac0d25872ff74b9771b4b5bef22",
         "test_cli.py": "2d826d556597a3e457a3e5afe1bfdf2ba129671ecbf21619a7d842b3e9070fce"
       },
-      "updatedAt": "2026-12-25T00:03:11.797Z"
+      "updatedAt": "2026-12-25T01:50:18.032Z"
     },
     "mcp:agent-search": {
       "assetId": "agent-search",
@@ -1674,13 +1674,13 @@
         "path": "../agent-browser/chrome-devtools"
       },
       "installedPath": "../agent-browser/chrome-devtools",
-      "commit": "06377b2a1d437a900408b6835ae55dccbbdc6905",
-      "contentHash": "78822d1076a3a806d719b5a1458e5330443768250fefaa3b9da971f4aef56679",
+      "commit": "9c77dc39876361ecb8b9fd463dea8f0792a50f86",
+      "contentHash": "3b06ff5231215859a0336fdbb29500759e95e7eb97d9ca5fd3425a5985d29eed",
       "version": null,
       "installKind": "local",
       "files": {
         "config/mcp.json": "132757a92ab2ed24ea2dcc90e0be78010e47ac9beaafde48f126adfdb3a68c11",
-        "launcher.mjs": "38c5989b659f60a9f6a6522f22f7cb7e27e5ce27be2ebc912b51f78414b8239b",
+        "launcher.mjs": "2119069e9de3992e9a2b0631f2058d6eb9d17dae54e9a594f95a564470976a40",
         "owner-state.mjs": "f5a2a66efa70eb87025868f1c623526b62b0b6c279c12a8801d613e1003aa4ab",
         "package-lock.json": "16bf1ff01fd50b62a6d23431e0c725ab65276c78c2a1bf3c2ca2548b068c7413",
         "package.json": "0e8bfcb665cb7a42652ccd5092362e412447af9cf37a824d0ca6896c5d36dc44",
@@ -1693,7 +1693,7 @@
         "tests/owner-state.test.mjs": "481547c43b7ad4ec9704a7293f97d780b4c039247f67763bb35e1014caa995ac",
         "vendor/chrome-devtools-mcp-1.17.0.tgz": "c1d739dbc1b3345bde4085cce6d91ed4de4c77cc080d0201967eed941bd9a003"
       },
-      "updatedAt": "2026-12-25T00:03:12.187Z"
+      "updatedAt": "2026-12-25T01:50:19.024Z"
     },
     "mcp:cloudflare-mcp": {
       "assetId": "cloudflare-mcp",
@@ -2202,15 +2202,15 @@
         "subpath": "skills/browser"
       },
       "installedPath": "../agent-skills/skills/browser",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "75088bdd8d0c6ee390c3676b0dee3a63030c2a29ef18fb50bf002526312fc444",
+      "commit": "ad3985efbe0eac4528d0f69d6a418888caa7fe44",
+      "contentHash": "15a11aea985535444168e36a7bce5c5082202de0f3369fb387c16794abdf452a",
       "version": null,
       "installKind": "local",
       "files": {
-        "references/operations.md": "8b617460ca115d9e2560497c11741c7046cdc12f308c993b9224f6eb7944fa78",
-        "SKILL.md": "7934f02a61d8ffaea903c6bdbc45109be919b748321dad4cf50657d15d6f7e8d"
+        "references/operations.md": "cd9fdd53fa5c0afc72ba08ecf4372660664cb555a44c7fe5bde410a15556bcd4",
+        "SKILL.md": "8d9b04398ca6368be44607812a1873e39f1410631970fba398241df0191849de"
       },
-      "updatedAt": "2026-12-25T00:03:12.539Z"
+      "updatedAt": "2026-12-25T01:50:19.868Z"
     },
     "skill:computer-use": {
       "assetId": "computer-use",
