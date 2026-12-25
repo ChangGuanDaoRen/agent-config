@@ -1796,7 +1796,7 @@
       },
       "installedPath": "../machine-facts",
       "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
-      "contentHash": "52f4e9ce2314e2096de2fb204780ae981979da77099b04890806207d7eafe597",
+      "contentHash": "c96d7e3545d0785187e01665baebc7c977eef3312e855d94934e7e85b41e308d",
       "version": "2.0.0",
       "installKind": "local",
       "files": {
@@ -1816,7 +1816,7 @@
         "references/pitfalls.md": "2c0ad468895bcccd864f3b6934bed7d18d0edf74adaf8b50fcfaf394c51df17c",
         "references/projects.md": "7a8be8fdf152e54f641790c96a979e651f7814a2d9d7375742058c377380ae7d",
         "references/README.md": "e90f1b08ff868bf15b317392fd515142f1f97019b1d2801d097232d6f7ec9fab",
-        "references/tools.md": "6be003d88ed8dd5909bc921a6967a7dc01ce1deae9079af4fb49ca2e202d9fa6",
+        "references/tools.md": "10f4774fe37c5d14aa23958ab8838b812de3310a64e0c218d6df4ba716f0a4b8",
         "server.mjs": "d7f316347430360f28b3215197c01e3747ff03c22522d63dcf51438dde742c67",
         "smoke.mjs": "4d7593df21a95f31af13c397183bd8a4450c38eed2b259060a894cabc9f73bcb",
         "tests/concurrency.test.mjs": "1c6698f563195a3e355b3c4e3dbd490e91c72d6f8c95afb752cc4ca1e0255695",
@@ -1829,7 +1829,7 @@
         "tests/rules.test.mjs": "26f9961ace48f3cbd968bbcd6c5446fb43421434c079aa0eb3057ef166ec7788",
         "tests/server.test.mjs": "2f43291856f12cba9e23524ed6a9359c3f80766f4f0a15b088175677a1b4c93d"
       },
-      "updatedAt": "2026-12-25T00:04:48.656Z"
+      "updatedAt": "2026-12-25T01:04:58.048Z"
     },
     "mcp:memory": {
       "assetId": "memory",
