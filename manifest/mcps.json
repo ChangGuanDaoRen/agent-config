@@ -139,13 +139,39 @@
     },
     "agent-browser": {
       "type": "mcp",
-      "description": "受控 Chrome（agent 专用 profile + CDP 9235）：开页、读页、点填、下载；每个 agent 一页互不打扰",
+      "description": "浏览器本地补充（browser-local）：探活、启动、受控原生下载校验与同源 PDF 抓取；页面读取与交互改用 chrome-devtools-mcp",
       "source": {
         "type": "local",
         "path": "../agent-browser"
       },
       "entry": "mcp_server.py",
       "runtime": "python",
+      "env": {
+        "BROWSER_MCP_LOCAL_ONLY": "1",
+        "BROWSER_OWNER": "${MEMORY_AGENT_ID}"
+      },
+      "hostKey": {
+        "pi": "browser-local",
+        "my-agent": "browser-local",
+        "codex": "browser-local"
+      },
+      "pi": {
+        "exposure": "direct",
+        "timeout": 300
+      }
+    },
+    "chrome-devtools-mcp": {
+      "type": "mcp",
+      "description": "谷歌官方Chrome DevTools MCP本地适配版（CDP 9235、唯一Chrome profile、多agent owner隔离；下载走browser-local）",
+      "source": {
+        "type": "local",
+        "path": "../agent-browser/chrome-devtools"
+      },
+      "entry": "launcher.mjs",
+      "runtime": "node",
+      "env": {
+        "BROWSER_OWNER": "${MEMORY_AGENT_ID}"
+      },
       "hostKey": {
         "pi": "browser",
         "my-agent": "browser",
@@ -153,7 +179,7 @@
       },
       "pi": {
         "exposure": "direct",
-        "timeout": 300
+        "timeout": 600
       }
     },
     "email-mcp": {

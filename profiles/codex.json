@@ -10,6 +10,7 @@
   "enable": {
     "mcps": [
       "agent-browser",
+      "chrome-devtools-mcp",
       "agent-search",
       "machine-facts-mcp",
       "memory",
