@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   createContext, listAssets, statusAll, installByKey, updateByKey, uninstallByKey, syncProfiles,
-  loadManifests, loadProfile, enableAsset, disableAsset, doctor, readLock, getLockEntry,
+  loadManifests, loadProfile, enableAsset, disableAsset, doctor, readLock, getLockEntry, readJsonStrict,
   verifyLockedAsset, setLockEntry, assetKey, ConfigError,
 } from '../src/index.mjs';
 
@@ -118,13 +118,20 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 13);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 14);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
   assert.equal(loaded.manifests.mcp.assets.cloudflare.transport, 'http');
   assert.equal(loaded.manifests.mcp.assets['github-mcp'].runtime, 'command');
   assert.ok(loaded.manifests.mcp.assets['github-mcp'].hostKey.pi === 'github');
-  assert.ok(loaded.manifests.mcp.assets['github-mcp'].hostOverrides['my-agent'].args.includes('--read-only'));
-  assert.equal(loaded.manifests.mcp.assets['email-mcp'].hostOverrides.codex.env.EMAIL_MCP_ENABLE_WRITE, '1');
+  assert.equal(loaded.manifests.mcp.assets['github-mcp'].hostOverrides, undefined, 'github 不再按 Host 只读或排除工具');
+  assert.equal(loaded.manifests.mcp.assets['github-mcp'].args.includes('--exclude-tools'), false);
+  assert.equal(loaded.manifests.mcp.assets['github-mcp'].args.includes('--read-only'), false);
+  assert.equal(loaded.manifests.mcp.assets['email-mcp'].env.EMAIL_MCP_ENABLE_WRITE, '1');
+  assert.equal(loaded.manifests.mcp.assets['email-mcp'].hostOverrides, undefined);
+  for (const asset of Object.values(loaded.manifests.mcp.assets)) {
+    assert.equal(asset.pi?.exposure, undefined, `${asset.id} 不限制 exposure`);
+    assert.equal(asset.pi?.toolExposure, undefined, `${asset.id} 不限制工具暴露`);
+  }
   // 同一来源只登记一条资产，不再有 github-pi / email-pi 变体
   assert.equal(loaded.manifests.mcp.assets['github-pi'], undefined);
   assert.equal(loaded.manifests.mcp.assets['email-pi'], undefined);
@@ -133,7 +140,7 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const skillAssets = loaded.manifests.skill.assets;
   assert.deepEqual(Object.keys(skillAssets).sort(), [
     'agent-toolkit', 'animation-principles', 'blender', 'browser', 'computer-use',
-    'explainer-video', 'javascript-animation', 'machine-facts', 'office',
+    'explainer-video', 'javascript-animation', 'machine-facts', 'math-typesetting', 'office',
     'personal-memory', 'proxy', 'zotero',
   ]);
   for (const id of Object.keys(skillAssets)) {
@@ -158,7 +165,7 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const pi = loadProfile(REPO, 'pi');
   assert.equal(pi.enable.mcps.includes('memory'), true);
   assert.equal(pi.enable.mcps.includes('cloudflare'), true);
-  assert.equal(pi.enable.mcps.length, 11);
+  assert.equal(pi.enable.mcps.length, 12);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
   assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-my-agent-')), false);
   const tk = loadProfile(REPO, 'toolkit');
@@ -293,7 +300,8 @@ test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+h
 
     const mcp = JSON.parse(fs.readFileSync(path.join(f.piDir, 'mcp.json'), 'utf8'));
     assert.equal(mcp.mcpServers.context7.url, 'https://mcp.context7.com/mcp');
-    assert.equal(mcp.mcpServers['agent-browser'].exposure, 'direct');
+    assert.equal(mcp.mcpServers['agent-browser'].exposure, undefined, 'Pi 配置不写 exposure 限制');
+    assert.equal(mcp.mcpServers['agent-browser'].toolExposure, undefined, 'Pi 配置不写 toolExposure 限制');
     assert.equal(mcp.mcpServers['agent-browser'].timeout, 300);
     const browserSkill = path.join(f.piDir, 'skills', 'browser', 'SKILL.md');
     assert.match(fs.readFileSync(browserSkill, 'utf8'), /浏览器正文/);
@@ -354,6 +362,7 @@ test('Codex Adapter sync：写 config.toml [mcp_servers.*]、物化 AGENTS.md、
     assert.match(toml, /tool_timeout_sec = 300/);
     assert.ok(toml.includes('sandbox = "unelevated"'));
     assert.ok(toml.includes('startup_timeout_sec = 30'));
+    assert.equal(toml.includes('disabled_tools'), false, 'Codex 配置不生成 disabled_tools');
     const agents = fs.readFileSync(path.join(codexHome, 'AGENTS.md'), 'utf8');
     assert.ok(agents.indexOf('# 全局一') < agents.indexOf('# Codex Host'));
     assert.match(agents, /codex 规则/);
@@ -411,6 +420,7 @@ test('hostOverrides：同一来源按 Host 覆盖启动参数（args 替换、en
     assert.match(toml, /args = \["stdio", "--write"\]/);
     assert.match(toml, /BASE_FLAG = "1"/);
     assert.equal(toml.includes('WRITE_FLAG'), false);
+    assert.equal(toml.includes('disabled_tools'), false);
   } finally {
     if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
     if (prevMy === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevMy;
@@ -485,7 +495,7 @@ test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管�
     assert.equal(piMcp.mcpServers.memory.env.MEMORY_ROOT, privateData);
     assert.equal(piMcp.mcpServers.memory.env.MEMORY_AGENT_ID, 'pi');
     assert.equal(piMcp.mcpServers.memory.env.MEMORY_ACCESS_PROFILE, 'pi');
-    assert.equal(piMcp.mcpServers.memory.exposure, 'direct');
+    assert.equal(piMcp.mcpServers.memory.exposure, undefined, 'Pi 配置不写 exposure 限制');
     assert.ok(piMcp.mcpServers.context7, '非受管 Pi MCP 保留');
 
     // 私人数据没有因为 sync/install 被复制进 agent-config 仓库或 Host 配置目录
@@ -648,14 +658,15 @@ test('Pi Adapter：hostKey 映射、HTTP headers、runtime=command、无 source 
     const mcp = JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers;
     assert.deepEqual(Object.keys(mcp).sort(), ['browser', 'cloudflare', 'github', 'keepMe']);
     assert.equal(mcp.browser.transport, undefined, 'Pi 配置不写 transport');
-    assert.equal(mcp.browser.exposure, 'direct');
+    assert.equal(mcp.browser.exposure, undefined, 'Pi 配置不写 exposure 限制');
     assert.equal(mcp.github.command, process.execPath.replace(/\\/g, '\\'));
     assert.deepEqual(mcp.github.args, ['stdio'], 'runtime=command 不把 entry 拼到参数前');
     assert.equal(mcp.cloudflare.url, 'https://mcp.cloudflare.com/mcp');
     assert.equal(mcp.cloudflare.headers.Authorization.startsWith('!'), true);
     assert.equal(mcp.cloudflare.headers.Authorization.includes('${NODE_EXE}'), false);
-    assert.equal(mcp.cloudflare.toolExposure.submit_feedback, 'hidden');
+    assert.equal(mcp.cloudflare.toolExposure, undefined, 'Pi 配置不写 toolExposure 限制');
     assert.equal(mcp.cloudflare.transport, undefined);
+    assert.equal(mcp.github.disabled_tools, undefined);
 
     // my-agent 拒绝 HTTP 资产；预检失败不应写文件
     assert.throws(() => syncProfiles(home, { host: 'my-agent' }), /HOST_MCP_TRANSPORT_UNSUPPORTED/);
@@ -683,6 +694,31 @@ test('doctor 检测缺失安装文件与锁定哈希漂移', () => {
     fs.writeFileSync(path.join(f.home, 'agent-lock.json'), JSON.stringify(lock, null, 2));
     const doc2 = doctor({ home: f.home });
     assert.ok(doc2.errors.some((item) => item.code === 'ASSET_FILES_MISSING'));
+  } finally {
+    delete process.env.MY_AGENT_HOME;
+    delete process.env.PI_AGENT_DIR;
+  }
+});
+
+test('ignorePatterns：资产运行时数据变化不触发漂移，源码变化仍触发', () => {
+  const f = fixture();
+  const src = path.join(f.base, 'agent-browser');
+  write(path.join(src, 'data', 'cache.db'), 'cache-v1');
+  write(path.join(src, 'mcp_server.py'), 'print("mcp")\n');
+  const manifest = path.join(f.home, 'manifest', 'mcps.json');
+  const loaded = readJsonStrict(manifest);
+  loaded.assets['agent-browser'].ignorePatterns = ['data/'];
+  write(manifest, loaded);
+  try {
+    const installed = installByKey(f.home, 'mcp:agent-browser');
+    assert.equal(installed.status, 'installed');
+    assert.equal(installed.entry.files['data/cache.db'], undefined);
+    write(path.join(src, 'data', 'cache.db'), 'cache-v2');
+    write(path.join(src, 'data', 'cache.db-wal'), 'wal');
+    assert.equal(verifyLockedAsset(f.home, loadManifests(f.home).manifests.mcp.assets['agent-browser'], getLockEntry(f.home, 'mcp:agent-browser')).ok, true);
+    assert.equal(installByKey(f.home, 'mcp:agent-browser').drift, false);
+    write(path.join(src, 'mcp_server.py'), 'print("changed")\n');
+    assert.equal(verifyLockedAsset(f.home, loadManifests(f.home).manifests.mcp.assets['agent-browser'], getLockEntry(f.home, 'mcp:agent-browser')).code, 'LOCK_DRIFT');
   } finally {
     delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;

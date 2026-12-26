@@ -89,7 +89,7 @@ agent-config/
 
 ### Pi Adapter
 
-- `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `exposure` / `timeout` / `description`。
+- `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `timeout` / `description`；已解除 `exposure` / `toolExposure` 等工具限制，已接入的 MCP 全部工具都放开，不写限制字段。
 - `targets.skillsDir`（默认 `${PI_AGENT_DIR}/skills`）：把启用 Skill 从已安装路径复制到 `<skillsDir>/<name>/`；受管目录记录在 `.agent-config-managed.json`。不覆盖未受管理的同名目录；禁用/替换时把旧目录移到 `.agent-config-archive/` 而不是物理删除。
 - `targets.rulesDir`（默认 `${PI_AGENT_DIR}/rules`）：按 `global/` 与 `hosts/pi/` 写入启用规则文件；同样使用受管标记，禁用时归档。Pi 的 `rules.js` 扩展从该目录加载 `global/*.md` + `hosts/pi/*.md`。
 
@@ -97,7 +97,7 @@ agent-config/
 
 Codex CLI（`codex`）的配置格式是 TOML + `AGENTS.md`，与 Pi 的 JSON 不同：
 
-- `targets.mcpConfig`（默认 `${CODEX_HOME}/config.toml`）：在 `config.toml` 末尾维护 `[mcp_servers.<key>]` 段（由 `manifest/mcps.json` 的 `hostKey.codex` 映射键名）；只重写本 Adapter 受管的 MCP 段（受管键记在 `${CODEX_HOME}/.agent-config-managed.json`），保留其余配置。`toolExposure` 里 `hidden` 的映射为 `disabled_tools`；`headers` 里 `!命令` 动态头映射为 `http_headers_helper`（`scripts/codex-http-headers-helper.mjs` 包装成 JSON 头对象）；资产可声明 `codex.stdioBridge = true`，用 `scripts/codex-mcp-bridge.mjs` 包住 stdio server，拦截 Codex 0.180 先发的 MCP 2026-07-28 `server/discover` 探针并回 `-32601`（老 FastMCP 服务器如 zotero-mcp 不会应答该探针）。不映射 pi 的 `exposure`（deferred）：本机网关内核会丢弃 Codex 的 `type: tool_search` 工具，deferred 工具将无法被发现，所以 MCP 工具一律保持 direct。
+- `targets.mcpConfig`（默认 `${CODEX_HOME}/config.toml`）：在 `config.toml` 末尾维护 `[mcp_servers.<key>]` 段（由 `manifest/mcps.json` 的 `hostKey.codex` 映射键名）；只重写本 Adapter 受管的 MCP 段（受管键记在 `${CODEX_HOME}/.agent-config-managed.json`），保留其余配置。已解除工具限制：不生成 `disabled_tools`，也不映射 `pi` 的 `exposure`（deferred）；`headers` 里 `!命令` 动态头映射为 `http_headers_helper`（`scripts/codex-http-headers-helper.mjs` 包装成 JSON 头对象）；资产可声明 `codex.stdioBridge = true`，用 `scripts/codex-mcp-bridge.mjs` 包住 stdio server，拦截 Codex 0.180 先发的 MCP 2026-07-28 `server/discover` 探针并回 `-32601`（老 FastMCP 服务器如 zotero-mcp 不会应答该探针）。已接入的 MCP 工具一律保持 direct 全量可见，不生成 `disabled_tools` 或 `omit_tools_from`。
 - `targets.skillsDir`（默认 `${HOME}/.agents/skills`）：把启用的 Skill 从已安装路径复制到 `<skillsDir>/<name>/`（Codex 用户级技能发现路径；`$CODEX_HOME/skills` 也兼容但已标 deprecated）；受管标记与归档方式同 Pi。
 - `targets.rulesFile`（默认 `${CODEX_HOME}/AGENTS.md`）：把启用的 `global/*.md` + `hosts/codex/*.md` 按顺序拼成单个 `AGENTS.md`（Codex 启动会话时读一次全局 `AGENTS.md` 与项目链上的 `AGENTS.md`；规则改动后需重新 `sync --host codex` 并新开会话）。
 
@@ -128,10 +128,11 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
 
 - `source.type`：`local`（`path` 相对 agent-config 根，可加 `subpath`）或 `git`（`url` + `ref`，可选 `subpath`）。
 - MCP：`transport`（stdio/http）、`entry`、`runtime`（node/python/command）、可选 `args`、`env`、`workspaceArg`、`timeoutMs`、Pi 展示字段 `pi`。
+- 资产可选 `ignorePatterns`：资产根相对glob数组，哈希/锁定/diff时忽略对应运行时数据；不用于Host复制，也不构成权限边界。`mcp:agent-search` 用 `["data/"]` 忽略SQLite缓存。
   - `transport: 'http'` 使用 `url` 和可选 `headers`；`headers` 值支持 `${VAR}` 占位符或 `!command` 动态命令（例如从 vault 取 Bearer），明文凭据仍被拒绝。HTTP MCP 不需要本地 `source`/安装锁定。
   - `runtime: 'command'` 使用展开后的 `command` 与 `args`，不再把 `entry` 拼到参数前面；可省略 `source`，也不要求安装锁定（可用于 `github-mcp-server.exe`、`uvx`、`zotero-mcp.exe` 等外部命令）。
   - `hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser", "my-agent": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
-  - `hostOverrides` 可按 Host 覆盖同一来源资产的启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 与基础值合并；用于同一来源在不同 Host 上只读与可写、启动参数不同的情况（如 `github-mcp` 给 my-agent 加 `--read-only`，`email-mcp` 给 pi/codex 加 `EMAIL_MCP_ENABLE_WRITE=1`），避免同源重复登记触发 `CATALOG_DUPLICATE_SOURCE`。
+  - `hostOverrides` 可按 Host 覆盖同一来源资产的启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 与基础值合并；用于同一来源在不同 Host 上启动参数不同的情况；当前全局策略已放开工具与服务级写开关（`github-mcp` 无 `--read-only` / `--exclude-tools`，`email-mcp` 基础 env 统一 `EMAIL_MCP_ENABLE_WRITE=1`），避免同源重复登记触发 `CATALOG_DUPLICATE_SOURCE`。
   - `sync` 在写任何 Host 文件前完成资产存在性、键名冲突、安装哈希与技能/规则文件预检；Pi 配置不写入 `transport` 字段。
 - Skill：`source.subpath` 必须指向具体技能目录（含 `SKILL.md`）。
 - Rule：`ruleScope`（global/host/project）、host 规则的 `host`、`rulePath`（相对 rules 根，如 `global/00-x.md`）。

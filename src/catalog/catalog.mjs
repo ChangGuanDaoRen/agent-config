@@ -123,6 +123,7 @@ function describeAsset(asset, { home, lockEntry, hosts, vars }) {
     sourceRef,
     declaredSource: asset.source,
     localOverride: asset.localOverride ? { ...asset.localOverride } : null,
+    ignorePatterns: Array.isArray(asset.ignorePatterns) ? [...asset.ignorePatterns] : [],
     // Asset / 版本与完整性
     version: asset.version ?? lockEntry?.version ?? null,
     commit: lockEntry?.commit ?? null,
@@ -358,13 +359,14 @@ export function diffAsset(home, key) {
     }
     if (!fs.existsSync(sourceDir)) return { ok: false, code: 'ASSET_SOURCE_MISSING', message: `来源不存在：${sourceDir}` };
     // 本地来源与安装路径是同一目录，没法「读旧文件」：用锁定时记下的文件哈希表（lock.files）做文件级 diff。
-    const current = listFileHashes(sourceDir);
+    const hashOptions = { ignorePatterns: entry.asset?.ignorePatterns };
+    const current = listFileHashes(sourceDir, hashOptions);
     const lockedFiles = lockEntry.files && typeof lockEntry.files === 'object' ? lockEntry.files : null;
     if (!lockedFiles) {
-      const changed = hashPath(sourceDir) !== lockEntry.contentHash;
+      const changed = hashPath(sourceDir, hashOptions) !== lockEntry.contentHash;
       return {
         ok: true, key: entry.key, sourceRef: entry.sourceRef, changed, files: null,
-        hash: { from: lockEntry.contentHash, to: changed ? hashPath(sourceDir) : lockEntry.contentHash },
+        hash: { from: lockEntry.contentHash, to: changed ? hashPath(sourceDir, hashOptions) : lockEntry.contentHash },
         note: changed ? '来源内容与锁定哈希不一致；锁定条目没有文件表（旧版本锁定），只能报哈希级变化。' : '来源与锁定内容一致。',
       };
     }
@@ -385,7 +387,7 @@ export function diffAsset(home, key) {
       sourceRef: entry.sourceRef,
       changed: total > 0,
       files: { added: added.slice(0, limit), removed: removed.slice(0, limit), changed: changed.slice(0, limit), total, truncated: total > limit },
-      hash: { from: lockEntry.contentHash, to: total > 0 ? hashPath(sourceDir) : lockEntry.contentHash },
+      hash: { from: lockEntry.contentHash, to: total > 0 ? hashPath(sourceDir, hashOptions) : lockEntry.contentHash },
       note: total > 0 ? '运行 agent-config update 才会刷新锁定；sync 不会自动用未锁定内容。' : '来源与锁定内容一致。',
     };
   }

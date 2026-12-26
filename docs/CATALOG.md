@@ -57,6 +57,7 @@
 | 回滚 | `rollbackByKey` / CLI `rollback` | install/update 改写锁定前自动留快照（`state/backups/catalog/<type>/<id>/<时间>/`，含 `entry.json` 与 Git 安装目录 `dir/`）；回滚恢复锁定与目录，快照用后即消耗 |
 | 本地覆盖 | Manifest `localOverride` | 生效来源=覆盖目录；锁定 `source` 以覆盖为准并标 `override:true`；doctor 不算来源不匹配 |
 | 完整性校验 | `verifyLockedAsset` / `doctor` | SHA-256 内容哈希；漂移报 `LOCK_DRIFT` |
+| 资产级忽略 | Manifest `ignorePatterns` | 可选资产根相对glob数组，仅用于完整性哈希与diff；适合缓存、数据库等运行时数据，不影响复制与权限边界 |
 
 ### 数据兼容
 

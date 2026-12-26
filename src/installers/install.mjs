@@ -88,18 +88,20 @@ export function resolveAssetSource(asset, home, vars = {}) {
     const base = path.resolve(home, expandTemplate(source.path, { ...defaultVars(home), ...vars }));
     const assetDir = assertSourceExists(source.subpath ? path.resolve(base, source.subpath) : base, asset);
     const commit = gitHeadOf(base);
-    const contentHash = hashPath(assetDir);
-    return { kind: 'local', assetDir, installedPath: relativeToHome(home, assetDir), commit, contentHash, files: listFileHashes(assetDir), backup: '' };
+    const hashOptions = { ignorePatterns: asset.ignorePatterns };
+    const contentHash = hashPath(assetDir, hashOptions);
+    return { kind: 'local', assetDir, installedPath: relativeToHome(home, assetDir), commit, contentHash, files: listFileHashes(assetDir, hashOptions), backup: '' };
   }
   const cloned = gitCloneAsset(asset, home, vars);
-  const contentHash = hashPath(cloned.installedAssetDir);
+  const hashOptions = { ignorePatterns: asset.ignorePatterns };
+  const contentHash = hashPath(cloned.installedAssetDir, hashOptions);
   return {
     kind: 'git',
     assetDir: cloned.installedAssetDir,
     installedPath: relativeToHome(home, cloned.installedAssetDir),
     commit: cloned.commit,
     contentHash,
-    files: listFileHashes(cloned.installedAssetDir),
+    files: listFileHashes(cloned.installedAssetDir, hashOptions),
     backup: cloned.backup,
   };
 }
@@ -129,7 +131,7 @@ export function installAsset(home, asset, { force = false, vars = {} } = {}) {
     const sameSource = JSON.stringify(existing.source) === JSON.stringify(sourceDescriptor(effectiveSource(asset)));
     if (stillThere && sameSource) {
       let drift = false;
-      try { drift = hashPath(installed) !== existing.contentHash; } catch { drift = true; }
+        try { drift = hashPath(installed, { ignorePatterns: asset.ignorePatterns }) !== existing.contentHash; } catch { drift = true; }
       return { key, status: 'already-installed', drift, entry: existing };
     }
   }
@@ -172,7 +174,7 @@ export function verifyLockedAsset(home, asset, entry) {
   const installed = lockInstalledPath(home, entry);
   if (!installed || !fs.existsSync(installed)) return { ok: false, code: 'ASSET_FILES_MISSING', message: `${assetKey(asset)} 安装路径不存在：${installed || '(空)'}` };
   let hash;
-  try { hash = hashPath(installed); } catch (error) { return { ok: false, code: 'ASSET_UNREADABLE', message: `${assetKey(asset)} 无法读取：${error?.message ?? error}` }; }
+    try { hash = hashPath(installed, { ignorePatterns: asset.ignorePatterns }); } catch (error) { return { ok: false, code: 'ASSET_UNREADABLE', message: `${assetKey(asset)} 无法读取：${error?.message ?? error}` }; }
   if (hash !== entry.contentHash) {
     return { ok: false, code: 'LOCK_DRIFT', message: `${assetKey(asset)} 内容与锁定哈希不一致（需要 agent-config update ${asset.type}:${asset.id}）`, installed };
   }

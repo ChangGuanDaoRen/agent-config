@@ -86,7 +86,43 @@ const SKIP_NAMES = new Set(['.git', 'node_modules', '.agent-toolkit', '.my-works
 const SKIP_FILE_NAMES = new Set(['login_state.json']);
 const SKIP_FILE_RE = /\.(?:log|pyc)$/i;
 
-function collectFiles(target, rel = '') {
+function globToRegExp(pattern) {
+  const text = String(pattern ?? '').trim().replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!text || text.startsWith('/') || /^[a-z]:/i.test(text) || text.split('/').includes('..')) return null;
+  let regex = '';
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === '*') {
+      if (text[index + 1] === '*') {
+        index += 1;
+        if (text[index + 1] === '/') { index += 1; regex += '(?:.*/)?'; }
+        else regex += '.*';
+      } else regex += '[^/]*';
+    } else if (char === '?') regex += '[^/]';
+    else regex += char.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp(`^${regex}$`);
+}
+
+function normalizeIgnorePatterns(patterns) {
+  if (!Array.isArray(patterns) || patterns.length === 0) return [];
+  const compiled = [];
+  for (const raw of patterns) {
+    const normalized = String(raw ?? '').trim().replace(/\\/g, '/').replace(/^\/+/, '');
+    const regex = globToRegExp(normalized);
+    if (regex) compiled.push({ normalized, regex });
+  }
+  return compiled;
+}
+
+function ignoredByPatterns(rel, compiled) {
+  if (compiled.length === 0) return false;
+  const normalized = rel.split(path.sep).join('/');
+  const dirPrefixes = normalized.split('/').map((_, index, parts) => parts.slice(0, index + 1).join('/') + '/');
+  return compiled.some(({ regex }) => regex.test(normalized) || dirPrefixes.some((prefix) => regex.test(prefix)));
+}
+
+function collectFiles(target, rel = '', compiled = []) {
   const full = rel ? path.join(target, rel) : target;
   const stat = fs.lstatSync(full);
   if (stat.isSymbolicLink()) return [{ rel, type: 'symlink', target: fs.readlinkSync(full) }];
@@ -94,27 +130,30 @@ function collectFiles(target, rel = '') {
   if (!stat.isDirectory()) return [];
   const out = [];
   for (const entry of fs.readdirSync(full, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const childRel = rel ? path.join(rel, entry.name) : entry.name;
+    if (ignoredByPatterns(childRel.split(path.sep).join('/'), compiled)) continue;
     if (SKIP_NAMES.has(entry.name)) continue;
     if (entry.isFile() && (SKIP_FILE_NAMES.has(entry.name) || SKIP_FILE_RE.test(entry.name))) continue;
-    out.push(...collectFiles(target, rel ? path.join(rel, entry.name) : entry.name));
+    out.push(...collectFiles(target, childRel, compiled));
   }
   return out;
 }
 
 /** 文件或目录内容哈希（SHA-256）：路径相对化 + 内容，忽略 .git/node_modules/运行数据目录。 */
-export function hashPath(target) {
+export function hashPath(target, options = {}) {
   const full = path.resolve(target);
   let stat;
   try { stat = fs.lstatSync(full); } catch {
     throw new ConfigError('PATH_MISSING', `资产路径不存在：${target}`);
   }
+  const compiled = normalizeIgnorePatterns(options.ignorePatterns);
   const hash = crypto.createHash('sha256');
   if (stat.isFile()) {
     hash.update('file\0');
     hash.update(fs.readFileSync(full));
     return hash.digest('hex');
   }
-  for (const item of collectFiles(full)) {
+  for (const item of collectFiles(full, '', compiled)) {
     hash.update(item.type === 'symlink' ? `link\0${item.rel}\0${item.target}\0` : `file\0${item.rel}\0`);
     if (item.type === 'file') hash.update(fs.readFileSync(item.full));
   }
@@ -122,8 +161,9 @@ export function hashPath(target) {
 }
 
 /** 每个文件的 SHA-256 映射（相对路径 → 哈希；符号链接记 symlink:目标）：供更新预览做文件级 diff。 */
-export function listFileHashes(target) {
+export function listFileHashes(target, options = {}) {
   const full = path.resolve(target);
+  const compiled = normalizeIgnorePatterns(options.ignorePatterns);
   const out = {};
   let stat;
   try { stat = fs.lstatSync(full); } catch { return out; }
@@ -131,7 +171,7 @@ export function listFileHashes(target) {
     out[''] = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
     return out;
   }
-  for (const item of collectFiles(full)) {
+  for (const item of collectFiles(full, '', compiled)) {
     if (item.type === 'symlink') out[item.rel.split(path.sep).join('/')] = `symlink:${item.target}`;
     else if (item.type === 'file') out[item.rel.split(path.sep).join('/')] = crypto.createHash('sha256').update(fs.readFileSync(item.full)).digest('hex');
   }

@@ -88,14 +88,7 @@ function codexMcpSections(asset, key, entry, { home, vars }) {
   }
   if (Number.isFinite(pi.timeout) && pi.timeout > 0) lines.push(`tool_timeout_sec = ${Math.round(pi.timeout)}`);
   lines.push('startup_timeout_sec = 30');
-  // 注意：这里不映射 pi 的 exposure（deferred）。Codex 的 deferred 工具依赖专门的
-  // `tool_search` 工具（type=tool_search，非 function），本机网关的内核在工作区前端会丢弃
-  // 该类型工具，模型看不到它 → deferred 工具就永远取不到。所以 Codex 的 MCP 工具一律保持
-  // direct（不写 omit_tools_from），只按 toolExposure 的 hidden 写 disabled_tools。
-  if (pi.toolExposure && typeof pi.toolExposure === 'object') {
-    const hidden = Object.entries(pi.toolExposure).filter(([, value]) => value === 'hidden').map(([name]) => name);
-    if (hidden.length > 0) lines.push(`disabled_tools = [${hidden.map((name) => tomlStr(name)).join(', ')}]`);
-  }
+  // 已放开所有工具限制：不生成 disabled_tools，也不映射 pi 的 deferred exposure。
   out.push(lines.join('\n'));
   if (entry.transport !== 'http' && entry.env && Object.keys(entry.env).length > 0) {
     const envLines = [`[mcp_servers.${key}.env]`];

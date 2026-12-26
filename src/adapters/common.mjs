@@ -131,7 +131,7 @@ export function mcpEntryForHost(asset, { home, vars, installedPath, host = '' })
     });
   }
   assertConfig(effective.entry, 'MANIFEST_MCP_NO_ENTRY', `${assetKey(effective)} 缺少 entry`);
-  const entryPath = path.resolve(installedPath, effective.entry);
+  const entryPath = path.isAbsolute(effective.entry) ? effective.entry : path.resolve(installedPath, effective.entry);
   if (!fs.existsSync(entryPath)) throw new ConfigError('ASSET_ENTRY_MISSING', `${assetKey(effective)} 入口不存在：${entryPath}`);
   const args = [entryPath, ...(Array.isArray(effective.args) ? effective.args.map((item) => expandTemplate(String(item), vars)) : [])];
   return applyOptions({
@@ -175,10 +175,10 @@ export function archivePath(target, archiveRoot, stamp = stampNow()) {
   return dest;
 }
 
-export function syncDirEntry({ sourceDir, targetDir, archiveRoot, dryRun, backupDir }) {
+export function syncDirEntry({ sourceDir, targetDir, archiveRoot, dryRun, backupDir, ignorePatterns }) {
   if (!fs.existsSync(sourceDir) || !fs.statSync(sourceDir).isDirectory()) throw new ConfigError('ASSET_DIR_MISSING', `技能/规则目录不存在：${sourceDir}`);
   let same = false;
-  try { same = fs.existsSync(targetDir) && hashPath(sourceDir) === hashPath(targetDir); } catch { same = false; }
+  try { same = fs.existsSync(targetDir) && hashPath(sourceDir, { ignorePatterns }) === hashPath(targetDir, { ignorePatterns }); } catch { same = false; }
   if (same) return { changed: false, backup: '', written: false };
   if (dryRun) return { changed: true, backup: '', written: false };
   ensureDir(path.dirname(targetDir));

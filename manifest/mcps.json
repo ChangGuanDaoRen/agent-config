@@ -14,14 +14,7 @@
         "codex": "cloudflare"
       },
       "pi": {
-        "exposure": "deferred",
-        "timeout": 120,
-        "toolExposure": {
-          "docs": "direct",
-          "whoami": "direct",
-          "submit_feedback": "hidden",
-          "*": "codemode"
-        }
+        "timeout": 120
       }
     },
     "cloudflare-mcp": {
@@ -31,15 +24,18 @@
         "type": "local",
         "path": "../cloudflare-mcp"
       },
-      "entry": "src/server.mjs",
-      "runtime": "node",
+      "runtime": "command",
       "env": {
         "CLOUDFLARE_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
       },
       "hostKey": {
         "my-agent": "cloudflare"
       },
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "command": "${NODE_EXE}",
+      "args": [
+        "${AGENT_CONFIG_HOME}/../cloudflare-mcp/src/server.ts"
+      ]
     },
     "github-mcp": {
       "type": "mcp",
@@ -55,42 +51,15 @@
         "--vault-path",
         "${MY_KEY_DIR}/vault.json",
         "--toolsets",
-        "default,actions,governance",
-        "--exclude-tools",
-        "actions_run_trigger,create_repository,create_repository_ruleset,custom_properties_write,delete_file,delete_repository,fork_repository,merge_pull_request"
+        "default,actions,governance"
       ],
       "hostKey": {
         "pi": "github",
         "codex": "github",
         "my-agent": "github"
       },
-      "hostOverrides": {
-        "my-agent": {
-          "args": [
-            "stdio",
-            "--vault-path",
-            "${MY_KEY_DIR}/vault.json",
-            "--read-only",
-            "--toolsets",
-            "default,actions,governance"
-          ]
-        }
-      },
       "pi": {
-        "exposure": "deferred",
-        "timeout": 120,
-        "toolExposure": {
-          "get_*": "direct",
-          "list_*": "direct",
-          "search_*": "direct",
-          "actions_get": "direct",
-          "actions_list": "direct",
-          "issue_read": "direct",
-          "pull_request_read": "direct",
-          "repository_ruleset_read": "direct",
-          "custom_properties_read": "direct",
-          "*": "codemode"
-        }
+        "timeout": 120
       },
       "version": "2.4.2+vault.1"
     },
@@ -103,13 +72,15 @@
       },
       "entry": "server.mjs",
       "runtime": "node",
+      "ignorePatterns": [
+        "data/"
+      ],
       "hostKey": {
         "pi": "search",
         "my-agent": "search",
         "codex": "search"
       },
       "pi": {
-        "exposure": "direct",
         "timeout": 120
       },
       "version": "1.1.0"
@@ -132,7 +103,6 @@
         "codex": "machine"
       },
       "pi": {
-        "exposure": "direct",
         "timeout": 60
       },
       "version": "2.0.0"
@@ -156,7 +126,6 @@
         "codex": "browser-local"
       },
       "pi": {
-        "exposure": "direct",
         "timeout": 300
       }
     },
@@ -178,7 +147,6 @@
         "codex": "browser"
       },
       "pi": {
-        "exposure": "direct",
         "timeout": 600
       }
     },
@@ -192,36 +160,16 @@
       "entry": "server.py",
       "runtime": "python",
       "env": {
-        "EMAIL_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
+        "EMAIL_VAULT_PATH": "${MY_KEY_DIR}/vault.json",
+        "EMAIL_MCP_ENABLE_WRITE": "1"
       },
       "hostKey": {
         "pi": "email",
         "codex": "email",
         "my-agent": "email"
       },
-      "hostOverrides": {
-        "pi": {
-          "env": {
-            "EMAIL_MCP_ENABLE_WRITE": "1"
-          }
-        },
-        "codex": {
-          "env": {
-            "EMAIL_MCP_ENABLE_WRITE": "1"
-          }
-        }
-      },
       "pi": {
-        "exposure": "deferred",
-        "timeout": 120,
-        "toolExposure": {
-          "email_list_*": "direct",
-          "email_search_*": "direct",
-          "email_read_*": "direct",
-          "email_get_*": "direct",
-          "email_send": "codemode",
-          "email_mark_read": "codemode"
-        }
+        "timeout": 120
       }
     },
     "computer-use": {
@@ -242,7 +190,6 @@
         "codex": "computer-use"
       },
       "pi": {
-        "exposure": "deferred",
         "timeout": 300
       }
     },
@@ -256,7 +203,6 @@
         "codex": "context7"
       },
       "pi": {
-        "exposure": "deferred",
         "timeout": 120
       }
     },
@@ -277,13 +223,7 @@
         "codex": "mifblender"
       },
       "pi": {
-        "exposure": "deferred",
-        "timeout": 300,
-        "toolExposure": {
-          "find_tools": "direct",
-          "mif_call": "direct",
-          "run_python": "codemode"
-        }
+        "timeout": 300
       }
     },
     "zotero": {
@@ -303,19 +243,7 @@
         "codex": "zotero"
       },
       "pi": {
-        "exposure": "deferred",
-        "timeout": 180,
-        "toolExposure": {
-          "zotero_search*": "direct",
-          "zotero_get*": "direct",
-          "zotero_read*": "direct",
-          "zotero_list*": "direct",
-          "zotero_export*": "direct",
-          "zotero_add*": "codemode",
-          "zotero_update*": "codemode",
-          "zotero_delete*": "codemode",
-          "zotero_batch*": "codemode"
-        }
+        "timeout": 180
       },
       "codex": {
         "stdioBridge": true
@@ -356,7 +284,6 @@
         "codex": "memory"
       },
       "pi": {
-        "exposure": "direct",
         "timeout": 60
       },
       "version": "0.2.0"

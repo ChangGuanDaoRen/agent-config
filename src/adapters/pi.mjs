@@ -21,9 +21,7 @@ function piMcpEntry(asset, entry) {
   return {
     ...rest,
     ...(asset.description ? { description: asset.description } : {}),
-    ...(pi.exposure ? { exposure: pi.exposure } : {}),
     ...(pi.timeout ? { timeout: pi.timeout } : {}),
-    ...(pi.toolExposure ? { toolExposure: pi.toolExposure } : {}),
   };
 }
 

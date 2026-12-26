@@ -86,6 +86,18 @@ function validateCatalogFields(asset, id, file) {
   if (asset.requiredCapabilities !== undefined) {
     assertConfig(Array.isArray(asset.requiredCapabilities) && asset.requiredCapabilities.every((item) => typeof item === 'string' && item.trim() !== ''), 'MANIFEST_BAD_FIELD', `${where} requiredCapabilities 必须是非空字符串数组`);
   }
+  if (asset.ignorePatterns !== undefined) {
+    assertConfig(Array.isArray(asset.ignorePatterns) && asset.ignorePatterns.every((item) => {
+      const text = typeof item === 'string' ? item.trim() : '';
+      return text !== '' && !text.includes('\\') && !/^[a-z]:/i.test(text) && !text.split('/').includes('..');
+    }), 'MANIFEST_BAD_FIELD', `${where} ignorePatterns 必须是资产根相对glob字符串数组（禁止绝对路径与..）`);
+  }
+  if (asset.ignorePatterns !== undefined) {
+    assertConfig(Array.isArray(asset.ignorePatterns) && asset.ignorePatterns.every((item) => {
+      const text = typeof item === 'string' ? item.trim() : '';
+      return text !== '' && !text.includes('\\') && !/^[a-z]:/i.test(text) && !text.split('/').includes('..');
+    }), 'MANIFEST_BAD_FIELD', `${where} ignorePatterns 必须是资产根相对glob字符串数组（禁止绝对路径与..）`);
+  }
   if (asset.dependencies !== undefined) {
     assertConfig(Array.isArray(asset.dependencies), 'MANIFEST_BAD_FIELD', `${where} dependencies 必须是数组`);
     for (const dep of asset.dependencies) {
