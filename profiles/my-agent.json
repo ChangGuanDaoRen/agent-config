@@ -17,7 +17,8 @@
       "chrome-devtools-mcp",
       "email-mcp",
       "agent-toolkit",
-      "memory"
+      "memory",
+      "phone-mcp"
     ],
     "skills": [
       "browser",

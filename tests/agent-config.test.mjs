@@ -118,7 +118,7 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 14);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 15);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
   assert.equal(loaded.manifests.mcp.assets.cloudflare.transport, 'http');
   assert.equal(loaded.manifests.mcp.assets['github-mcp'].runtime, 'command');
@@ -127,6 +127,9 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.equal(loaded.manifests.mcp.assets['github-mcp'].args.includes('--exclude-tools'), false);
   assert.equal(loaded.manifests.mcp.assets['github-mcp'].args.includes('--read-only'), false);
   assert.equal(loaded.manifests.mcp.assets['email-mcp'].env.EMAIL_MCP_ENABLE_WRITE, '1');
+  assert.equal(loaded.manifests.mcp.assets['phone-mcp'].runtime, 'python');
+  assert.equal(loaded.manifests.mcp.assets['phone-mcp'].entry, 'server.py');
+  assert.equal(loaded.manifests.mcp.assets['phone-mcp'].env.PHONE_SERIAL, '10CG1S1FY30057C');
   assert.equal(loaded.manifests.mcp.assets['email-mcp'].hostOverrides, undefined);
   for (const asset of Object.values(loaded.manifests.mcp.assets)) {
     assert.equal(asset.pi?.exposure, undefined, `${asset.id} 不限制 exposure`);
@@ -165,7 +168,7 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const pi = loadProfile(REPO, 'pi');
   assert.equal(pi.enable.mcps.includes('memory'), true);
   assert.equal(pi.enable.mcps.includes('cloudflare'), true);
-  assert.equal(pi.enable.mcps.length, 12);
+  assert.equal(pi.enable.mcps.length, 13);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
   assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-my-agent-')), false);
   const tk = loadProfile(REPO, 'toolkit');

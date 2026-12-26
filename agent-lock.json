@@ -1917,6 +1917,46 @@
       },
       "updatedAt": "2026-12-26T01:46:16.225Z"
     },
+    "mcp:phone-mcp": {
+      "assetId": "phone-mcp",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../phone-mcp"
+      },
+      "installedPath": "../phone-mcp",
+      "commit": "a0e9546c0e6e93910334f10e7f52932152c0c657",
+      "contentHash": "68fab3aa774021f990ffa8d5d53f8cc7ff14186cc617e46d4eec2dc43961dd22",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        ".gitignore": "c154e88650ac0189576955359e0e8bd4644ea894c536b07f03099d03f2a3ca0e",
+        "AGENTS.md": "6fcc690bf96aaa45ec2cf8cedf0fa6c88ad8bf51dae2f74d575d7c673b6158e7",
+        "catalog/vivo.json": "28814e63e7e64b8061f771fc66213189972ca1fd9aa0d1892ec09d2bb345df20",
+        "phone_mcp/__init__.py": "c33018075fe489b2adfb40b98ab782446bd7e3583429a4fc0738e5e29ff06e02",
+        "phone_mcp/adb.py": "5686021ebb0e098100d6a56fb568584ba9ff6e6178726c26178c0d2a4b41bbed",
+        "phone_mcp/catalog.py": "4b7ebaecbbd1f8860f6a7018aa81095e3275548495ebe6eabd6f2c7e69e55b03",
+        "phone_mcp/config.py": "6da1fbbdb2d9aaea109bc5e4fdd3e8985c48522a3cecff2a20ed6fc600448b24",
+        "phone_mcp/errors.py": "2d4bc89ce376d45999f5746af0dae0895c8fd9c76a9d3e4a3f9386375487b5ab",
+        "phone_mcp/protocol.py": "a4cdcb3469d51b4245b7aaa702b07ab8c3b967d8ce6c0010b413818a42d34a64",
+        "phone_mcp/safety.py": "676ccc57cb248ad02c14a33175c3015a510e32acd66fb1b4a3707ec086a649c5",
+        "phone_mcp/tools/__init__.py": "2908c8124fe38646181d6b7fd48faa0226ecae19a01d68fe4c32113a6793ed09",
+        "phone_mcp/tools/apps.py": "ddb9a1eccc3354856fff75afa7e80502fe36c405c099179f3ab2dfdc6e9472b3",
+        "phone_mcp/tools/debloat.py": "24050f669ff935b1d207535fa7a7d9f5084d576650c8986a36b7cd4bae7961e3",
+        "phone_mcp/tools/device.py": "f51cac986b9f524906012febaaf32aec5d55f7409f8c288516b5ae7f6733f76a",
+        "phone_mcp/tools/files.py": "3e38fa6818f52e2b16c841c1d8b1234a4e59bd8270a330d065601b85211a9f19",
+        "phone_mcp/tools/screen.py": "526df4da5757e68425a4f684a7250c2c7f43c233b976758f79d39269fc025226",
+        "phone_mcp/tools/system.py": "4d8570b44f4a56cdd3066bc32f9d99ee6b339fdc5db498bedcf8f8e78961d614",
+        "phone_mcp/tools/validation.py": "46c2aefaf0b9d148a8db60dd7c46b1a9ba9193ed53e50fd8f4a4f55c744cc43f",
+        "phone_mcp/uiauto.py": "87bc58f7586cb65c8b7f24ee7b76ab309ae6133fbc5d0e79f9e3add4533c2afa",
+        "README.md": "4f5577790d3c67e467effc6a228cb4cea2d30ec3835a09f7b776cc5da6985232",
+        "requirements.txt": "0fec3df56d01fdd4aec54490e1e9b0ed3508ca7b83c017feb19061b8094bc0f1",
+        "scripts/smoke.py": "56a0f9d9f1d9f7af6f152fcb09dfe080e6f29eff7493174428480aa1c8e39ea9",
+        "server.py": "b8723b15d63aa8eed20b3b1e6865ae520719a41faad97903b6721cf9b0b79039",
+        "tests/test_phone_mcp.py": "707ce72640cd9635c6450ddc79046b872b5dbabf14e4acbb90e2b33c6d097081"
+      },
+      "updatedAt": "2026-12-26T04:25:32.421Z"
+    },
     "rule:global-00-instruction-priority": {
       "assetId": "global-00-instruction-priority",
       "type": "rule",

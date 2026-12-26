@@ -287,6 +287,30 @@
         "timeout": 60
       },
       "version": "0.2.0"
+    },
+    "phone-mcp": {
+      "type": "mcp",
+      "description": "iQOO Z10 Turbo全能手机MCP（USB adb + uiautomator2）：UI树与点击、中文输入、截图、应用与权限、vivo去广告、Private DNS、文件、日志、录屏。",
+      "source": {
+        "type": "local",
+        "path": "../phone-mcp"
+      },
+      "entry": "server.py",
+      "runtime": "python",
+      "ignorePatterns": [
+        "data/"
+      ],
+      "env": {
+        "PHONE_SERIAL": "10CG1S1FY30057C"
+      },
+      "hostKey": {
+        "pi": "phone",
+        "codex": "phone",
+        "my-agent": "phone"
+      },
+      "pi": {
+        "timeout": 120
+      }
     }
   }
 }
