@@ -58,14 +58,14 @@
         "path": "../agent-search"
       },
       "installedPath": "../agent-search",
-      "commit": "e4987c49351831bec06af491f0a3f5ca9df71f1f",
-      "contentHash": "64e43c915dc65ac032e6bdce105571eb966975d811cc41f1a9901908086161b6",
+      "commit": "01ee5ffdc2b2ee70ad2aaa6b7d0115a03c5f7017",
+      "contentHash": "6f1f19c2b6980f7bce977b8b5551457c2de049f638bbae65644d7268b11345ef",
       "version": "1.1.0",
       "installKind": "local",
       "files": {
         ".github/workflows/test.yml": "aa967c7773aa9bad33c96e3669513b5ef2491a7128b8bcff7a33072f3a0ebfd6",
         ".gitignore": "f0c63f24a5b5547d03ce5e69cc4c560a24b4b09a1f7bc472ed4681f86c09546b",
-        "AGENTS.md": "1652b4ca65cbaa01e684232002e7e63fc0e742de1e8de7e43aeef0e1442ef6e2",
+        "AGENTS.md": "34ec2a060582503217dcf582e9988db8d525212e2c13aa2828fecad9301d40cd",
         "package.json": "e35ff15fc4e9822ac616565886c64831805796cfced0b4f1d58dd71d9263c20f",
         "README.md": "26ee07d585ecd119c5c09a40247e9b36a7138a6025dcfd95041f7ca7ddf2ea8e",
         "scripts/check.mjs": "3be51d431b6c9f05d5b1595ef91ad766f2e69d8d22882ab2f0eaa0b4bfdef69d",
@@ -119,7 +119,7 @@
         "test/security.test.mjs": "d648bf142c33f9237a1d8f96c911babe354d0b14742d2948518fb76f8993eb8c",
         "test/tools-params.test.mjs": "0039fdae05547eca45415028fc941f00cab8e27d10f7192bd8f3776421398526"
       },
-      "updatedAt": "2026-12-25T02:41:34.131Z"
+      "updatedAt": "2026-12-31T05:40:42.623Z"
     },
     "mcp:agent-toolkit": {
       "assetId": "agent-toolkit",
@@ -129,15 +129,15 @@
         "path": "../agent-toolkit"
       },
       "installedPath": "../agent-toolkit",
-      "commit": "a1f5b7b28dd571efba6dbf5465b1a15ed896ef7c",
-      "contentHash": "550716c1a9a775fc573bc9745bc50fba4305bcdc1704fc05e7ef33059c928d47",
+      "commit": "15120c575c4461bc002707cff5ef561cf3c839de",
+      "contentHash": "ef02edec43ebcc95933f11e71a5e8c0d559eb3137e32b3e34b0639e901848b01",
       "version": "0.3.0",
       "installKind": "local",
       "files": {
         ".github/workflows/test.yml": "5b7f24f1098edee69bc9f8a990e20af8107b2d9f657ccd67babaf522015d4903",
         ".gitignore": "694a65068db2c13c4b92c58618d1745d78f9697ae1aa9d787a9bfe8e61f720c3",
         ".README.md.bak-2026-12-14T02-22-19": "a4d99c14dd2fe69cd7fed0f42c409fb950412510aea8475f82a9cb293b94345a",
-        "AGENTS.md": "6d1e8f119ee8f49913cc59b29f533a5650046d99a613c2c6d1ba319f7f70a6e6",
+        "AGENTS.md": "3e7849ec3ab9f9831f0ffc8c1157ff56125099ba83e23e5054cb87728059ef6b",
         "config.example.json": "edc1232769c8ce1a2ce520a92fde5c3f46dfbba8489b9730543210b79310d992",
         "config.json": "f8d3f8fdf81707e3d7d1e3d1029fdf989e5f194555608e43f38b5d935af3e3fd",
         "config.json.bak-deepseek-20261220": "f205a5404d0631df2558babc45ad34e7ae23478f8adfb959cd54993339b24969",
@@ -1663,7 +1663,7 @@
         "workflows/draft-text/manifest.json": "7dd93b2db31a219bb9123b3af77ad3ff50f7880c976655b675e4570beefc57db",
         "workflows/draft-text/program.json": "a36ef5ed2ede2b0adcd9b96fdb97dd1aa174aec3f14dae141c3729068d8ed9db"
       },
-      "updatedAt": "2026-12-24T02:46:51.156Z"
+      "updatedAt": "2026-12-31T05:42:34.696Z"
     },
     "mcp:chrome-devtools-mcp": {
       "assetId": "chrome-devtools-mcp",
@@ -1735,14 +1735,14 @@
         "path": "../email-mcp"
       },
       "installedPath": "../email-mcp",
-      "commit": "47d131365f787b537462e87ca9c12bd207acd823",
-      "contentHash": "6ee1abf9747b8be228de230537bd4ba67765ee2133d5e9bcd6843e5a11757bbc",
+      "commit": "340978bb8add0a225b65582f60518e2e1b7dcbdf",
+      "contentHash": "496c000562d0865099c0a481358e16de9dac646d39117ab0135a35352491a07e",
       "version": null,
       "installKind": "local",
       "files": {
         ".github/workflows/test.yml": "d5467b6295c83644856d9c4ad6c74a25c010096af3fe4251a2e7d361f5ab0852",
         ".gitignore": "2f6f90f5c8c8716ee636633e870c1d61184267644f36b2a83a5198309c67139a",
-        "AGENTS.md": "252b4a5f2d4968931a8c51263b3c9416153c84bad88ecb69f69e330647b2353f",
+        "AGENTS.md": "3872a208d91f5a1d0a02215041889a4b705eba2ebd39124b3d3bb33bfe6e3181",
         "email_mcp/__init__.py": "d331f4206bfe113deea817e39662bc1b59a91503a0f680a6068d60de6443b979",
         "email_mcp/config.py": "f2cd626763a9c9ab01486a1f19623d96cf5f23f27c4d3cb30bca1e6b0f0a7997",
         "email_mcp/imap_client.py": "f95a777b9779fb42b4c597a8da5870451bb5949b47dccf2f5005e93e48777c74",
@@ -1770,7 +1770,7 @@
         "test/test_smtp.py": "27e7578150bdd0346fc386d3be8943ddb25b45a939c8a90207d0db14a384e762",
         "test/test_tools.py": "2f06568362f46e086ed9317d4de127abbef75664456b97020afaf9e5c457adc2"
       },
-      "updatedAt": "2026-12-24T02:46:49.965Z"
+      "updatedAt": "2026-12-31T05:42:09.815Z"
     },
     "mcp:github-mcp": {
       "assetId": "github-mcp",
@@ -1925,13 +1925,13 @@
         "path": "../phone-mcp"
       },
       "installedPath": "../phone-mcp",
-      "commit": "a0e9546c0e6e93910334f10e7f52932152c0c657",
-      "contentHash": "68fab3aa774021f990ffa8d5d53f8cc7ff14186cc617e46d4eec2dc43961dd22",
+      "commit": "70c7f4faad57475a8b62a43037e46a95d90b5685",
+      "contentHash": "e544ff7ef123ec3da9ee5857f68985b8ddfcf2bbbcdb6dc246cf3e98337a170f",
       "version": null,
       "installKind": "local",
       "files": {
         ".gitignore": "c154e88650ac0189576955359e0e8bd4644ea894c536b07f03099d03f2a3ca0e",
-        "AGENTS.md": "6fcc690bf96aaa45ec2cf8cedf0fa6c88ad8bf51dae2f74d575d7c673b6158e7",
+        "AGENTS.md": "20454dbee025f27be12915c2900247f842821db16d07313033df3735f1554d82",
         "catalog/vivo.json": "28814e63e7e64b8061f771fc66213189972ca1fd9aa0d1892ec09d2bb345df20",
         "phone_mcp/__init__.py": "c33018075fe489b2adfb40b98ab782446bd7e3583429a4fc0738e5e29ff06e02",
         "phone_mcp/adb.py": "5686021ebb0e098100d6a56fb568584ba9ff6e6178726c26178c0d2a4b41bbed",
@@ -1955,7 +1955,7 @@
         "server.py": "b8723b15d63aa8eed20b3b1e6865ae520719a41faad97903b6721cf9b0b79039",
         "tests/test_phone_mcp.py": "707ce72640cd9635c6450ddc79046b872b5dbabf14e4acbb90e2b33c6d097081"
       },
-      "updatedAt": "2026-12-26T04:25:32.421Z"
+      "updatedAt": "2026-12-31T05:42:28.273Z"
     },
     "rule:global-00-instruction-priority": {
       "assetId": "global-00-instruction-priority",
@@ -2074,14 +2074,14 @@
         "subpath": "global/55-language-and-format.md"
       },
       "installedPath": "../agent-rules/global/55-language-and-format.md",
-      "commit": "5cfcf81e13adff4e18802656f175eb018806128b",
-      "contentHash": "8cdb7e92be58fc51dba087a5f53be547d2adbb60ef9cfa7c182d96b07d410e12",
+      "commit": "f265afdfe92596cae769bada033dad28f2e92a7d",
+      "contentHash": "97c95b9c30316148f70f57b83b616fd057bab14510d88b47d8711e6f6bc29297",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "31a79767004363308cfbb8544f8a718a24e78288aa2311b0f01037e85070956e"
+        "": "73c9e398d81ee868c65da272c05a0f63f17f370472264b8ea446a4ac29554343"
       },
-      "updatedAt": "2026-12-31T05:07:39.442Z"
+      "updatedAt": "2026-12-31T05:40:41.928Z"
     },
     "rule:global-60-reporting-and-completion": {
       "assetId": "global-60-reporting-and-completion",
@@ -2092,14 +2092,14 @@
         "subpath": "global/60-reporting-and-completion.md"
       },
       "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
-      "commit": "5cfcf81e13adff4e18802656f175eb018806128b",
-      "contentHash": "0e868d7d72263d9b34d50669546f90a735d1257413f36aa8e7b560bcaa9f9781",
+      "commit": "f265afdfe92596cae769bada033dad28f2e92a7d",
+      "contentHash": "8f26e18cc78c642e05d69b108496cb4e8c235ce4674c681b0386d5c02a6a9df1",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "38a599e6513bfeb95f79aa21a31b1729f59cbc767d181b1eb00f5ac1d572a86b"
+        "": "2572320251bdf4fb54aa3fef722375ad6b7a24d52aff15876f9c18618e4bf0a6"
       },
-      "updatedAt": "2026-12-31T05:07:39.712Z"
+      "updatedAt": "2026-12-31T05:40:42.234Z"
     },
     "rule:global-70-user-preferences": {
       "assetId": "global-70-user-preferences",
