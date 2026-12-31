@@ -2074,14 +2074,14 @@
         "subpath": "global/55-language-and-format.md"
       },
       "installedPath": "../agent-rules/global/55-language-and-format.md",
-      "commit": "7b14ae7a6e6856b2cce4a891fea43b7049db3e05",
-      "contentHash": "f235e990a54e86b138b1ec6ee178610bf186677bc2adb8f68ec2fb8463bf0a66",
+      "commit": "5cfcf81e13adff4e18802656f175eb018806128b",
+      "contentHash": "8cdb7e92be58fc51dba087a5f53be547d2adbb60ef9cfa7c182d96b07d410e12",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "37ecfc070f6e179f681abedfe4928092583bb41bebebbb68e7c520f47bb0c407"
+        "": "31a79767004363308cfbb8544f8a718a24e78288aa2311b0f01037e85070956e"
       },
-      "updatedAt": "2026-12-31T05:00:06.304Z"
+      "updatedAt": "2026-12-31T05:07:39.442Z"
     },
     "rule:global-60-reporting-and-completion": {
       "assetId": "global-60-reporting-and-completion",
@@ -2092,14 +2092,14 @@
         "subpath": "global/60-reporting-and-completion.md"
       },
       "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
-      "commit": "7b14ae7a6e6856b2cce4a891fea43b7049db3e05",
-      "contentHash": "c6df9f070a7a4033c7883f1b85d87f4a29ae9adcab048ad18d9f5a86a5f12885",
+      "commit": "5cfcf81e13adff4e18802656f175eb018806128b",
+      "contentHash": "0e868d7d72263d9b34d50669546f90a735d1257413f36aa8e7b560bcaa9f9781",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "3686654dfd3e983506d9a45651e370530651d82940187a4b1399f104e4fdb803"
+        "": "38a599e6513bfeb95f79aa21a31b1729f59cbc767d181b1eb00f5ac1d572a86b"
       },
-      "updatedAt": "2026-12-31T05:00:06.521Z"
+      "updatedAt": "2026-12-31T05:07:39.712Z"
     },
     "rule:global-70-user-preferences": {
       "assetId": "global-70-user-preferences",
