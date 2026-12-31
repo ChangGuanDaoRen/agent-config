@@ -1795,7 +1795,7 @@
       },
       "installedPath": "../machine-facts",
       "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
-      "contentHash": "98c17345f60eb1035089b80c0beb872fb3e796b734009ee63b84fbb06c626a3e",
+      "contentHash": "68eb48df2d07eb0dd0e44ab6ccb2acc6d6c071cd6367e52fe4efadd503715268",
       "version": "2.0.0",
       "installKind": "local",
       "files": {
@@ -1813,7 +1813,7 @@
         "references/mcp.md": "eb5761c86baf772b90b85f7c488e1c1981d73eb5fbbb551b4682401694c44bfa",
         "references/network.md": "af5953d3762f0ef40f8af5852cd15041d0db8daadc0884dd95e8eb9e1fac9b73",
         "references/pitfalls.md": "51ee9e2206e7ae57dfe5fbaff3623ff3fa4ff81fe82325f58e4590349ceec8d3",
-        "references/projects.md": "7a8be8fdf152e54f641790c96a979e651f7814a2d9d7375742058c377380ae7d",
+        "references/projects.md": "85889b4ce59a602d4ef441c968d306dd22bdfab2972cf04a4a36eca35ece5614",
         "references/README.md": "e90f1b08ff868bf15b317392fd515142f1f97019b1d2801d097232d6f7ec9fab",
         "references/tools.md": "feb7570d26474079a2893f79af8b2fa1854d10bab61599fc67a6daabd035c957",
         "server.mjs": "d7f316347430360f28b3215197c01e3747ff03c22522d63dcf51438dde742c67",
@@ -1828,7 +1828,7 @@
         "tests/rules.test.mjs": "26f9961ace48f3cbd968bbcd6c5446fb43421434c079aa0eb3057ef166ec7788",
         "tests/server.test.mjs": "2f43291856f12cba9e23524ed6a9359c3f80766f4f0a15b088175677a1b4c93d"
       },
-      "updatedAt": "2026-12-28T05:20:20.443Z"
+      "updatedAt": "2026-12-30T01:05:12.799Z"
     },
     "mcp:memory": {
       "assetId": "memory",
@@ -1967,13 +1967,13 @@
       },
       "installedPath": "../agent-rules/global/00-instruction-priority.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "c1e7e6e6b53d42ff92224c07358d8459877dec181aaf06ea0a134579429c3173",
+      "contentHash": "84dd0ee55c60a03b9e163b72d03bbf6d7d4ec510d8e0af2e1eb71a9901075b88",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "49557ba310be72aff5767611c60e1f339b542c290d41e98ad0c103c8712a10cd"
+        "": "5df81d15ba8697eeee2be975ba95f517409447eaa7d647a745ede5f465e9d920"
       },
-      "updatedAt": "2026-12-28T02:00:48.845Z"
+      "updatedAt": "2026-12-31T01:24:24.233Z"
     },
     "rule:global-10-authorization-and-data": {
       "assetId": "global-10-authorization-and-data",
@@ -1985,13 +1985,13 @@
       },
       "installedPath": "../agent-rules/global/10-authorization-and-data.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "09bdf70e14d36b66a7254da5f79065420b6c082024bc996cb0b3a8cf74f5baa8",
+      "contentHash": "5ac477d4f0aba86da2b961ebc1c1addc0e0cbd3d4ed3d10d8a4dff92be89285c",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "429296d9f3c41e5a77f769e9b4c4fb80f93104a973b186bf78f92097ce1a201f"
+        "": "31023ff3d9eacca246c3274b26556f33e68cc3b61fb31804f5471429eba4f87b"
       },
-      "updatedAt": "2026-12-28T02:00:49.199Z"
+      "updatedAt": "2026-12-31T01:24:24.484Z"
     },
     "rule:global-20-engineering-and-files": {
       "assetId": "global-20-engineering-and-files",
@@ -2003,13 +2003,13 @@
       },
       "installedPath": "../agent-rules/global/20-engineering-and-files.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "6b56eb472fd53cfcb0e7e04de003d492ad3aa7096018dca22aa09cdee780ba3f",
+      "contentHash": "15e2d86e61cb778dec52f551d8a1593f60415a54ae1e600e96c0bb13f47f2f8a",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "337ac5c4f69f877402efa2d009a9e97a1f4d31c262c2b3cf3e6073f9f2dd057d"
+        "": "d84ec6d8e8436c15ef0b54534816ab17754a982e60b9f572e635eb9b1f1bee50"
       },
-      "updatedAt": "2026-12-28T02:27:50.854Z"
+      "updatedAt": "2026-12-31T00:02:30.017Z"
     },
     "rule:global-30-facts-and-verification": {
       "assetId": "global-30-facts-and-verification",
@@ -2021,13 +2021,13 @@
       },
       "installedPath": "../agent-rules/global/30-facts-and-verification.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "7ef24bb65544d01b1b993e5743ae4e62c7bc5fba3fceaa424e1e9c78a2d894f2",
+      "contentHash": "9575bffe854e8ca7a23c3f5ed2bdde2463f3cb37d3032bfb878dd35deb644d91",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "41061d2587ddc0b92a4be86acdb61d919c845f0b1db79fda09e534ea6a19e67b"
+        "": "0a22b8d4aaeb3471c86f965ced20fd4e2dd6b90fdfb2232943bc282c23ff8990"
       },
-      "updatedAt": "2026-12-28T02:00:49.597Z"
+      "updatedAt": "2026-12-31T01:24:24.752Z"
     },
     "rule:global-40-collaboration-memory-records": {
       "assetId": "global-40-collaboration-memory-records",
@@ -2039,13 +2039,13 @@
       },
       "installedPath": "../agent-rules/global/40-collaboration-memory-records.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "c793a7c8aceff5c233e2f1bf7baeb6e8c74852427f72f60625a66f62d2e0f970",
+      "contentHash": "d9449e3790ae110fceeb8d04e01f046c65e7e08d95cdb207045d15b2a1dcd2e0",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "b3bb66ac7a6cd0ce42991d48d47a630c67e47d22c9f0f673f4e6c2b9b9e0a1ff"
+        "": "69fbbde414d63b890d030fd067d15963ce726511053503dbfad3635fc771378f"
       },
-      "updatedAt": "2026-12-28T02:00:49.983Z"
+      "updatedAt": "2026-12-31T00:02:30.226Z"
     },
     "rule:global-50-tools-external-content-security": {
       "assetId": "global-50-tools-external-content-security",
@@ -2075,13 +2075,13 @@
       },
       "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "865947f88151ef465803d8f1f65d4992dfd7b57581a6fd6cd98c4456fcf3e18f",
+      "contentHash": "22bc60ef560d42bfbd6af33dbb9812261c8e88b2b86257f725b7b85a638ffa49",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "974200310cc3985c274cd394145e1281d45c2523685eaf2388a9804c2ca869dc"
+        "": "320467fc05debf90758810d5c40dcb6d92f07e64daf69640daa3dbf9b11f0887"
       },
-      "updatedAt": "2026-12-28T02:00:50.735Z"
+      "updatedAt": "2026-12-31T01:24:24.985Z"
     },
     "rule:global-70-user-preferences": {
       "assetId": "global-70-user-preferences",
@@ -2093,13 +2093,13 @@
       },
       "installedPath": "../agent-rules/global/70-user-preferences.md",
       "commit": "c963f970420f8077197cacc64c854e7b7aeec9a3",
-      "contentHash": "c89b3c2364a7e1e4e7610b9bbf56c00435b0829b194c7de8732e62f6d10ffa7a",
+      "contentHash": "c8744e3c59496f3af62180cd4d49c4bbb757fd1fc69c2f964ba5f33f716daa1e",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "a5d0260f66183ad1c6c6d6972d9ac463339783cfd7124b232c2bdbdf51dc46c5"
+        "": "320c30c4f1d99b26bd3090c5d87c4a914bb588a233f15fa24eead7f2bd95c389"
       },
-      "updatedAt": "2026-12-28T02:27:51.109Z"
+      "updatedAt": "2026-12-31T01:24:25.228Z"
     },
     "rule:hosts-codex-00-host": {
       "assetId": "hosts-codex-00-host",
