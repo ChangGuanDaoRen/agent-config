@@ -67,6 +67,17 @@
       "ruleScope": "global",
       "rulePath": "global/50-tools-external-content-security.md"
     },
+    "global-55-language-and-format": {
+      "type": "rule",
+      "description": "全局规则：55-language-and-format",
+      "source": {
+        "type": "local",
+        "path": "../agent-rules",
+        "subpath": "global/55-language-and-format.md"
+      },
+      "ruleScope": "global",
+      "rulePath": "global/55-language-and-format.md"
+    },
     "global-60-reporting-and-completion": {
       "type": "rule",
       "description": "全局规则：60-reporting-and-completion",
