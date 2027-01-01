@@ -340,60 +340,18 @@ test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+h
   }
 });
 
-test('Codex Adapter sync：写 config.toml [mcp_servers.*]、物化 AGENTS.md、复制技能', () => {
-  const f = fixture();
-  const home = f.home;
-  const codexHome = path.join(f.base, 'codex-home');
-  const codexSkills = path.join(f.base, 'codex-skills');
-  process.env.MY_AGENT_HOME = f.myAgent;
-  process.env.PI_AGENT_DIR = f.piDir;
-  process.env.CODEX_HOME = codexHome;
-  try {
-    write(path.join(f.rulesRepo, 'hosts', 'codex', '00-host.md'), '# Codex Host\n- codex 规则\n');
-    const rulesManifestPath = path.join(home, 'manifest', 'rules.json');
-    const rulesManifest = JSON.parse(fs.readFileSync(rulesManifestPath, 'utf8'));
-    rulesManifest.assets['hosts-codex-00-host'] = { type: 'rule', description: 'codex 规则', source: { type: 'local', path: '../agent-rules', subpath: 'hosts/codex/00-host.md' }, ruleScope: 'host', host: 'codex', rulePath: 'hosts/codex/00-host.md' };
-    write(rulesManifestPath, rulesManifest);
-    write(path.join(home, 'profiles', 'codex.json'), {
-      schemaVersion: 1, host: 'codex',
-      targets: { mcpConfig: '${CODEX_HOME}/config.toml', skillsDir: '${CODEX_HOME}/skills', rulesFile: '${CODEX_HOME}/AGENTS.md' },
-      enable: { mcps: ['agent-browser'], skills: ['browser'], rules: ['global-00-first', 'hosts-codex-00-host'] },
-    });
-    write(path.join(codexHome, 'config.toml'), 'model = "x"\n\n[windows]\nsandbox = "unelevated"\n');
-    for (const asset of ['mcp:agent-browser', 'skill:browser', 'rule:global-00-first', 'rule:hosts-codex-00-host']) installByKey(home, asset);
-    const result = syncProfiles(home, { host: 'codex' });
-    assert.equal(result.results[0].host, 'codex');
-    const toml = fs.readFileSync(path.join(codexHome, 'config.toml'), 'utf8');
-    assert.match(toml, /\[mcp_servers\.agent-browser\]/);
-    assert.match(toml, /tool_timeout_sec = 300/);
-    assert.ok(toml.includes('sandbox = "unelevated"'));
-    assert.ok(toml.includes('startup_timeout_sec = 30'));
-    assert.equal(toml.includes('disabled_tools'), false, 'Codex 配置不生成 disabled_tools');
-    const agents = fs.readFileSync(path.join(codexHome, 'AGENTS.md'), 'utf8');
-    assert.ok(agents.indexOf('# 全局一') < agents.indexOf('# Codex Host'));
-    assert.match(agents, /codex 规则/);
-    assert.ok(fs.existsSync(path.join(codexHome, 'skills', 'browser', 'SKILL.md')));
-    // 再次 sync 不应有变化；删掉受管 MCP 段后重 sync 应能恢复
-    const again = syncProfiles(home, { host: 'codex' });
-    assert.equal(again.results[0].changed, false);
-  } finally {
-    delete process.env.CODEX_HOME;
-  }
-});
-
 test('hostOverrides：同一来源按 Host 覆盖启动参数（args 替换、env 合并）', () => {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-override-'));
   tempDirs.push(base);
   const home = path.join(base, 'agent-config');
   const piDir = path.join(base, 'pi');
   const myDir = path.join(base, 'my-agent');
-  const codexHome = path.join(base, 'codex');
   write(path.join(home, 'manifest', 'mcps.json'), {
     schemaVersion: 1,
     assets: {
       'shared-src': {
         type: 'mcp', description: '同源示例', runtime: 'command', command: '${NODE_EXE}', args: ['stdio', '--write'], env: { BASE_FLAG: '1' },
-        hostKey: { pi: 'svc', codex: 'svc', 'my-agent': 'svc' },
+        hostKey: { pi: 'svc', 'my-agent': 'svc' },
         hostOverrides: {
           pi: { env: { WRITE_FLAG: '1' } },
           'my-agent': { args: ['stdio', '--read-only'] },
@@ -405,32 +363,22 @@ test('hostOverrides：同一来源按 Host 覆盖启动参数（args 替换、en
   write(path.join(home, 'manifest', 'rules.json'), { schemaVersion: 1, assets: {} });
   write(path.join(home, 'profiles', 'pi.json'), { schemaVersion: 1, host: 'pi', targets: { mcpConfig: '${PI_AGENT_DIR}/mcp.json', skillsDir: '${PI_AGENT_DIR}/skills', rulesDir: '${PI_AGENT_DIR}/rules' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
   write(path.join(home, 'profiles', 'my-agent.json'), { schemaVersion: 1, host: 'my-agent', targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json', skillsConfig: '${MY_AGENT_HOME}/data/skills.json', rulesConfig: '${MY_AGENT_HOME}/data/rules.json' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
-  write(path.join(home, 'profiles', 'codex.json'), { schemaVersion: 1, host: 'codex', targets: { mcpConfig: '${CODEX_HOME}/config.toml', skillsDir: '${CODEX_HOME}/skills', rulesFile: '${CODEX_HOME}/AGENTS.md' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
   const prevPi = process.env.PI_AGENT_DIR;
   const prevMy = process.env.MY_AGENT_HOME;
-  const prevCodex = process.env.CODEX_HOME;
   process.env.PI_AGENT_DIR = piDir;
   process.env.MY_AGENT_HOME = myDir;
-  process.env.CODEX_HOME = codexHome;
   try {
     syncProfiles(home, { host: 'pi' });
     syncProfiles(home, { host: 'my-agent' });
-    syncProfiles(home, { host: 'codex' });
     const pi = JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers.svc;
     assert.deepEqual(pi.args, ['stdio', '--write']);
     assert.deepEqual(pi.env, { BASE_FLAG: '1', WRITE_FLAG: '1' });
     const my = JSON.parse(fs.readFileSync(path.join(myDir, 'data', 'mcp.json'), 'utf8')).svc;
     assert.deepEqual(my.args, ['stdio', '--read-only']);
     assert.deepEqual(my.env, { BASE_FLAG: '1' });
-    const toml = fs.readFileSync(path.join(codexHome, 'config.toml'), 'utf8');
-    assert.match(toml, /args = \["stdio", "--write"\]/);
-    assert.match(toml, /BASE_FLAG = "1"/);
-    assert.equal(toml.includes('WRITE_FLAG'), false);
-    assert.equal(toml.includes('disabled_tools'), false);
   } finally {
     if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
     if (prevMy === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevMy;
-    if (prevCodex === undefined) delete process.env.CODEX_HOME; else process.env.CODEX_HOME = prevCodex;
   }
 });
 

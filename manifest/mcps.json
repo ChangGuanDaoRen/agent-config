@@ -10,7 +10,6 @@
         "Authorization": "!${NODE_EXE} ${AGENT_CONFIG_HOME}/../cloudflare-mcp/scripts/vault-token.mjs --vault ${MY_KEY_DIR}/vault.json"
       },
       "hostKey": {
-        "codex": "cloudflare-mcp",
         "pi": "cloudflare-mcp"
       },
       "pi": {
@@ -36,7 +35,6 @@
       ],
       "hostKey": {
         "pi": "github",
-        "codex": "github",
         "my-agent": "github"
       },
       "pi": {
@@ -59,8 +57,7 @@
       ],
       "hostKey": {
         "pi": "search",
-        "my-agent": "search",
-        "codex": "search"
+        "my-agent": "search"
       },
       "pi": {
         "timeout": 120,
@@ -82,8 +79,7 @@
       },
       "hostKey": {
         "pi": "machine",
-        "my-agent": "machine",
-        "codex": "machine"
+        "my-agent": "machine"
       },
       "pi": {
         "timeout": 60,
@@ -105,8 +101,7 @@
       },
       "hostKey": {
         "pi": "browser-mcp",
-        "my-agent": "browser-mcp",
-        "codex": "browser-mcp"
+        "my-agent": "browser-mcp"
       },
       "pi": {
         "exposure": "deferred",
@@ -128,7 +123,6 @@
       },
       "hostKey": {
         "pi": "email",
-        "codex": "email",
         "my-agent": "email"
       },
       "pi": {
@@ -150,8 +144,7 @@
       },
       "hostKey": {
         "pi": "computer-use",
-        "my-agent": "computer-use",
-        "codex": "computer-use"
+        "my-agent": "computer-use"
       },
       "pi": {
         "timeout": 300,
@@ -164,8 +157,7 @@
       "transport": "http",
       "url": "https://mcp.context7.com/mcp",
       "hostKey": {
-        "pi": "context7",
-        "codex": "context7"
+        "pi": "context7"
       },
       "pi": {
         "timeout": 120,
@@ -185,8 +177,7 @@
         "MIF_BLENDER_TIMEOUT": "180"
       },
       "hostKey": {
-        "pi": "mifblender",
-        "codex": "mifblender"
+        "pi": "mifblender"
       },
       "pi": {
         "timeout": 300,
@@ -206,15 +197,11 @@
         "ZOTERO_MCP_TOOLSETS": "all"
       },
       "hostKey": {
-        "pi": "zotero",
-        "codex": "zotero"
+        "pi": "zotero"
       },
       "pi": {
         "timeout": 180,
         "exposure": "deferred"
-      },
-      "codex": {
-        "stdioBridge": true
       }
     },
     "agent-toolkit": {
@@ -251,8 +238,7 @@
       },
       "hostKey": {
         "pi": "memory",
-        "my-agent": "memory",
-        "codex": "memory"
+        "my-agent": "memory"
       },
       "pi": {
         "timeout": 60,
@@ -277,7 +263,6 @@
       },
       "hostKey": {
         "pi": "phone",
-        "codex": "phone",
         "my-agent": "phone"
       },
       "pi": {

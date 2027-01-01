@@ -2082,24 +2082,6 @@
       },
       "updatedAt": "2027-01-01T00:49:11.721Z"
     },
-    "rule:hosts-codex-00-host": {
-      "assetId": "hosts-codex-00-host",
-      "type": "rule",
-      "source": {
-        "type": "local",
-        "path": "../agent-rules",
-        "subpath": "hosts/codex/00-host.md"
-      },
-      "installedPath": "../agent-rules/hosts/codex/00-host.md",
-      "commit": "b3709f3ba60e5d82c2cd719f712cc9a8c4d95a83",
-      "contentHash": "43bffdf355cac6c4958ecccc3895c1a1dc3a7274a4155a5e732c6f3e73fd425e",
-      "version": null,
-      "installKind": "local",
-      "files": {
-        "": "77cd4aad3369d3c6629d320206f4d29a839cb64f086a4da7faaf5656c33d1325"
-      },
-      "updatedAt": "2026-12-31T01:37:25.914Z"
-    },
     "rule:hosts-my-agent-00-host": {
       "assetId": "hosts-my-agent-00-host",
       "type": "rule",
