@@ -40,7 +40,7 @@ function fixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-catalog-'));
   tempDirs.push(base);
   const home = path.join(base, 'agent-config');
-  const myAgent = path.join(base, 'my-agent');
+  const fixtureHost = path.join(base, 'fixture-host');
   const piDir = path.join(base, 'pi-agent');
   const skillsRepo = path.join(base, 'agent-skills');
   fs.mkdirSync(home, { recursive: true });
@@ -52,7 +52,7 @@ function fixture() {
   write(path.join(base, 'agent-toolkit', 'src', 'mcp.mjs'), 'export {};\n');
   const gitAsset = path.join(base, 'git-skills');
   const commit1 = makeGitRepo(gitAsset, { 'SKILL.md': '---\nname: git-demo\ndescription: git 技能\n---\n\n第一版\n' });
-  write(path.join(myAgent, 'data', 'mcp.json'), {});
+  write(path.join(fixtureHost, 'data', 'mcp.json'), {});
   write(path.join(piDir, 'mcp.json'), { mcpServers: {} });
   write(path.join(home, 'manifest', 'mcps.json'), {
     schemaVersion: 1,
@@ -68,7 +68,7 @@ function fixture() {
         source: { type: 'local', path: '../agent-skills', subpath: 'skills/browser' },
         loadPolicy: 'on-demand', scope: 'host',
         requiredCapabilities: ['browser.cdp'],
-        compatibility: { hosts: ['my-agent', 'pi'] },
+        compatibility: { hosts: ['fixture-host', 'pi'] },
       },
       'agent-toolkit': { type: 'skill', description: '执行引擎技能', source: { type: 'local', path: '../agent-skills', subpath: 'skills/agent-toolkit' }, trustLevel: 'trusted' },
       'git-demo': { type: 'skill', description: 'Git 技能', source: { type: 'git', url: '../git-skills', ref: 'main' } },
@@ -83,12 +83,12 @@ function fixture() {
   write(path.join(home, 'manifest', 'agents.json'), {
     schemaVersion: 1,
     agents: {
-      'host-my-agent': { type: 'agent', host: 'my-agent', description: 'my-agent', source: { type: 'local', path: '../my-agent' } },
+      'host-fixture-host': { type: 'agent', host: 'fixture-host', description: 'fixture-host', source: { type: 'local', path: '../fixture-host' } },
     },
   });
-  write(path.join(home, 'profiles', 'my-agent.json'), {
-    schemaVersion: 1, host: 'my-agent',
-    targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json' },
+  write(path.join(home, 'profiles', 'fixture-host.json'), {
+    schemaVersion: 1, host: 'fixture-host',
+    targets: { mcpConfig: path.join(fixtureHost, 'data', 'mcp.json') },
     enable: { mcps: ['agent-toolkit'], skills: ['browser'], rules: ['global-00-first'] },
   });
   write(path.join(home, 'profiles', 'pi.json'), {
@@ -96,13 +96,12 @@ function fixture() {
     targets: { mcpConfig: '${PI_AGENT_DIR}/mcp.json' },
     enable: { mcps: [], skills: ['browser'], rules: [] },
   });
-  const env = { ...process.env, MY_AGENT_HOME: myAgent, PI_AGENT_DIR: piDir, AGENT_CONFIG_HOME: home };
-  return { base, home, myAgent, piDir, skillsRepo, gitAsset, commit1, env };
+  const env = { ...process.env, PI_AGENT_DIR: piDir, AGENT_CONFIG_HOME: home };
+  return { base, home, fixtureHost, piDir, skillsRepo, gitAsset, commit1, env };
 }
 
 test('统一目录：字段齐全、默认值推导、来源追踪与挂载关系', () => {
   const f = fixture();
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
     const catalog = catalogAll(f.home);
@@ -119,7 +118,7 @@ test('统一目录：字段齐全、默认值推导、来源追踪与挂载关�
     assert.equal(browser.trustLevel, 'unverified', '未安装时默认 unverified');
     assert.equal(browser.status, 'available');
     assert.deepEqual(browser.requiredCapabilities, ['browser.cdp']);
-    assert.deepEqual(browser.enabledHosts.sort(), ['my-agent', 'pi']);
+    assert.deepEqual(browser.enabledHosts.sort(), ['fixture-host', 'pi']);
     assert.equal(browser.sourceRef, 'local:../agent-skills#skills/browser');
     assert.equal(browser.provenance.manifest, 'manifest/skills.json');
     assert.equal(browser.provenance.override, false);
@@ -134,7 +133,7 @@ test('统一目录：字段齐全、默认值推导、来源追踪与挂载关�
     assert.equal(rule.loadPolicy, 'always');
     assert.equal(rule.scope, 'global');
     assert.equal(rule.executionModel, 'prompt-inject');
-    const agent = byKey.get('agent:host-my-agent');
+    const agent = byKey.get('agent:host-fixture-host');
     assert.equal(agent.adapter, 'host');
     assert.equal(agent.executionModel, 'external-agent');
     assert.equal(agent.status, 'declared');
@@ -155,7 +154,6 @@ test('统一目录：字段齐全、默认值推导、来源追踪与挂载关�
     assert.equal(listed.status, 'installed');
     assert.equal(listed.provenance.manifestKey, 'skill:browser');
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
@@ -166,14 +164,14 @@ test('依赖与冲突：缺失依赖/依赖环/重复来源/兼容性不匹配�
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.assets['dep-a'] = { type: 'skill', description: 'A', source: { type: 'local', path: '../agent-skills', subpath: 'skills/browser' }, dependencies: ['skill:dep-b', 'skill:ghost'] };
   manifest.assets['dep-b'] = { type: 'skill', description: 'B', source: { type: 'local', path: '../agent-skills', subpath: 'skills/agent-toolkit' }, dependencies: ['skill:dep-a'] };
-  manifest.assets.browser.compatibility = { hosts: ['pi'] }; // 但 my-agent 也启用了它 → 兼容性警告
+  manifest.assets.browser.compatibility = { hosts: ['pi'] }; // 但 fixture-host 也启用了它 → 兼容性警告
   write(manifestPath, manifest);
   const catalog = buildCatalog(f.home);
   const codes = catalog.issues.map((issue) => issue.code);
   assert.ok(codes.includes('CATALOG_DEP_MISSING'), JSON.stringify(codes));
   assert.ok(codes.includes('CATALOG_DEP_CYCLE'), JSON.stringify(codes));
   assert.ok(codes.includes('CATALOG_DUPLICATE_SOURCE'), 'browser 与 dep-a 同来源 → 重复来源警告');
-  assert.ok(codes.includes('CATALOG_COMPAT_HOST_MISMATCH'), 'my-agent 启用但 compatibility.hosts 未声明');
+  assert.ok(codes.includes('CATALOG_COMPAT_HOST_MISMATCH'), 'fixture-host 启用但 compatibility.hosts 未声明');
   const order = dependencyOrder(catalog.entries, ['skill:dep-a']);
   assert.ok(order.indexOf('skill:dep-b') < order.indexOf('skill:dep-a'), `被依赖的在前：${order.join(',')}`);
 });
@@ -201,7 +199,6 @@ test('Manifest 新字段校验：非法枚举/依赖格式直接拒绝', () => {
 
 test('更新预览（本地）：文件级 diff；update 留快照；无快照 rollback 明确失败', () => {
   const f = fixture();
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
     installByKey(f.home, 'skill:browser');
@@ -230,14 +227,12 @@ test('更新预览（本地）：文件级 diff；update 留快照；无快照 r
     assert.equal(again.ok, false);
     assert.equal(again.code, 'NO_SNAPSHOT');
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
 
 test('更新预览与回滚（Git）：commit 比较、更新后回滚恢复旧目录与锁定', () => {
   const f = fixture();
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
     const installed = installByKey(f.home, 'skill:git-demo');
@@ -262,14 +257,12 @@ test('更新预览与回滚（Git）：commit 比较、更新后回滚恢复旧�
     assert.match(fs.readFileSync(path.join(installedDir, 'SKILL.md'), 'utf8'), /第一版/, '回滚恢复旧安装目录');
     assert.equal(inspectByKey(f.home, 'skill:git-demo').entry.status, 'installed');
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
 
 test('本地覆盖（localOverride）：安装/体检/来源追踪以覆盖为准', () => {
   const f = fixture();
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
     const manifestPath = path.join(f.home, 'manifest', 'skills.json');
@@ -290,7 +283,6 @@ test('本地覆盖（localOverride）：安装/体检/来源追踪以覆盖为�
     const doc = doctor({ home: f.home });
     assert.equal(doc.errors.some((item) => item.code === 'LOCK_SOURCE_MISMATCH'), false, '锁定来源与生效来源一致，不算来源不匹配');
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
@@ -322,7 +314,6 @@ test('CLI：catalog / inspect / diff / rollback / health 可用', () => {
     assert.equal(health.status, 0, health.stderr);
     assert.equal(JSON.parse(health.stdout).ok, true);
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });

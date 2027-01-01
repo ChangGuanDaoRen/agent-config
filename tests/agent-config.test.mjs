@@ -40,7 +40,7 @@ function fixture() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-config-test-'));
   tempDirs.push(base);
   const home = path.join(base, 'agent-config');
-  const myAgent = path.join(base, 'my-agent');
+  const fixtureHost = path.join(base, 'fixture-host');
   const piDir = path.join(base, 'pi-agent');
   const skillsRepo = path.join(base, 'agent-skills');
   const rulesRepo = path.join(base, 'agent-rules');
@@ -51,7 +51,7 @@ function fixture() {
   write(path.join(skillsRepo, 'skills', 'agent-toolkit', 'SKILL.md'), '---\nname: agent-toolkit\ndescription: 执行引擎技能\n---\n\n执行正文\n');
   write(path.join(rulesRepo, 'global', '00-first.md'), '# 全局一\n- 第一条\n');
   write(path.join(rulesRepo, 'global', '10-second.md'), '# 全局二\n- 第二条\n');
-  write(path.join(rulesRepo, 'hosts', 'my-agent', '00-host.md'), '# Host\n- my-agent 规则\n');
+  write(path.join(rulesRepo, 'hosts', 'fixture-host', '00-host.md'), '# Host\n- fixture-host 规则\n');
   write(path.join(rulesRepo, 'hosts', 'pi', '00-host.md'), '# Pi Host\n- pi 规则\n');
   write(path.join(rulesRepo, 'hosts', 'toolkit', '00-host.md'), '# Toolkit\n- toolkit 规则\n');
   // 本地 MCP 来源
@@ -63,9 +63,9 @@ function fixture() {
   const gitAsset = path.join(base, 'git-skills');
   const commit1 = makeGitRepo(gitAsset, { 'SKILL.md': '---\nname: git-demo\ndescription: git 技能一\n---\n\n第一版\n' });
   // 被管理的 Host 现有配置
-  write(path.join(myAgent, 'data', 'mcp.json'), { memory: { transport: 'stdio', command: 'node', args: ['memory.mjs'] } });
-  write(path.join(myAgent, 'data', 'skills.json'), { aliases: { old: 'browser' }, skills: [{ id: 'legacy-one', name: '旧' }] });
-  write(path.join(myAgent, 'data', 'rules.json'), { disabled: ['legacy/old.md'] });
+  write(path.join(fixtureHost, 'data', 'mcp.json'), { memory: { transport: 'stdio', command: 'node', args: ['memory.mjs'] } });
+  write(path.join(fixtureHost, 'data', 'skills.json'), { aliases: { old: 'browser' }, skills: [{ id: 'legacy-one', name: '旧' }] });
+  write(path.join(fixtureHost, 'data', 'rules.json'), { disabled: ['legacy/old.md'] });
   write(path.join(piDir, 'mcp.json'), { mcpServers: { context7: { url: 'https://mcp.context7.com/mcp', exposure: 'deferred' } } });
   write(path.join(piDir, 'skills', 'frontend', 'SKILL.md'), '---\nname: frontend\ndescription: 用户自带\n---\n\n自带正文\n');
   write(path.join(home, 'manifest', 'mcps.json'), {
@@ -88,20 +88,20 @@ function fixture() {
     assets: {
       'global-00-first': { type: 'rule', description: '全局一', source: { type: 'local', path: '../agent-rules', subpath: 'global/00-first.md' }, ruleScope: 'global', rulePath: 'global/00-first.md' },
       'global-10-second': { type: 'rule', description: '全局二', source: { type: 'local', path: '../agent-rules', subpath: 'global/10-second.md' }, ruleScope: 'global', rulePath: 'global/10-second.md' },
-      'hosts-my-agent-00-host': { type: 'rule', description: 'my-agent 规则', source: { type: 'local', path: '../agent-rules', subpath: 'hosts/my-agent/00-host.md' }, ruleScope: 'host', host: 'my-agent', rulePath: 'hosts/my-agent/00-host.md' },
+      'hosts-fixture-host-00-host': { type: 'rule', description: 'fixture-host 规则', source: { type: 'local', path: '../agent-rules', subpath: 'hosts/fixture-host/00-host.md' }, ruleScope: 'host', host: 'fixture-host', rulePath: 'hosts/fixture-host/00-host.md' },
       'hosts-pi-00-host': { type: 'rule', description: 'pi 规则', source: { type: 'local', path: '../agent-rules', subpath: 'hosts/pi/00-host.md' }, ruleScope: 'host', host: 'pi', rulePath: 'hosts/pi/00-host.md' },
     },
   });
   write(path.join(home, 'manifest', 'agents.json'), {
     schemaVersion: 1,
     agents: {
-      'host-my-agent': { type: 'agent', host: 'my-agent', description: 'my-agent', source: { type: 'local', path: '../my-agent' } },
+      'host-fixture-host': { type: 'agent', host: 'fixture-host', description: 'fixture-host', source: { type: 'local', path: '../fixture-host' } },
     },
   });
-  write(path.join(home, 'profiles', 'my-agent.json'), {
-    schemaVersion: 1, host: 'my-agent',
-    targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json', skillsConfig: '${MY_AGENT_HOME}/data/skills.json', rulesConfig: '${MY_AGENT_HOME}/data/rules.json' },
-    enable: { mcps: ['agent-toolkit'], skills: ['browser'], rules: ['global-00-first', 'hosts-my-agent-00-host'] },
+  write(path.join(home, 'profiles', 'fixture-host.json'), {
+    schemaVersion: 1, host: 'fixture-host',
+    targets: { mcpConfig: path.join(fixtureHost, 'data', 'mcp.json'), skillsConfig: path.join(fixtureHost, 'data', 'skills.json'), rulesConfig: path.join(fixtureHost, 'data', 'rules.json') },
+    enable: { mcps: ['agent-toolkit'], skills: ['browser'], rules: ['global-00-first', 'hosts-fixture-host-00-host'] },
   });
   write(path.join(home, 'profiles', 'pi.json'), {
     schemaVersion: 1, host: 'pi',
@@ -111,8 +111,8 @@ function fixture() {
   write(path.join(home, 'profiles', 'toolkit.json'), {
     schemaVersion: 1, host: 'toolkit', targets: {}, enable: { mcps: [], skills: [], rules: [] }, notes: 'Toolkit 不使用资产 Profile',
   });
-  const env = { ...process.env, MY_AGENT_HOME: myAgent, PI_AGENT_DIR: piDir };
-  return { base, home, myAgent, piDir, skillsRepo, rulesRepo, gitAsset, commit1, env };
+  const env = { ...process.env, PI_AGENT_DIR: piDir };
+  return { base, home, fixtureHost, piDir, skillsRepo, rulesRepo, gitAsset, commit1, env };
 }
 
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
@@ -163,17 +163,13 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
     }
   }
   assert.ok(Object.keys(loaded.manifests.rule.assets).length >= 10);
-  const my = loadProfile(REPO, 'my-agent');
-  assert.ok(my.enable.mcps.includes('github-mcp'));
-  assert.equal(my.enable.mcps.includes('memory'), true);
-  assert.ok(my.enable.rules.every((id) => !id.startsWith('hosts-pi-')));
   const pi = loadProfile(REPO, 'pi');
   assert.equal(pi.enable.mcps.includes('memory'), true);
   assert.equal(pi.enable.mcps.includes('cloudflare-mcp'), true);
   assert.equal(pi.enable.mcps.includes('agent-toolkit'), true);
   assert.equal(pi.enable.mcps.length, 13);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
-  assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-my-agent-')), false);
+  assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-toolkit-')), false);
   const tk = loadProfile(REPO, 'toolkit');
   assert.deepEqual(tk.enable, { mcps: [], skills: [], rules: [] });
   assert.match(tk.notes, /不需要|不使用/);
@@ -196,12 +192,11 @@ test('Manifest 校验：明文凭据/坏字段直接拒绝', () => {
 test('install / update / lockfile：本地与 Git 来源都锁定 commit/哈希，sync 不用最新未锁定内容', () => {
   const f = fixture();
   const home = f.home;
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
     const r1 = installByKey(home, 'skill:browser');
     assert.equal(r1.status, 'installed');
-    for (const asset of ['mcp:agent-toolkit', 'skill:agent-toolkit', 'rule:global-00-first', 'rule:hosts-my-agent-00-host']) installByKey(home, asset);
+    for (const asset of ['mcp:agent-toolkit', 'mcp:agent-browser', 'skill:agent-toolkit', 'rule:global-00-first', 'rule:hosts-fixture-host-00-host', 'rule:hosts-pi-00-host']) installByKey(home, asset);
     assert.equal(r1.entry.commit, null);
     assert.equal(r1.entry.installedPath, '../agent-skills/skills/browser');
     const again = installByKey(home, 'skill:browser');
@@ -213,7 +208,7 @@ test('install / update / lockfile：本地与 Git 来源都锁定 commit/哈希�
     const drift = installByKey(home, 'skill:browser');
     assert.equal(drift.status, 'already-installed');
     assert.equal(drift.drift, true);
-    assert.throws(() => syncProfiles(home, { host: 'my-agent' }), /LOCK_DRIFT/);
+    assert.throws(() => syncProfiles(home, { host: 'pi' }), /LOCK_DRIFT/);
     const updated = updateByKey(home, 'skill:browser');
     assert.equal(updated.status, 'updated');
     assert.notEqual(updated.entry.contentHash, r1.entry.contentHash);
@@ -239,65 +234,12 @@ test('install / update / lockfile：本地与 Git 来源都锁定 commit/哈希�
     assert.equal(uninstallByKey(home, 'skill:git-demo').status, 'uninstalled');
     assert.equal(getLockEntry(home, 'skill:git-demo'), null);
   } finally {
-    delete process.env.MY_AGENT_HOME;
-    delete process.env.PI_AGENT_DIR;
-  }
-});
-
-test('my-agent Adapter sync：按真实格式写 mcp/skills/rules，保留非受管条目并备份', () => {
-  const f = fixture();
-  process.env.MY_AGENT_HOME = f.myAgent;
-  delete process.env.PI_AGENT_DIR;
-  try {
-    for (const asset of ['mcp:agent-browser', 'mcp:agent-toolkit', 'skill:browser', 'skill:agent-toolkit', 'rule:global-00-first', 'rule:global-10-second', 'rule:hosts-my-agent-00-host']) installByKey(f.home, asset);
-    enableAsset(f.home, 'my-agent', 'mcp', 'agent-browser');
-    // rules：禁用 global-10-second；agent-browser 暂未在 first sync 里？已启用同步写入
-    const dry = syncProfiles(f.home, { host: 'my-agent', dryRun: true });
-    assert.equal(dry.results[0].dryRun, true);
-    assert.equal(dry.results[0].changed, true);
-    assert.equal(fs.existsSync(path.join(f.myAgent, 'data', 'mcp.json.bak-1')), false);
-
-    const result = syncProfiles(f.home, { host: 'my-agent' });
-    const hostResult = result.results[0];
-    assert.equal(hostResult.changed, true);
-    assert.ok(hostResult.files.some((item) => item.changed && item.backup));
-
-    const mcp = JSON.parse(fs.readFileSync(path.join(f.myAgent, 'data', 'mcp.json'), 'utf8'));
-    assert.ok(mcp.memory, '非受管 memory 条目必须保留');
-    assert.equal(mcp['agent-toolkit'].command, process.execPath);
-    assert.equal(mcp['agent-toolkit'].workspaceArg, true);
-    assert.equal(mcp['agent-toolkit'].args.at(-1).replace(/\\/g, '/').endsWith('/agent-toolkit/src/mcp.mjs'), true);
-    assert.ok(mcp['agent-browser']);
-    assert.equal(mcp['agent-browser'].args.at(-1).replace(/\\/g, '/').endsWith('/agent-browser/mcp_server.py'), true);
-    assert.equal(mcp['agent-browser'].runtime, undefined, 'Host 配置不写 manifest 专用字段');
-
-    const skills = JSON.parse(fs.readFileSync(path.join(f.myAgent, 'data', 'skills.json'), 'utf8'));
-    assert.deepEqual(skills.aliases, { old: 'browser' });
-    assert.deepEqual(skills.skills, [{ id: 'legacy-one', name: '旧' }]);
-    assert.deepEqual(skills.disabled, ['agent-toolkit', 'git-demo']);
-
-    const rules = JSON.parse(fs.readFileSync(path.join(f.myAgent, 'data', 'rules.json'), 'utf8'));
-    assert.deepEqual(rules.disabled, ['global/10-second.md', 'legacy/old.md']);
-
-    // 备份可恢复
-    const mcpFile = path.join(f.myAgent, 'data', 'mcp.json');
-    const backup = hostResult.files.find((item) => item.path === mcpFile).backup;
-    assert.ok(backup && fs.existsSync(backup));
-    const backupJson = JSON.parse(fs.readFileSync(backup, 'utf8'));
-    assert.deepEqual(backupJson, { memory: { transport: 'stdio', command: 'node', args: ['memory.mjs'] } });
-
-    // 再次 sync 无变化，不重复备份
-    const second = syncProfiles(f.home, { host: 'my-agent' });
-    assert.equal(second.results[0].changed, false);
-  } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
 
 test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+hosts/pi 规则，禁用归档不删除', () => {
   const f = fixture();
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
     for (const asset of ['mcp:agent-browser', 'skill:browser', 'skill:agent-toolkit', 'rule:global-00-first', 'rule:hosts-pi-00-host', 'rule:global-10-second']) installByKey(f.home, asset);
@@ -335,7 +277,6 @@ test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+h
     assert.equal(toolkit.results[0].skipped, true);
     assert.match(toolkit.results[0].reason, /不需要|不使用/);
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
@@ -345,16 +286,14 @@ test('hostOverrides：同一来源按 Host 覆盖启动参数（args 替换、en
   tempDirs.push(base);
   const home = path.join(base, 'agent-config');
   const piDir = path.join(base, 'pi');
-  const myDir = path.join(base, 'my-agent');
   write(path.join(home, 'manifest', 'mcps.json'), {
     schemaVersion: 1,
     assets: {
       'shared-src': {
         type: 'mcp', description: '同源示例', runtime: 'command', command: '${NODE_EXE}', args: ['stdio', '--write'], env: { BASE_FLAG: '1' },
-        hostKey: { pi: 'svc', 'my-agent': 'svc' },
+        hostKey: { pi: 'svc' },
         hostOverrides: {
-          pi: { env: { WRITE_FLAG: '1' } },
-          'my-agent': { args: ['stdio', '--read-only'] },
+          pi: { args: ['stdio', '--override'], env: { WRITE_FLAG: '1' } },
         },
       },
     },
@@ -362,39 +301,25 @@ test('hostOverrides：同一来源按 Host 覆盖启动参数（args 替换、en
   write(path.join(home, 'manifest', 'skills.json'), { schemaVersion: 1, assets: {} });
   write(path.join(home, 'manifest', 'rules.json'), { schemaVersion: 1, assets: {} });
   write(path.join(home, 'profiles', 'pi.json'), { schemaVersion: 1, host: 'pi', targets: { mcpConfig: '${PI_AGENT_DIR}/mcp.json', skillsDir: '${PI_AGENT_DIR}/skills', rulesDir: '${PI_AGENT_DIR}/rules' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
-  write(path.join(home, 'profiles', 'my-agent.json'), { schemaVersion: 1, host: 'my-agent', targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json', skillsConfig: '${MY_AGENT_HOME}/data/skills.json', rulesConfig: '${MY_AGENT_HOME}/data/rules.json' }, enable: { mcps: ['shared-src'], skills: [], rules: [] } });
   const prevPi = process.env.PI_AGENT_DIR;
-  const prevMy = process.env.MY_AGENT_HOME;
   process.env.PI_AGENT_DIR = piDir;
-  process.env.MY_AGENT_HOME = myDir;
   try {
     syncProfiles(home, { host: 'pi' });
-    syncProfiles(home, { host: 'my-agent' });
     const pi = JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers.svc;
-    assert.deepEqual(pi.args, ['stdio', '--write']);
+    assert.deepEqual(pi.args, ['stdio', '--override']);
     assert.deepEqual(pi.env, { BASE_FLAG: '1', WRITE_FLAG: '1' });
-    const my = JSON.parse(fs.readFileSync(path.join(myDir, 'data', 'mcp.json'), 'utf8')).svc;
-    assert.deepEqual(my.args, ['stdio', '--read-only']);
-    assert.deepEqual(my.env, { BASE_FLAG: '1' });
   } finally {
     if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
-    if (prevMy === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevMy;
   }
 });
 
-test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管条目且不复制私人数据', () => {
+test('Memory MCP：可安装/锁定/同步到 Pi，保留非受管条目且不复制私人数据', () => {
   const f = fixture();
   const memoryRepo = path.join(f.base, 'memory');
   write(path.join(memoryRepo, 'engine', 'src', 'mcp-server.mjs'), '// memory engine entry\n');
   write(path.join(memoryRepo, 'engine', 'README.md'), '# memory engine\n');
   const privateData = path.join(f.base, 'private-memory-data');
   write(path.join(privateData, 'entries', 'secret-entry.md'), '# 20000101-001\n\n私人记忆正文-不应出现在仓库\n');
-  // 非受管条目也要保留
-  const myMcpFile = path.join(f.myAgent, 'data', 'mcp.json');
-  const oldMyMcp = JSON.parse(fs.readFileSync(myMcpFile, 'utf8'));
-  oldMyMcp.custom = { transport: 'stdio', command: 'node', args: ['custom.mjs'] };
-  write(myMcpFile, oldMyMcp);
-
   const manifestPath = path.join(f.home, 'manifest', 'mcps.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.assets.memory = {
@@ -404,21 +329,17 @@ test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管�
     pi: { exposure: 'direct', timeout: 60 },
   };
   write(manifestPath, manifest);
-  for (const host of ['my-agent', 'pi']) {
-    const profPath = path.join(f.home, 'profiles', `${host}.json`);
-    const prof = JSON.parse(fs.readFileSync(profPath, 'utf8'));
-    prof.vars = { MEMORY_AGENT_ID: host, MEMORY_ACCESS_PROFILE: host };
-    if (!prof.enable.mcps.includes('memory')) prof.enable.mcps.push('memory');
-    write(profPath, prof);
-  }
+  const piProfPath = path.join(f.home, 'profiles', 'pi.json');
+  const piProf = JSON.parse(fs.readFileSync(piProfPath, 'utf8'));
+  piProf.vars = { MEMORY_AGENT_ID: 'pi', MEMORY_ACCESS_PROFILE: 'pi' };
+  if (!piProf.enable.mcps.includes('memory')) piProf.enable.mcps.push('memory');
+  write(piProfPath, piProf);
   const prevRoot = process.env.MEMORY_ROOT;
-  const prevHome = process.env.MY_AGENT_HOME;
   const prevPi = process.env.PI_AGENT_DIR;
   process.env.MEMORY_ROOT = privateData;
-  process.env.MY_AGENT_HOME = f.myAgent;
   process.env.PI_AGENT_DIR = f.piDir;
   try {
-    for (const key of ['mcp:agent-toolkit', 'mcp:agent-browser', 'skill:browser', 'rule:global-00-first', 'rule:hosts-my-agent-00-host', 'rule:hosts-pi-00-host']) {
+    for (const key of ['mcp:agent-toolkit', 'mcp:agent-browser', 'skill:browser', 'rule:global-00-first', 'rule:hosts-pi-00-host']) {
       installByKey(f.home, key);
     }
     const installed = installByKey(f.home, 'mcp:memory');
@@ -426,22 +347,6 @@ test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管�
     assert.equal(installed.entry.installKind, 'local');
     assert.match(installed.entry.installedPath.replace(/\\/g, '/'), /\/memory\/engine$/);
     assert.equal(JSON.stringify(readLock(f.home)).includes('私人记忆正文'), false, 'lockfile 不得包含私人记忆内容');
-
-    const myBeforeText = fs.readFileSync(myMcpFile, 'utf8');
-    const dry = syncProfiles(f.home, { host: 'my-agent', dryRun: true });
-    assert.equal(dry.results[0].changed, true);
-    assert.equal(fs.readFileSync(myMcpFile, 'utf8'), myBeforeText, 'dry-run 不写文件');
-
-    const mySync = syncProfiles(f.home, { host: 'my-agent' });
-    const myHost = mySync.results[0];
-    assert.ok(myHost.files.some((item) => item.changed && item.backup), '修改前必须备份旧配置');
-    const myMcp = JSON.parse(fs.readFileSync(myMcpFile, 'utf8'));
-    assert.ok(myMcp.memory, 'memory 应成为受管 MCP');
-    assert.equal(myMcp.memory.env.MEMORY_ROOT, privateData);
-    assert.equal(myMcp.memory.env.MEMORY_AGENT_ID, 'my-agent');
-    assert.equal(myMcp.memory.env.MEMORY_ACCESS_PROFILE, 'my-agent');
-    assert.equal(myMcp.memory.args[0].replace(/\\/g, '/').endsWith('/memory/engine/src/mcp-server.mjs'), true);
-    assert.ok(myMcp.custom, '非受管自定义 MCP 必须保留');
 
     const piSync = syncProfiles(f.home, { host: 'pi' });
     assert.ok(piSync.results[0].files.some((item) => item.changed && item.backup));
@@ -455,19 +360,16 @@ test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管�
     // 私人数据没有因为 sync/install 被复制进 agent-config 仓库或 Host 配置目录
     const homeFiles = fs.readdirSync(f.home, { recursive: true }).map(String);
     assert.equal(homeFiles.some((name) => name.includes('secret-entry')), false);
-    const myDataFiles = fs.readdirSync(f.myAgent, { recursive: true }).map(String);
-    assert.equal(myDataFiles.some((name) => name.includes('secret-entry')), false);
     assert.equal(fs.readFileSync(path.join(privateData, 'entries', 'secret-entry.md'), 'utf8').includes('私人记忆正文'), true);
 
     // MEMORY_ROOT 指向 agent-config 仓库内部或 Memory 代码仓库内部 → 拒绝同步
     process.env.MEMORY_ROOT = path.join(f.home, 'data', 'memory');
-    assert.throws(() => syncProfiles(f.home, { host: 'my-agent' }), /MEMORY_ROOT_INSIDE_REPO/);
+    assert.throws(() => syncProfiles(f.home, { host: 'pi' }), /MEMORY_ROOT_INSIDE_REPO/);
     process.env.MEMORY_ROOT = path.join(memoryRepo, 'engine', 'data');
-    assert.throws(() => syncProfiles(f.home, { host: 'my-agent' }), /MEMORY_ROOT_INSIDE_REPO/);
+    assert.throws(() => syncProfiles(f.home, { host: 'pi' }), /MEMORY_ROOT_INSIDE_REPO/);
   } finally {
     if (prevRoot === undefined) delete process.env.MEMORY_ROOT;
     else process.env.MEMORY_ROOT = prevRoot;
-    if (prevHome === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevHome;
     if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
   }
 });
@@ -490,16 +392,16 @@ test('doctor 与 enable/disable：检查未知引用、缺失文件与漂移；C
     assert.equal(install.status, 0, install.stderr);
     assert.equal(JSON.parse(install.stdout).status, 'installed');
 
-    const enabled = run(['--json', 'enable', 'my-agent', 'skill:browser']);
+    const enabled = run(['--json', 'enable', 'fixture-host', 'skill:browser']);
     assert.equal(enabled.status, 0, enabled.stderr);
-    const profile = loadProfile(f.home, 'my-agent');
+    const profile = loadProfile(f.home, 'fixture-host');
     assert.ok(profile.enable.skills.includes('browser'));
     assert.equal(profile.enable.skills.filter((item) => item === 'browser').length, 1);
 
     // 未知资产引用由 doctor 报错
-    const badProfile = loadProfile(f.home, 'my-agent');
+    const badProfile = loadProfile(f.home, 'fixture-host');
     badProfile.enable.skills.push('ghost-skill');
-    fs.writeFileSync(path.join(f.home, 'profiles', 'my-agent.json'), JSON.stringify(badProfile, null, 2));
+    fs.writeFileSync(path.join(f.home, 'profiles', 'fixture-host.json'), JSON.stringify(badProfile, null, 2));
     const doc = doctor({ home: f.home });
     assert.equal(doc.ok, false);
     assert.ok(doc.errors.some((item) => item.code === 'PROFILE_UNKNOWN_ASSET'));
@@ -507,18 +409,18 @@ test('doctor 与 enable/disable：检查未知引用、缺失文件与漂移；C
     assert.equal(cliDoc.status, 1);
 
     // 修复并测试 status / dry-run / 实际 sync
-    const fixed = loadProfile(f.home, 'my-agent');
+    const fixed = loadProfile(f.home, 'fixture-host');
     fixed.enable.skills = ['browser'];
-    fs.writeFileSync(path.join(f.home, 'profiles', 'my-agent.json'), JSON.stringify(fixed, null, 2));
-    for (const asset of ['mcp:agent-toolkit', 'rule:global-00-first', 'rule:hosts-my-agent-00-host']) installByKey(f.home, asset);
-    const status = run(['--json', 'status', '--host', 'my-agent']);
+    fs.writeFileSync(path.join(f.home, 'profiles', 'fixture-host.json'), JSON.stringify(fixed, null, 2));
+    for (const asset of ['mcp:agent-toolkit', 'rule:global-00-first', 'rule:hosts-fixture-host-00-host']) installByKey(f.home, asset);
+    for (const asset of ['mcp:agent-browser', 'rule:hosts-pi-00-host']) installByKey(f.home, asset);
+    const status = run(['--json', 'status', '--host', 'pi']);
     assert.equal(status.status, 0, status.stderr);
-    assert.equal(JSON.parse(status.stdout).profiles[0].profile.host, 'my-agent');
-    const sync = run(['sync', '--host', 'my-agent']);
+    assert.equal(JSON.parse(status.stdout).profiles[0].profile.host, 'pi');
+    const sync = run(['sync', '--host', 'pi']);
     assert.equal(sync.status, 0, sync.stderr);
-    assert.match(sync.stdout, /my-agent/);
+    assert.match(sync.stdout, /pi/);
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
@@ -575,13 +477,12 @@ test('Pi Adapter：hostKey 映射、HTTP headers、runtime=command、无 source 
   tempDirs.push(base);
   const home = path.join(base, 'agent-config');
   const piDir = path.join(base, 'pi-agent');
-  const myDir = path.join(base, 'my-agent');
   write(path.join(base, 'browser-src', 'mcp_server.py'), 'print(1)\n');
   write(path.join(piDir, 'mcp.json'), { mcpServers: { keepMe: { url: 'https://keep.example/mcp' } } });
   write(path.join(home, 'manifest', 'mcps.json'), {
     schemaVersion: 1,
     assets: {
-      'browser-src': { type: 'mcp', description: '浏览器', source: { type: 'local', path: '../browser-src' }, entry: 'mcp_server.py', runtime: 'python', hostKey: { pi: 'browser', 'my-agent': 'browser' }, pi: { exposure: 'direct', timeout: 300 } },
+      'browser-src': { type: 'mcp', description: '浏览器', source: { type: 'local', path: '../browser-src' }, entry: 'mcp_server.py', runtime: 'python', hostKey: { pi: 'browser' }, pi: { exposure: 'direct', timeout: 300 } },
       'github-cmd': { type: 'mcp', description: 'GitHub', runtime: 'command', command: '${NODE_EXE}', args: ['stdio'], hostKey: { pi: 'github' }, pi: { exposure: 'deferred', timeout: 120 } },
       'cloudflare-http': { type: 'mcp', description: 'Cloudflare', transport: 'http', url: 'https://mcp.cloudflare.com/mcp', headers: { Authorization: '!${NODE_EXE} ${AGENT_CONFIG_HOME}/../cloudflare-mcp/scripts/vault-token.mjs --vault ${MY_KEY_DIR}/vault.json' }, hostKey: { pi: 'cloudflare' }, pi: { exposure: 'deferred', timeout: 120, toolExposure: { submit_feedback: 'hidden', '*': 'codemode' } } },
     },
@@ -593,15 +494,8 @@ test('Pi Adapter：hostKey 映射、HTTP headers、runtime=command、无 source 
     targets: { mcpConfig: '${PI_AGENT_DIR}/mcp.json', skillsDir: '${PI_AGENT_DIR}/skills', rulesDir: '${PI_AGENT_DIR}/rules' },
     enable: { mcps: ['browser-src', 'github-cmd', 'cloudflare-http'], skills: [], rules: [] },
   });
-  write(path.join(home, 'profiles', 'my-agent.json'), {
-    schemaVersion: 1, host: 'my-agent',
-    targets: { mcpConfig: '${MY_AGENT_HOME}/data/mcp.json', skillsConfig: '${MY_AGENT_HOME}/data/skills.json', rulesConfig: '${MY_AGENT_HOME}/data/rules.json' },
-    enable: { mcps: ['browser-src', 'cloudflare-http'], skills: [], rules: [] },
-  });
   const prevPi = process.env.PI_AGENT_DIR;
-  const prevMy = process.env.MY_AGENT_HOME;
   process.env.PI_AGENT_DIR = piDir;
-  process.env.MY_AGENT_HOME = myDir;
   try {
     installByKey(home, 'mcp:browser-src');
     const dry = syncProfiles(home, { host: 'pi', dryRun: true });
@@ -623,13 +517,8 @@ test('Pi Adapter：hostKey 映射、HTTP headers、runtime=command、无 source 
     assert.equal(mcp.cloudflare.transport, undefined);
     assert.equal(mcp.github.disabled_tools, undefined);
 
-    // my-agent 拒绝 HTTP 资产；预检失败不应写文件
-    assert.throws(() => syncProfiles(home, { host: 'my-agent' }), /HOST_MCP_TRANSPORT_UNSUPPORTED/);
-    const myMcpPath = path.join(myDir, 'data', 'mcp.json');
-    assert.equal(fs.existsSync(myMcpPath), false, '预检失败前不创建 my-agent 配置');
   } finally {
     if (prevPi === undefined) delete process.env.PI_AGENT_DIR; else process.env.PI_AGENT_DIR = prevPi;
-    if (prevMy === undefined) delete process.env.MY_AGENT_HOME; else process.env.MY_AGENT_HOME = prevMy;
   }
 });
 
@@ -650,7 +539,6 @@ test('doctor 检测缺失安装文件与锁定哈希漂移', () => {
     const doc2 = doctor({ home: f.home });
     assert.ok(doc2.errors.some((item) => item.code === 'ASSET_FILES_MISSING'));
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });
@@ -675,7 +563,6 @@ test('ignorePatterns：资产运行时数据变化不触发漂移，源码变化
     write(path.join(src, 'mcp_server.py'), 'print("changed")\n');
     assert.equal(verifyLockedAsset(f.home, loadManifests(f.home).manifests.mcp.assets['agent-browser'], getLockEntry(f.home, 'mcp:agent-browser')).code, 'LOCK_DRIFT');
   } finally {
-    delete process.env.MY_AGENT_HOME;
     delete process.env.PI_AGENT_DIR;
   }
 });

@@ -29,7 +29,7 @@
 | `trustLevel` | `trusted`/`verified`/`unverified`/`external`；显式值优先，缺省推导（锁定且哈希一致=verified；Git 来源=external；其他=unverified）。**这是标签，不是操作系统沙箱** |
 | `requiredCapabilities` | 非空字符串数组（如 `browser.cdp`）；只做记录与检查提示，不授予权限 |
 | `dependencies` | `["mcp:github-mcp", { "key": "skill:x", "optional": true }]` |
-| `compatibility` | 字符串或对象（如 `{ "hosts": ["my-agent", "pi"] }`） |
+| `compatibility` | 字符串或对象（如 `{ "hosts": ["toolkit", "pi"] }`） |
 | `localOverride` | `{ "path": "../my-local-skill", "subpath"?: "..." }`：本地覆盖来源（仍是同一资产 id/type） |
 | `hostOverrides` | 按 Host 覆盖 MCP 启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 合并；同一来源只登记一条资产 |
 
@@ -77,7 +77,7 @@
 
 | 形式 | 用途 | 成熟度/适用性 | 本轮状态 |
 |---|---|---|---|
-| MCP（stdio / Streamable HTTP） | 工具、资源、Prompt | 成熟；my-agent 与 agent-toolkit 已有客户端 | **已接入**（mcp-stdio / mcp-http 适配器） |
+| MCP（stdio / Streamable HTTP） | 工具、资源、Prompt | 成熟；pi 与 agent-toolkit 已有客户端 | **已接入**（mcp-stdio / mcp-http 适配器） |
 | Agent Skills（SKILL.md 标准） | 任务知识 | 开放格式；本生态 agent-skills 已采用 | **已接入**（filesystem 适配器；索引→按需全文→references） |
 | Git / Filesystem | Skill/Rule/文档/配置资产 | 成熟 | **已接入**（local/git 来源） |
 | CLI | 本地程序、脚本 | 成熟但安全边界弱（参数注入、工作目录、超时） | 评估：需要白名单 + 参数化 + `shell:false`，本轮不新增 |

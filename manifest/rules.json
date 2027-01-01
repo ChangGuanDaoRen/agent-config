@@ -89,18 +89,6 @@
       "ruleScope": "global",
       "rulePath": "global/60-reporting-and-completion.md"
     },
-    "hosts-my-agent-00-host": {
-      "type": "rule",
-      "description": "Host my-agent规则：00-host",
-      "source": {
-        "type": "local",
-        "path": "../agent-rules",
-        "subpath": "hosts/my-agent/00-host.md"
-      },
-      "ruleScope": "host",
-      "host": "my-agent",
-      "rulePath": "hosts/my-agent/00-host.md"
-    },
     "hosts-pi-00-host": {
       "type": "rule",
       "description": "Host pi规则：00-host",

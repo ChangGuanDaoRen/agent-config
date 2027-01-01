@@ -22,7 +22,6 @@ export function defaultVars(home) {
   const defaultMemory = path.resolve(base, '..', '..', 'my', 'memory');
   return {
     AGENT_CONFIG_HOME: base,
-    MY_AGENT_HOME: process.env.MY_AGENT_HOME ? path.resolve(process.env.MY_AGENT_HOME) : path.resolve(base, '..', 'my-agent'),
     PI_AGENT_DIR: process.env.PI_AGENT_DIR ? path.resolve(process.env.PI_AGENT_DIR) : path.join(os.homedir(), '.pi', 'agent'),
     MY_KEY_DIR: process.env.MY_KEY_DIR ? path.resolve(process.env.MY_KEY_DIR) : path.resolve(base, '..', '..', 'my', 'key'),
     MEMORY_REPO_PATH: process.env.MEMORY_REPO_PATH ? path.resolve(process.env.MEMORY_REPO_PATH) : defaultMemory,

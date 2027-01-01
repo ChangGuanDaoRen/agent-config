@@ -9,14 +9,14 @@
 | 资产 Manifest（MCP / Skill / Rule / Agent 描述与来源） | `agent-config` |
 | Host Profile（各 Host 启用哪些资产、配置写到哪） | `agent-config` |
 | 版本锁定（Git commit / 内容哈希）与本地安装状态 | `agent-config` |
-| Host 配置格式转换与同步（my-agent / Pi；Toolkit 仅说明） | `agent-config` Adapter |
-| MCP 进程启动/连接/重连/工具注册 | 各 Host 自己的 Runtime Manager（如 `my-agent/kernel/mcp/`） |
+| Host 配置格式转换与同步（Pi；Toolkit 仅说明） | `agent-config` Adapter |
+| MCP 进程启动/连接/重连/工具注册 | 各 Host 自己的 Runtime Manager |
 | Workflow / Capability 执行、审批、Worker | `agent-toolkit` |
 | Skills 资产内容 | `agent-skills` |
 | Rules 资产内容 | `agent-rules` |
-| Agent 身份、会话、Persona、Memory、Goals | `my-agent` |
+| Agent 身份、会话、Persona、Memory、Goals | 各 Host 自己 |
 
-`agent-config` 不导入 `my-agent` 或 `agent-toolkit` 的内部业务代码，只按真实配置文件格式读写 JSON/目录；不保存任何 Token、密码或私钥。
+`agent-config` 不导入 `agent-toolkit` 的内部业务代码，只按真实配置文件格式读写 JSON/目录；不保存任何 Token、密码或私钥。
 
 ## 目录
 
@@ -28,7 +28,6 @@ agent-config/
 │   ├── rules.json      # Rule 资产（global / host 规则文件）
 │   └── agents.json     # Host 声明
 ├── profiles/
-│   ├── my-agent.json   # my-agent 启用关系与真实配置目标
 │   ├── pi.json         # Pi 启用关系与真实配置目标
 │   └── toolkit.json    # 明确不需要 Skills/Rules Profile，只记录原因
 ├── src/
@@ -38,7 +37,7 @@ agent-config/
 │   ├── profiles/       # Profile 读写与 enable/disable
 │   ├── installers/     # 本地引用 / Git 克隆、锁定、哈希校验
 │   ├── lockfile/       # agent-lock.json 读写
-│   ├── adapters/       # my-agent / pi / toolkit Host Adapter
+│   ├── adapters/       # pi / toolkit Host Adapter
 │   ├── doctor/         # 只读体检
 │   └── util/           # 原子写、备份、路径哈希、复制
 ├── tests/
@@ -64,26 +63,17 @@ agent-config/
 ## 配置路径约定
 
 - 所有路径支持相对 `AGENT_CONFIG_HOME`（默认本仓库根）或 `${ENV_VAR}` 占位符；默认变量：
-  - `MY_AGENT_HOME`：默认 `../my-agent`
   - `PI_AGENT_DIR`：默认 `~/.pi/agent`
   - `MY_KEY_DIR`：默认 `../../my/key`
   - `MEMORY_REPO_PATH`：Memory 引擎代码仓库（默认 `../../my/memory`；只锁定 `engine/` 子目录）
   - `MEMORY_ROOT`：私人记忆数据目录（默认同上；不得指向 agent-config 仓库内部或 Memory 代码目录内部）
-- Manifest/Profile 只写占位符与相对路径，不写死机器绝对路径。默认变量展开成绝对路径后交给 Host 配置（例如 my-agent `data/mcp.json` 的 `command`/`args`）。
+- Manifest/Profile 只写占位符与相对路径，不写死机器绝对路径。默认变量展开成绝对路径后交给 Host 配置（例如 Pi `mcp.json` 的 `command`/`args`）。
 - `memory` 也是受管 MCP 资产：Profile 通过 `vars.MEMORY_AGENT_ID` / `vars.MEMORY_ACCESS_PROFILE` 注入各 Host 可信身份与访问档位；同步只写路径模板和环境变量名，不复制、不提交任何私人记忆内容。
 - 迁移旧的手工 `memory` 条目：先 `sync --host <host> --dry-run` 对比旧配置与 `MEMORY_ROOT`，确认指向现有数据目录后再正式 sync；修改前自动备份旧配置。实际配置若仍使用人工 MCP 键名（与 Manifest id 不一致），dry-run 会显示将新增受管条目而保留旧非受管条目，需人工决定是否清理，不自动覆盖或重建空记忆库。
 - 本机目录约定：`../machine-facts` 实际对应 GitHub 仓库 `machine-facts-mcp`（本地目录名保留 `machine-facts`，Manifest、`MACHINE_ROOT`、README 一致使用该本地约定）。
 - `MY_KEY_DIR` 只用于拼出 `vault.json` 路径；agent-config 不读取凭据内容，也不把 token 写入 Manifest/Profile/Lockfile。
 
 ## Host 配置格式与 Adapter
-
-### my-agent Adapter
-
-读取/同步真实文件：
-
-- `data/mcp.json`：对象格式 `{ "<server>": { transport, command, args, env?, workspaceArg?, timeoutMs? } }`。同步只重写 manifest 列为受管的 MCP 键，**保留**用户自己维护的条目（如 `memory`）；禁用某 MCP 只移除该受管键，修改前备份。
-- `data/skills.json`：保留 `aliases` 与旧 `skills` 记录，只维护 `disabled`（按 Profile 启用列表算出受管 Skill 的禁用项）。
-- `data/rules.json`：`{ "disabled": ["global/xx.md", "hosts/my-agent/xx.md"] }`，由 my-agent Rules 加载器读取；同样只维护受管路径。
 
 ### Pi Adapter
 
@@ -121,7 +111,7 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
 - 资产可选 `ignorePatterns`：资产根相对glob数组，哈希/锁定/diff时忽略对应运行时数据；不用于Host复制，也不构成权限边界。`mcp:agent-search` 用 `["data/"]` 忽略SQLite缓存。
   - `transport: 'http'` 使用 `url` 和可选 `headers`；`headers` 值支持 `${VAR}` 占位符或 `!command` 动态命令（例如从 vault 取 Bearer），明文凭据仍被拒绝。HTTP MCP 不需要本地 `source`/安装锁定。
   - `runtime: 'command'` 使用展开后的 `command` 与 `args`，不再把 `entry` 拼到参数前面；可省略 `source`，也不要求安装锁定（可用于 `github-mcp-server.exe`、`uvx`、`zotero-mcp.exe` 等外部命令）。
-  - `hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser", "my-agent": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
+  - `hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
   - `hostOverrides` 可按 Host 覆盖同一来源资产的启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 与基础值合并；用于同一来源在不同 Host 上启动参数不同的情况；当前全局策略已放开工具与服务级写开关（`github-mcp` 无 `--read-only` / `--exclude-tools`，`email-mcp` 基础 env 统一 `EMAIL_MCP_ENABLE_WRITE=1`），避免同源重复登记触发 `CATALOG_DUPLICATE_SOURCE`。
   - `sync` 在写任何 Host 文件前完成资产存在性、键名冲突、安装哈希与技能/规则文件预检；Pi 配置不写入 `transport` 字段。
 - Skill：`source.subpath` 必须指向具体技能目录（含 `SKILL.md`）。
@@ -133,11 +123,11 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
 ```json
 {
   "schemaVersion": 1,
-  "host": "my-agent",
+  "host": "pi",
   "targets": {
-    "mcpConfig": "${MY_AGENT_HOME}/data/mcp.json",
-    "skillsConfig": "${MY_AGENT_HOME}/data/skills.json",
-    "rulesConfig": "${MY_AGENT_HOME}/data/rules.json"
+    "mcpConfig": "${PI_AGENT_DIR}/mcp.json",
+    "skillsDir": "${PI_AGENT_DIR}/skills",
+    "rulesDir": "${PI_AGENT_DIR}/rules"
   },
   "enable": { "mcps": [], "skills": [], "rules": [] }
 }
@@ -157,14 +147,14 @@ node src/cli/main.mjs list [--type mcp|skill|rule|agent]
 node src/cli/main.mjs catalog [--type mcp|skill|rule|agent]
 node src/cli/main.mjs inspect skill:browser
 node src/cli/main.mjs diff skill:browser
-node src/cli/main.mjs status [--host my-agent]
+node src/cli/main.mjs status [--host pi]
 node src/cli/main.mjs doctor
 node src/cli/main.mjs health
 node src/cli/main.mjs install mcp:github-mcp
 node src/cli/main.mjs update skill:browser
 node src/cli/main.mjs rollback skill:browser
-node src/cli/main.mjs sync --host my-agent --dry-run
-node src/cli/main.mjs sync --host my-agent
+node src/cli/main.mjs sync --host pi --dry-run
+node src/cli/main.mjs sync --host pi
 node src/cli/main.mjs enable pi skill:browser
 node src/cli/main.mjs disable pi skill:browser
 ```
@@ -180,7 +170,7 @@ node src/cli/main.mjs disable pi skill:browser
 npm test
 ```
 
-测试覆盖 Manifest/Profile 校验、明文凭据拒绝、Lockfile 固定与显式更新、本地/Git 来源安装、my-agent/Pi Adapter 同步与备份、禁用归档、漂移检测、CLI 退出码与真实仓库 manifest 校验。
+测试覆盖 Manifest/Profile 校验、明文凭据拒绝、Lockfile 固定与显式更新、本地/Git 来源安装、Pi Adapter 同步与备份、禁用归档、漂移检测、CLI 退出码与真实仓库 manifest 校验。
 
 ## 许可证
 

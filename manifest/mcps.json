@@ -34,8 +34,7 @@
         "default,actions,governance"
       ],
       "hostKey": {
-        "pi": "github",
-        "my-agent": "github"
+        "pi": "github"
       },
       "pi": {
         "timeout": 120,
@@ -56,8 +55,7 @@
         "data/"
       ],
       "hostKey": {
-        "pi": "search",
-        "my-agent": "search"
+        "pi": "search"
       },
       "pi": {
         "timeout": 120,
@@ -78,8 +76,7 @@
         "MACHINE_ROOT": "${AGENT_CONFIG_HOME}/../machine-facts"
       },
       "hostKey": {
-        "pi": "machine",
-        "my-agent": "machine"
+        "pi": "machine"
       },
       "pi": {
         "timeout": 60,
@@ -100,8 +97,7 @@
         "BROWSER_OWNER": "${MEMORY_AGENT_ID}"
       },
       "hostKey": {
-        "pi": "browser-mcp",
-        "my-agent": "browser-mcp"
+        "pi": "browser-mcp"
       },
       "pi": {
         "exposure": "deferred",
@@ -122,8 +118,7 @@
         "EMAIL_MCP_ENABLE_WRITE": "1"
       },
       "hostKey": {
-        "pi": "email",
-        "my-agent": "email"
+        "pi": "email"
       },
       "pi": {
         "timeout": 120,
@@ -143,8 +138,7 @@
         "COMPUTER_USE_PROFILE": "desktop"
       },
       "hostKey": {
-        "pi": "computer-use",
-        "my-agent": "computer-use"
+        "pi": "computer-use"
       },
       "pi": {
         "timeout": 300,
@@ -213,9 +207,6 @@
       },
       "entry": "src/mcp.mjs",
       "runtime": "node",
-      "hostKey": {
-        "my-agent": "agent-toolkit"
-      },
       "version": "0.3.0",
       "pi": {
         "exposure": "deferred"
@@ -237,8 +228,7 @@
         "MEMORY_ACCESS_PROFILE": "${MEMORY_ACCESS_PROFILE}"
       },
       "hostKey": {
-        "pi": "memory",
-        "my-agent": "memory"
+        "pi": "memory"
       },
       "pi": {
         "timeout": 60,
@@ -262,8 +252,7 @@
         "PHONE_SERIAL": "10CG1S1FY30057C"
       },
       "hostKey": {
-        "pi": "phone",
-        "my-agent": "phone"
+        "pi": "phone"
       },
       "pi": {
         "timeout": 120,

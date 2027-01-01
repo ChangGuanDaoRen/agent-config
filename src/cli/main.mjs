@@ -29,7 +29,6 @@ const HELP = `agent-config — 本地资产与配置管理（MCP / Skills / Rule
 
 环境变量:
   AGENT_CONFIG_HOME  本工具根目录（默认仓库根；Manifest/Profiles/Lockfile/state 都相对它）
-  MY_AGENT_HOME      my-agent 根目录（默认 ../my-agent）
   PI_AGENT_DIR       Pi agent 目录（默认 ~/.pi/agent）
   MY_KEY_DIR         密钥目录（默认 ../my/key；只用于展开 vault 路径占位符，不读取凭据值）
 `;

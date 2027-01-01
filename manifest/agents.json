@@ -1,15 +1,6 @@
 {
   "schemaVersion": 1,
   "agents": {
-    "host-my-agent": {
-      "type": "agent",
-      "host": "my-agent",
-      "description": "Agent Host（身份/会话/委员/Prompt Composer/MCP Manager；内置工具与运行时不归 agent-config）",
-      "source": {
-        "type": "local",
-        "path": "../my-agent"
-      }
-    },
     "host-pi": {
       "type": "agent",
       "host": "pi",

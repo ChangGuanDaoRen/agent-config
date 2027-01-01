@@ -1,10 +1,8 @@
 import { ConfigError } from '../errors.mjs';
-import { readMyAgent, syncMyAgent } from './my-agent.mjs';
 import { readPi, syncPi } from './pi.mjs';
 import { readToolkit, syncToolkit } from './toolkit.mjs';
 
 const ADAPTERS = {
-  'my-agent': { read: readMyAgent, sync: syncMyAgent },
   pi: { read: readPi, sync: syncPi },
   toolkit: { read: readToolkit, sync: syncToolkit },
 };
