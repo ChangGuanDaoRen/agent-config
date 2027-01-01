@@ -174,6 +174,11 @@ function validateAsset(type, id, asset, file) {
     }
   }
   validateHostOverrides(asset, id, file);
+  if (asset.pi !== undefined) {
+    assertConfig(asset.pi && typeof asset.pi === 'object' && !Array.isArray(asset.pi), 'MANIFEST_BAD_FIELD', `${file}:${id} pi 必须是对象`);
+    if (asset.pi.exposure !== undefined) assertConfig(['direct', 'codemode', 'deferred', 'hidden'].includes(asset.pi.exposure), 'MANIFEST_BAD_FIELD', `${file}:${id} pi.exposure 必须是 direct/codemode/deferred/hidden`);
+    if (asset.pi.toolExposure !== undefined) assertConfig(asset.pi.toolExposure && typeof asset.pi.toolExposure === 'object' && !Array.isArray(asset.pi.toolExposure), 'MANIFEST_BAD_FIELD', `${file}:${id} pi.toolExposure 必须是对象`);
+  }
   if (asset.headers !== undefined) {
     assertConfig(asset.headers && typeof asset.headers === 'object' && !Array.isArray(asset.headers), 'MANIFEST_BAD_HEADERS', `${file}:${id} headers 必须是对象`);
     for (const [name, value] of Object.entries(asset.headers)) {

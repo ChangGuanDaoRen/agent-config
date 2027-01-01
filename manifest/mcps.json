@@ -1,41 +1,22 @@
 {
   "schemaVersion": 1,
   "assets": {
-    "cloudflare": {
+    "cloudflare-mcp": {
       "type": "mcp",
-      "description": "Cloudflare 官方 API MCP（托管版；vault 令牌；docs/whoami 直连，其余走 codemode；submit_feedback 隐藏）",
+      "description": "Cloudflare 官方托管 API MCP（vault 令牌；旧本地 cloudflare-mcp 已退役；docs/whoami 直连，其余走 codemode；submit_feedback 隐藏）",
       "transport": "http",
       "url": "https://mcp.cloudflare.com/mcp",
       "headers": {
         "Authorization": "!${NODE_EXE} ${AGENT_CONFIG_HOME}/../cloudflare-mcp/scripts/vault-token.mjs --vault ${MY_KEY_DIR}/vault.json"
       },
       "hostKey": {
-        "pi": "cloudflare",
-        "codex": "cloudflare"
+        "codex": "cloudflare-mcp",
+        "pi": "cloudflare-mcp"
       },
       "pi": {
+        "exposure": "deferred",
         "timeout": 120
       }
-    },
-    "cloudflare-mcp": {
-      "type": "mcp",
-      "description": "Cloudflare API 服务（旧本地 stdio 改造版；my-agent 用，暂未迁移）",
-      "source": {
-        "type": "local",
-        "path": "../cloudflare-mcp"
-      },
-      "runtime": "command",
-      "env": {
-        "CLOUDFLARE_VAULT_PATH": "${MY_KEY_DIR}/vault.json"
-      },
-      "hostKey": {
-        "my-agent": "cloudflare"
-      },
-      "version": "0.1.0",
-      "command": "${NODE_EXE}",
-      "args": [
-        "${AGENT_CONFIG_HOME}/../cloudflare-mcp/src/server.ts"
-      ]
     },
     "github-mcp": {
       "type": "mcp",
@@ -59,7 +40,8 @@
         "my-agent": "github"
       },
       "pi": {
-        "timeout": 120
+        "timeout": 120,
+        "exposure": "deferred"
       },
       "version": "2.4.2+vault.1"
     },
@@ -81,7 +63,8 @@
         "codex": "search"
       },
       "pi": {
-        "timeout": 120
+        "timeout": 120,
+        "exposure": "direct"
       },
       "version": "1.1.0"
     },
@@ -103,50 +86,30 @@
         "codex": "machine"
       },
       "pi": {
-        "timeout": 60
+        "timeout": 60,
+        "exposure": "direct"
       },
       "version": "2.0.0"
     },
-    "agent-browser": {
+    "browser-mcp": {
       "type": "mcp",
-      "description": "浏览器本地补充（browser-local）：探活、启动、受控原生下载校验与同源 PDF 抓取；页面读取与交互改用 chrome-devtools-mcp",
+      "description": "统一浏览器 MCP（Chrome DevTools 官方适配版 + 本地补充工具；CDP 9235、唯一 Chrome profile、多 agent owner 隔离；含 doctor/launch/fetch/harvest/check 与页面交互、调试工具）",
       "source": {
         "type": "local",
-        "path": "../agent-browser"
+        "path": "../browser-mcp"
       },
-      "entry": "mcp_server.py",
-      "runtime": "python",
-      "env": {
-        "BROWSER_MCP_LOCAL_ONLY": "1",
-        "BROWSER_OWNER": "${MEMORY_AGENT_ID}"
-      },
-      "hostKey": {
-        "pi": "browser-local",
-        "my-agent": "browser-local",
-        "codex": "browser-local"
-      },
-      "pi": {
-        "timeout": 300
-      }
-    },
-    "chrome-devtools-mcp": {
-      "type": "mcp",
-      "description": "谷歌官方Chrome DevTools MCP本地适配版（CDP 9235、唯一Chrome profile、多agent owner隔离；下载走browser-local）",
-      "source": {
-        "type": "local",
-        "path": "../agent-browser/chrome-devtools"
-      },
-      "entry": "launcher.mjs",
+      "entry": "browser-mcp.mjs",
       "runtime": "node",
       "env": {
         "BROWSER_OWNER": "${MEMORY_AGENT_ID}"
       },
       "hostKey": {
-        "pi": "browser",
-        "my-agent": "browser",
-        "codex": "browser"
+        "pi": "browser-mcp",
+        "my-agent": "browser-mcp",
+        "codex": "browser-mcp"
       },
       "pi": {
+        "exposure": "deferred",
         "timeout": 600
       }
     },
@@ -169,7 +132,8 @@
         "my-agent": "email"
       },
       "pi": {
-        "timeout": 120
+        "timeout": 120,
+        "exposure": "deferred"
       }
     },
     "computer-use": {
@@ -190,7 +154,8 @@
         "codex": "computer-use"
       },
       "pi": {
-        "timeout": 300
+        "timeout": 300,
+        "exposure": "deferred"
       }
     },
     "context7": {
@@ -203,7 +168,8 @@
         "codex": "context7"
       },
       "pi": {
-        "timeout": 120
+        "timeout": 120,
+        "exposure": "deferred"
       }
     },
     "mifblender": {
@@ -223,7 +189,8 @@
         "codex": "mifblender"
       },
       "pi": {
-        "timeout": 300
+        "timeout": 300,
+        "exposure": "deferred"
       }
     },
     "zotero": {
@@ -243,7 +210,8 @@
         "codex": "zotero"
       },
       "pi": {
-        "timeout": 180
+        "timeout": 180,
+        "exposure": "deferred"
       },
       "codex": {
         "stdioBridge": true
@@ -261,7 +229,10 @@
       "hostKey": {
         "my-agent": "agent-toolkit"
       },
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "pi": {
+        "exposure": "deferred"
+      }
     },
     "memory": {
       "type": "mcp",
@@ -284,7 +255,8 @@
         "codex": "memory"
       },
       "pi": {
-        "timeout": 60
+        "timeout": 60,
+        "exposure": "direct"
       },
       "version": "0.2.0"
     },
@@ -309,7 +281,8 @@
         "my-agent": "phone"
       },
       "pi": {
-        "timeout": 120
+        "timeout": 120,
+        "exposure": "deferred"
       }
     }
   }

@@ -9,16 +9,14 @@
   },
   "enable": {
     "mcps": [
-      "cloudflare-mcp",
       "github-mcp",
       "agent-search",
       "machine-facts-mcp",
-      "agent-browser",
-      "chrome-devtools-mcp",
       "email-mcp",
       "agent-toolkit",
       "memory",
-      "phone-mcp"
+      "phone-mcp",
+      "browser-mcp"
     ],
     "skills": [
       "browser",

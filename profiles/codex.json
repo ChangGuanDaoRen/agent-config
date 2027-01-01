@@ -9,19 +9,18 @@
   },
   "enable": {
     "mcps": [
-      "agent-browser",
-      "chrome-devtools-mcp",
       "agent-search",
       "machine-facts-mcp",
       "memory",
       "github-mcp",
-      "cloudflare",
       "email-mcp",
       "computer-use",
       "context7",
       "mifblender",
       "zotero",
-      "phone-mcp"
+      "phone-mcp",
+      "browser-mcp",
+      "cloudflare-mcp"
     ],
     "skills": [
       "agent-toolkit",

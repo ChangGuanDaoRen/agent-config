@@ -89,7 +89,7 @@ agent-config/
 
 ### Pi Adapter
 
-- `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `timeout` / `description`；已解除 `exposure` / `toolExposure` 等工具限制，已接入的 MCP 全部工具都放开，不写限制字段。
+- `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `timeout` / `description`，并按 manifest 的 `pi.exposure` / `pi.toolExposure` 写入工具暴露级别。
 - `targets.skillsDir`（默认 `${PI_AGENT_DIR}/skills`）：把启用 Skill 从已安装路径复制到 `<skillsDir>/<name>/`；受管目录记录在 `.agent-config-managed.json`。不覆盖未受管理的同名目录；禁用/替换时把旧目录移到 `.agent-config-archive/` 而不是物理删除。
 - `targets.rulesDir`（默认 `${PI_AGENT_DIR}/rules`）：按 `global/` 与 `hosts/pi/` 写入启用规则文件；同样使用受管标记，禁用时归档。Pi 的 `rules.js` 扩展从该目录加载 `global/*.md` + `hosts/pi/*.md`。
 

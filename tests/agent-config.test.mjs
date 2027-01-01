@@ -118,9 +118,10 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 15);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 13);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
-  assert.equal(loaded.manifests.mcp.assets.cloudflare.transport, 'http');
+  assert.equal(loaded.manifests.mcp.assets['cloudflare-mcp'].transport, 'http');
+  assert.equal(loaded.manifests.mcp.assets['browser-mcp'].entry, 'browser-mcp.mjs');
   assert.equal(loaded.manifests.mcp.assets['github-mcp'].runtime, 'command');
   assert.ok(loaded.manifests.mcp.assets['github-mcp'].hostKey.pi === 'github');
   assert.equal(loaded.manifests.mcp.assets['github-mcp'].hostOverrides, undefined, 'github 不再按 Host 只读或排除工具');
@@ -131,8 +132,9 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.equal(loaded.manifests.mcp.assets['phone-mcp'].entry, 'server.py');
   assert.equal(loaded.manifests.mcp.assets['phone-mcp'].env.PHONE_SERIAL, '10CG1S1FY30057C');
   assert.equal(loaded.manifests.mcp.assets['email-mcp'].hostOverrides, undefined);
+  const directPi = new Set(['memory', 'machine-facts-mcp', 'agent-search']);
   for (const asset of Object.values(loaded.manifests.mcp.assets)) {
-    assert.equal(asset.pi?.exposure, undefined, `${asset.id} 不限制 exposure`);
+    assert.equal(asset.pi?.exposure, directPi.has(asset.id) ? 'direct' : 'deferred', `${asset.id} exposure`);
     assert.equal(asset.pi?.toolExposure, undefined, `${asset.id} 不限制工具暴露`);
   }
   // 同一来源只登记一条资产，不再有 github-pi / email-pi 变体
@@ -167,7 +169,8 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.ok(my.enable.rules.every((id) => !id.startsWith('hosts-pi-')));
   const pi = loadProfile(REPO, 'pi');
   assert.equal(pi.enable.mcps.includes('memory'), true);
-  assert.equal(pi.enable.mcps.includes('cloudflare'), true);
+  assert.equal(pi.enable.mcps.includes('cloudflare-mcp'), true);
+  assert.equal(pi.enable.mcps.includes('agent-toolkit'), true);
   assert.equal(pi.enable.mcps.length, 13);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
   assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-my-agent-')), false);
@@ -303,7 +306,7 @@ test('Pi Adapter sync：保留用户 MCP/技能，复制启用技能与 global+h
 
     const mcp = JSON.parse(fs.readFileSync(path.join(f.piDir, 'mcp.json'), 'utf8'));
     assert.equal(mcp.mcpServers.context7.url, 'https://mcp.context7.com/mcp');
-    assert.equal(mcp.mcpServers['agent-browser'].exposure, undefined, 'Pi 配置不写 exposure 限制');
+    assert.equal(mcp.mcpServers['agent-browser'].exposure, 'direct', 'Pi 配置写入 manifest 的 exposure');
     assert.equal(mcp.mcpServers['agent-browser'].toolExposure, undefined, 'Pi 配置不写 toolExposure 限制');
     assert.equal(mcp.mcpServers['agent-browser'].timeout, 300);
     const browserSkill = path.join(f.piDir, 'skills', 'browser', 'SKILL.md');
@@ -498,7 +501,7 @@ test('Memory MCP：可安装/锁定/同步到 my-agent 与 Pi，保留非受管�
     assert.equal(piMcp.mcpServers.memory.env.MEMORY_ROOT, privateData);
     assert.equal(piMcp.mcpServers.memory.env.MEMORY_AGENT_ID, 'pi');
     assert.equal(piMcp.mcpServers.memory.env.MEMORY_ACCESS_PROFILE, 'pi');
-    assert.equal(piMcp.mcpServers.memory.exposure, undefined, 'Pi 配置不写 exposure 限制');
+    assert.equal(piMcp.mcpServers.memory.exposure, 'direct', 'Pi 配置写入 manifest 的 exposure');
     assert.ok(piMcp.mcpServers.context7, '非受管 Pi MCP 保留');
 
     // 私人数据没有因为 sync/install 被复制进 agent-config 仓库或 Host 配置目录
@@ -661,13 +664,14 @@ test('Pi Adapter：hostKey 映射、HTTP headers、runtime=command、无 source 
     const mcp = JSON.parse(fs.readFileSync(path.join(piDir, 'mcp.json'), 'utf8')).mcpServers;
     assert.deepEqual(Object.keys(mcp).sort(), ['browser', 'cloudflare', 'github', 'keepMe']);
     assert.equal(mcp.browser.transport, undefined, 'Pi 配置不写 transport');
-    assert.equal(mcp.browser.exposure, undefined, 'Pi 配置不写 exposure 限制');
+    assert.equal(mcp.browser.exposure, 'direct', 'Pi 配置写入 manifest 的 exposure');
     assert.equal(mcp.github.command, process.execPath.replace(/\\/g, '\\'));
     assert.deepEqual(mcp.github.args, ['stdio'], 'runtime=command 不把 entry 拼到参数前');
     assert.equal(mcp.cloudflare.url, 'https://mcp.cloudflare.com/mcp');
     assert.equal(mcp.cloudflare.headers.Authorization.startsWith('!'), true);
     assert.equal(mcp.cloudflare.headers.Authorization.includes('${NODE_EXE}'), false);
-    assert.equal(mcp.cloudflare.toolExposure, undefined, 'Pi 配置不写 toolExposure 限制');
+    assert.deepEqual(mcp.cloudflare.toolExposure, { submit_feedback: 'hidden', '*': 'codemode' });
+    assert.equal(mcp.cloudflare.exposure, 'deferred');
     assert.equal(mcp.cloudflare.transport, undefined);
     assert.equal(mcp.github.disabled_tools, undefined);
 
