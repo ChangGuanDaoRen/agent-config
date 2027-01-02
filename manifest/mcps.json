@@ -51,6 +51,9 @@
       },
       "entry": "server.mjs",
       "runtime": "node",
+      "env": {
+        "SEARCH_TUN_PROXY": "http://127.0.0.1:17890"
+      },
       "ignorePatterns": [
         "data/"
       ],
