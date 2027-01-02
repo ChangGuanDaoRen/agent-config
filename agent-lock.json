@@ -1621,6 +1621,27 @@
       },
       "updatedAt": "2027-01-02T01:31:09.405Z"
     },
+    "mcp:basic-tools-mcp": {
+      "assetId": "basic-tools-mcp",
+      "type": "mcp",
+      "source": {
+        "type": "local",
+        "path": "../basic-tools-mcp"
+      },
+      "installedPath": "../basic-tools-mcp",
+      "commit": "280d2c32c1f6df7eb9eeb6c0ab425b8d80ebb04e",
+      "contentHash": "59784a9f3474905d742c99ea5795f2930c4aaad467f64c872015afd27f2c982e",
+      "version": "0.1.0",
+      "installKind": "local",
+      "files": {
+        "package.json": "e675d52f723096eeb2e92228919596133a39c31bca7855d2bfac9e9dff929293",
+        "README.md": "09b6e832f344da44527c047ccea8589b16c98beb78ff451cde94bde85a1ad1bd",
+        "server.mjs": "ce8a39ec7bfa8f16c07feaaa153b7ee04a4c62bd856ccede317fe797f56977ab",
+        "tests/client.mjs": "53178baabb1b20944c02f0764ff08610de93455829f0c18bead5246296be717a",
+        "tests/server.test.mjs": "60235d4e80324b05cb8e4bdfb3d6fbc118ab2e503a8170db52dc6d39048fde90"
+      },
+      "updatedAt": "2027-01-02T03:25:59.641Z"
+    },
     "mcp:browser-mcp": {
       "assetId": "browser-mcp",
       "type": "mcp",

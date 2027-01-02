@@ -9,6 +9,7 @@
   },
   "enable": {
     "mcps": [
+      "basic-tools-mcp",
       "agent-search",
       "machine-facts-mcp",
       "memory",

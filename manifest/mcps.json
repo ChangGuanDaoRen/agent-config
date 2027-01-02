@@ -1,6 +1,24 @@
 {
   "schemaVersion": 1,
   "assets": {
+    "basic-tools-mcp": {
+      "type": "mcp",
+      "description": "基础执行工具 MCP（read/write/edit/bash/powershell/grep/find/ls；复用 pi 当前安装包实现，direct 加载）",
+      "source": {
+        "type": "local",
+        "path": "../basic-tools-mcp"
+      },
+      "entry": "server.mjs",
+      "runtime": "node",
+      "hostKey": {
+        "pi": "basic-tools"
+      },
+      "pi": {
+        "timeout": 120,
+        "exposure": "direct"
+      },
+      "version": "0.1.0"
+    },
     "cloudflare-mcp": {
       "type": "mcp",
       "description": "Cloudflare 官方托管 API MCP（vault 令牌；旧本地 cloudflare-mcp 已退役；docs/whoami 直连，其余走 codemode；submit_feedback 隐藏）",
