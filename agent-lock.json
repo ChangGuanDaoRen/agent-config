@@ -1950,14 +1950,14 @@
         "subpath": "global/00-instruction-priority.md"
       },
       "installedPath": "../agent-rules/global/00-instruction-priority.md",
-      "commit": "9759a118e0925e7e23b1564893cd8a0ac38ff323",
-      "contentHash": "5bd3128b8a7e5e891bcfc2cd710a049dbf66352fabd9a177f4308d7711a33cc1",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "e7461cdd197cc733732212856448c6125f718e7b8ef9bd994d4d8e651e7cf389",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "767896de222b34f2a5e0358eb79bad1366ee3b22a9caf985291c344a7ee7d912"
+        "": "d7a5d87fbb33d57fe2f87a23f5e3db8afb2b31b48fc20535f2103d67d74448fe"
       },
-      "updatedAt": "2026-12-31T04:00:28.936Z"
+      "updatedAt": "2027-01-02T08:53:23.376Z"
     },
     "rule:global-10-authorization-and-data": {
       "assetId": "global-10-authorization-and-data",
@@ -1968,14 +1968,14 @@
         "subpath": "global/10-authorization-and-data.md"
       },
       "installedPath": "../agent-rules/global/10-authorization-and-data.md",
-      "commit": "9759a118e0925e7e23b1564893cd8a0ac38ff323",
-      "contentHash": "c063318b1bc2eb3e40642ed21b66a2f7804d2b12caae9afb6d185e238bc4b8bd",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "2580a90a5a7d4e0534cdea9abb1049d8e7180a3372475df0ee007b91fdf7a973",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "78c96cbf2c9c3a1e137d2eb3bb44b311a0fb8240b36162140517cf2e07247885"
+        "": "9ea21719e511f52828fe1f59ed7ab38dfa5f74f4fc2bfde824b2db405a54aade"
       },
-      "updatedAt": "2026-12-31T04:00:29.449Z"
+      "updatedAt": "2027-01-02T08:53:29.319Z"
     },
     "rule:global-20-engineering-and-files": {
       "assetId": "global-20-engineering-and-files",
@@ -1986,14 +1986,14 @@
         "subpath": "global/20-engineering-and-files.md"
       },
       "installedPath": "../agent-rules/global/20-engineering-and-files.md",
-      "commit": "9759a118e0925e7e23b1564893cd8a0ac38ff323",
-      "contentHash": "11adbe3f9de253e28bd1761d44736503abfd2bf72c37dd3955b2512a7c0e9598",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "42e0bd344a9eaa5c741f4ffe2b016499b6df8150670b47d18c7884db8e883882",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "3b98a241c8466ade0f7339a2377b1aa9609f08f1aa6c769d428677a721f9c2ea"
+        "": "c21b90cd6c97310045910299f005caba029e92b996edf14e7818283dcac3d98a"
       },
-      "updatedAt": "2026-12-31T04:00:29.956Z"
+      "updatedAt": "2027-01-02T08:53:29.526Z"
     },
     "rule:global-30-facts-and-verification": {
       "assetId": "global-30-facts-and-verification",
@@ -2004,14 +2004,14 @@
         "subpath": "global/30-facts-and-verification.md"
       },
       "installedPath": "../agent-rules/global/30-facts-and-verification.md",
-      "commit": "9759a118e0925e7e23b1564893cd8a0ac38ff323",
-      "contentHash": "d3863988acf09a54122d448901e12f85fcd81e2995e175f9a2f37934e4e4c060",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "b2340b1362d92f59deed3530692b6fe5ee180621f00aba05415807c34dd1ade6",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "cbff944bf1936c72cd073713065359b8ff9836aceedbb74a9553a206166abf05"
+        "": "f061354e380e27e5b51f7315f787aa1fb3fab6faaf566406d190685a41f57904"
       },
-      "updatedAt": "2026-12-31T04:00:30.469Z"
+      "updatedAt": "2027-01-02T08:53:29.728Z"
     },
     "rule:global-40-collaboration-memory-records": {
       "assetId": "global-40-collaboration-memory-records",
@@ -2022,14 +2022,14 @@
         "subpath": "global/40-collaboration-memory-records.md"
       },
       "installedPath": "../agent-rules/global/40-collaboration-memory-records.md",
-      "commit": "9759a118e0925e7e23b1564893cd8a0ac38ff323",
-      "contentHash": "741021bbd9347ef7f5b04493e95d2b1befd835b7baf2f43879e678bc3d633137",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "4bc5d6ac95e6c057bd3258824c28bc038faf65cc8ef41f7717b949d405c90f3c",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "49b642159a6eddfd143603039a2aca4431e36ade67b2fe42f3dbca92fd2bf826"
+        "": "5ac377f42f3b66f4e8b9e1726a3c72b2cfacbb7fea3a93349dd96057ce702bf2"
       },
-      "updatedAt": "2026-12-31T04:00:31.014Z"
+      "updatedAt": "2027-01-02T08:53:29.953Z"
     },
     "rule:global-50-tools-external-content-security": {
       "assetId": "global-50-tools-external-content-security",
@@ -2040,14 +2040,14 @@
         "subpath": "global/50-tools-external-content-security.md"
       },
       "installedPath": "../agent-rules/global/50-tools-external-content-security.md",
-      "commit": "9759a118e0925e7e23b1564893cd8a0ac38ff323",
-      "contentHash": "07d64ef8c2fe8ac7a1097ea3b3523e804d285db7ff0bd58f415b5c704a08c0e4",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "f99533dbc8010d8f3dddc2f3ac6c495d45d86a12f57e5407a81534a6c7976a72",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "bf897287000e0a21f2c7a006be86084322e5d53fc5ed31e2127eadd9c05234d6"
+        "": "c3eee3012292304fd1aa622055d766e7b83879d74bc8252225c7db620285e97a"
       },
-      "updatedAt": "2026-12-31T04:00:31.582Z"
+      "updatedAt": "2027-01-02T08:53:30.159Z"
     },
     "rule:global-55-language-and-format": {
       "assetId": "global-55-language-and-format",
@@ -2058,14 +2058,14 @@
         "subpath": "global/55-language-and-format.md"
       },
       "installedPath": "../agent-rules/global/55-language-and-format.md",
-      "commit": "51f79335195fafb445862e0f82aa8c35e88b5e29",
-      "contentHash": "8219c82af04784b356397171671394795742267223c340c132ab49a5f3ebf197",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "838760da2636ecae3ca84d44b926aa7db7a78f521c0829c3f60cb3525d7f0514",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "73c9e398d81ee868c65da272c05a0f63f17f370472264b8ea446a4ac29554343"
+        "": "40a71391138d4686b516a2e699cbb37f52d4ecf9a8dea95e0d76058aead973c5"
       },
-      "updatedAt": "2026-12-31T05:40:41.928Z"
+      "updatedAt": "2027-01-02T08:53:30.370Z"
     },
     "rule:global-60-reporting-and-completion": {
       "assetId": "global-60-reporting-and-completion",
@@ -2076,14 +2076,14 @@
         "subpath": "global/60-reporting-and-completion.md"
       },
       "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
-      "commit": "a494a3d1193f7fc18ba06f48ecb0d6f7033e6f83",
-      "contentHash": "a4af07911a182040a865444046a468b07541068d3ea08d96f8c771db6046a8b3",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "708c729d21cff13ce1ec027b119aef400d0cc95863f0a0f5b498e8e40cc57da7",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "b38c4952bee574039c196ffaa19d2d1590fae3e977c8331cc1c1560474e667bb"
+        "": "16c920e6ffb5249b141e6a3d4cdfffb16b0279a4e96cfeb87f740f3bdf4ebad0"
       },
-      "updatedAt": "2027-01-02T04:28:34.077Z"
+      "updatedAt": "2027-01-02T08:53:30.579Z"
     },
     "rule:global-70-user-preferences": {
       "assetId": "global-70-user-preferences",
@@ -2094,14 +2094,14 @@
         "subpath": "global/70-user-preferences.md"
       },
       "installedPath": "../agent-rules/global/70-user-preferences.md",
-      "commit": "51f79335195fafb445862e0f82aa8c35e88b5e29",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
       "contentHash": "4b30d83f1d6787e470f7b78ef3d8603a814e9059401ee5f4db2fdfa035e85027",
       "version": null,
       "installKind": "local",
       "files": {
         "": "e9d64066f1eea4da5c087da96fc46ebdf336f2bf80473b4c683447d17eb18696"
       },
-      "updatedAt": "2027-01-01T00:49:11.721Z"
+      "updatedAt": "2027-01-02T08:53:31.073Z"
     },
     "rule:hosts-pi-00-host": {
       "assetId": "hosts-pi-00-host",
@@ -2130,14 +2130,14 @@
         "subpath": "hosts/toolkit/00-host.md"
       },
       "installedPath": "../agent-rules/hosts/toolkit/00-host.md",
-      "commit": "b3709f3ba60e5d82c2cd719f712cc9a8c4d95a83",
-      "contentHash": "5aee264629e67023aca0ab29532cf5a3f9557f6cab47cd859bff8868b7f18129",
+      "commit": "c3a949c59fc7026e1979d2a31fa1615be22b10d2",
+      "contentHash": "964012fa7b25f5b167ea205c240f59c4a92453ef1eaeebb2f27329fff40081f0",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "8e4ff42c9a20330fe952352d6e331383341d50916d27a48f206eac4b52eae59b"
+        "": "ee90ba46dfddb5eeb3be3cd4522b58d94f1b40f05d413449f034812657dd371a"
       },
-      "updatedAt": "2026-12-31T01:37:26.703Z"
+      "updatedAt": "2027-01-02T08:53:30.826Z"
     },
     "skill:agent-toolkit": {
       "assetId": "agent-toolkit",
@@ -2148,14 +2148,14 @@
         "subpath": "skills/agent-toolkit"
       },
       "installedPath": "../agent-skills/skills/agent-toolkit",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "a1b4c744ab1c36a7ca3c493a5b30fe757d33040343e936713bf3d2fa6b59da21",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "9d1f4d0579e32a6915022f62969931fa5da3d580f77b85619e244b710614f558",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "c645d6a3dccff4ed869a3b0fdd0a77791df99a99521e2e320cc0c0ccbc1882d0"
+        "SKILL.md": "08e545878309e718f03550ea6b9101623b1c23dc86d92ec58e3c84139fe4738c"
       },
-      "updatedAt": "2026-12-23T08:13:50.910Z"
+      "updatedAt": "2027-01-02T08:53:31.775Z"
     },
     "skill:animation-principles": {
       "assetId": "animation-principles",
@@ -2166,22 +2166,22 @@
         "subpath": "skills/animation-principles"
       },
       "installedPath": "../agent-skills/skills/animation-principles",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "6803ca5cee026f779f1ed2193f76d8918303a49cf49b1b03c167835a5805ded1",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "17fe4ba20e33ecee0a0f9eb139018bd919a183cb54a20d5f80ef69db6e4315df",
       "version": null,
       "installKind": "local",
       "files": {
-        "references/easing-curves.md": "d49064421fae3a75833e50d42e42c755e34a5795ca26ad1ebb525e26f67e6ed0",
-        "references/easing-graph-editor.md": "33523e67ac21dfd54813b63bd1b2bdf637db95618567569aa74f54455a7a2022",
+        "references/easing-curves.md": "d4f14b13d52e3fb1f4ef2a9f6d80bbd55678f2cc86bce0087c7cc9dc7ab19752",
+        "references/easing-graph-editor.md": "8ac4f4fd6545c9a59a0663985f496657c1c534a721e9b1de95f50d8c6b4e1a94",
         "references/licenses/MIT-iart.txt": "b6eaaaefcb0592110ab8116392e0cf417ad1f47beaf5e2f1d19f349adfb24ac9",
-        "references/twelve-principles.md": "a2dc8e791dcbce8fb665daba8a778693a0a8ad588452d6db5dab24a15b790532",
+        "references/twelve-principles.md": "f5db7085b10f8165b63e19ee9a49ae2558f041fc7be7341fb010a98cacad6ebe",
         "scripts/contact-sheet.sh": "0094dcc21346da26cbd81776c1cfe2ec1e351f7ba7cfb28b73a9125d9923bf6a",
         "scripts/probe-mp4.sh": "8a8df35130e9158ce517e49a32f1d18cd57bc0b047bd1402849e28e6facafd49",
-        "scripts/README.md": "34a4ff952b3b01d0d3445bbc9f5a3eca7b4daeac58712df582e5bd4e4739ecd6",
+        "scripts/README.md": "435f80a2d10e9441c80d68ea0d1a2e9fff04b9fea613c46e96052557eeaee88d",
         "scripts/seek-shot.sh": "6c4fe0ba9349e518ed9eb274e0311d27a38f8c872f7b97be4f6cc786eef7ecff",
-        "SKILL.md": "0e8c33c926f663b9650de09654a2800fd8d909f6b560c28b2c3d99ac18026ecd"
+        "SKILL.md": "6347ae3c1bc0c487d6cbb5d8bca6dc3d5b0cd593fde72e3892eb7bd3330eeb3e"
       },
-      "updatedAt": "2026-12-24T02:46:32.332Z"
+      "updatedAt": "2027-01-02T08:53:33.658Z"
     },
     "skill:blender": {
       "assetId": "blender",
@@ -2192,14 +2192,14 @@
         "subpath": "skills/blender"
       },
       "installedPath": "../agent-skills/skills/blender",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "64597df01e6acafc7626a66eab3d923b29167e06836c60f50261e93bbf707692",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "571662c33b91332d5b03f15c2d06f84749d9409c916f67b30767c43766fd875b",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "706ccecdd7865f69defa15b2980cfea0d2e7bf04968e6e2566fded3c0550e404"
+        "SKILL.md": "a7fdd7b21da907d88d0e2fd7f2ba476a31cfdeea8dcabc63578205a23bf39334"
       },
-      "updatedAt": "2026-12-23T08:13:51.258Z"
+      "updatedAt": "2027-01-02T08:53:32.528Z"
     },
     "skill:browser": {
       "assetId": "browser",
@@ -2210,15 +2210,15 @@
         "subpath": "skills/browser"
       },
       "installedPath": "../agent-skills/skills/browser",
-      "commit": "6c11fb2dbd9cc54fc5db86dc93a6b08168afeb33",
-      "contentHash": "f643b0c213f83343fd33cb8278407ca7a52af48b9efc7928bb54bbd69b5dedd1",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "f30469f8e7168a7bcacf850b6148d12dc925fc773cef07ab4b2460f5fd7bd6ee",
       "version": null,
       "installKind": "local",
       "files": {
-        "references/operations.md": "d8bf11fd7ee960634db6dc8410c97a8ba6974ba25ee00571ca718ef8d8043976",
-        "SKILL.md": "8bb17ab6d98bf789e949f0f5adffaeffe50599c7ccef7922dfe48175cdcb6ee7"
+        "references/operations.md": "52153cc9406d7d0e4bd46eafdf7af5b9c3256de959f0b343887bf7b25472292b",
+        "SKILL.md": "1ab7e459522b01889e5cb3c9da3f590fa06ed4c1403bdac687f7656f0c2903b1"
       },
-      "updatedAt": "2027-01-02T01:31:09.840Z"
+      "updatedAt": "2027-01-02T08:53:31.331Z"
     },
     "skill:computer-use": {
       "assetId": "computer-use",
@@ -2229,14 +2229,14 @@
         "subpath": "skills/computer-use"
       },
       "installedPath": "../agent-skills/skills/computer-use",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "b3db85c4e4639361b6bc185cecb77b1d3587db7c2e864a26ea113ba5d84a42bf",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "cfcdc93616d3dfe2b146dd3fdc445ed1ade5d2513da12b4bc9624a129c85c283",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "f6b6fc9c7560a30cece2d4d71a55e6becd9b6bdc52f06f696ceebefb556e29ee"
+        "SKILL.md": "3f241b436ba28d27b6ec3358e1de013ef3a2cac30886d1fde537b5190a592db9"
       },
-      "updatedAt": "2026-12-23T08:13:52.385Z"
+      "updatedAt": "2027-01-02T08:53:31.559Z"
     },
     "skill:document-layout": {
       "assetId": "document-layout",
@@ -2247,7 +2247,7 @@
         "subpath": "skills/document-layout"
       },
       "installedPath": "../agent-skills/skills/document-layout",
-      "commit": "a4f661a9ca32f02e5057b7a499473e047bc5f2ca",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
       "contentHash": "a08e5d2e347d653f5d574bd443ed5629a09cd845530c2e48485aeef688d3c9f5",
       "version": null,
       "installKind": "local",
@@ -2259,7 +2259,7 @@
         "scripts/check_markdown_layout.mjs": "df80fe7601bf24811ef58395a4da4b3c6d3cff8684b0e0624f6311e9bd21e080",
         "SKILL.md": "492a8258e58f8abf63f7ca92d2e33f30354210b142855175d95b67658b4e2f5e"
       },
-      "updatedAt": "2027-01-02T05:35:26.907Z"
+      "updatedAt": "2027-01-02T08:53:32.316Z"
     },
     "skill:explainer-video": {
       "assetId": "explainer-video",
@@ -2270,20 +2270,20 @@
         "subpath": "skills/explainer-video"
       },
       "installedPath": "../agent-skills/skills/explainer-video",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "08680c48241d832a3d89ef1798d8570392fa341381b969d534bd9338f01ab051",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "8be5f3b0cccd082ab19bebe37959bdb7bfe83773cc8024db1ae64c4905093509",
       "version": null,
       "installKind": "local",
       "files": {
         "references/licenses/MIT-iart.txt": "b6eaaaefcb0592110ab8116392e0cf417ad1f47beaf5e2f1d19f349adfb24ac9",
-        "references/script-to-screen-workflow.md": "d9d41975ef65c6f2518658a0acf32f1a63bfe730c2a4dd4232a5a855638e85db",
+        "references/script-to-screen-workflow.md": "bc2e0e6c0eef9c31dfd850a308da1900ee62e18665bb0fad833a2ab8639f5170",
         "scripts/contact-sheet.sh": "0094dcc21346da26cbd81776c1cfe2ec1e351f7ba7cfb28b73a9125d9923bf6a",
         "scripts/probe-mp4.sh": "8a8df35130e9158ce517e49a32f1d18cd57bc0b047bd1402849e28e6facafd49",
-        "scripts/README.md": "34a4ff952b3b01d0d3445bbc9f5a3eca7b4daeac58712df582e5bd4e4739ecd6",
+        "scripts/README.md": "435f80a2d10e9441c80d68ea0d1a2e9fff04b9fea613c46e96052557eeaee88d",
         "scripts/seek-shot.sh": "6c4fe0ba9349e518ed9eb274e0311d27a38f8c872f7b97be4f6cc786eef7ecff",
-        "SKILL.md": "f4857e21ddb1153522e6603788573e4c898ebc0fc65fa06a67d0899bb8c32a5f"
+        "SKILL.md": "17b54ef6a22396a725542093205e0f357cb13c038c7dfb0a4b20751356b38332"
       },
-      "updatedAt": "2026-12-24T02:46:32.604Z"
+      "updatedAt": "2027-01-02T08:53:33.882Z"
     },
     "skill:javascript-animation": {
       "assetId": "javascript-animation",
@@ -2294,24 +2294,24 @@
         "subpath": "skills/javascript-animation"
       },
       "installedPath": "../agent-skills/skills/javascript-animation",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "78740f4d2607987f4de80ee9f479c7b08267bab5605bbebc56086701c431e56f",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "ab8b3189d851c2cfdd79f617648bc60d6828189d2115665d6f2b5de46532325c",
       "version": null,
       "installKind": "local",
       "files": {
         "assets/starter.html": "fd7d4f5a05f813d79751a8a5d61c708c70e8249fff1706c3a357b80ee714e278",
-        "references/character.md": "04cbf678273c48b900d020567581057b0ecf1d300ed85c11ff0ccd88a5a44a73",
-        "references/forms.md": "39d3a65c12694c7dfccae79e25534a61a7d99f70cd7aba0ea7b442f673e5bc47",
+        "references/character.md": "00df76305c9fba3c6d6680a56405d6bd88e48632c62a5743621b7bc9d187ad34",
+        "references/forms.md": "f06e6f9db22d9ea8e0f7f4d220befd3e2db8cadaa17b3bac27dbb99bdf8a4278",
         "references/licenses/MIT-iart.txt": "b6eaaaefcb0592110ab8116392e0cf417ad1f47beaf5e2f1d19f349adfb24ac9",
-        "references/qc.md": "69ae189e751cf5c57116c997be1191899531e8473f16e90ebcf810420d65dd24",
-        "references/storyboard.md": "496771c0f74ce64498b3d8e851f4d9867b432b36814957d072f517c8c7bad55a",
-        "references/techniques.md": "721df17a44783f49dff7b073dd335b491bf583056c98387afdc0294ac44be3da",
+        "references/qc.md": "52e64937dc560a7c44828c524bc02f7978a7112bfa9b9c0b53860deeabfbf8a8",
+        "references/storyboard.md": "7c24b1ec2879cc6519baa224c7ce32290a584958cf9ecd27afbe665cef3ac8b2",
+        "references/techniques.md": "5bc5375252589ae14da379d1c36b576d823e77c6e19ec100dd87fa2cbeff3e81",
         "scripts/asset-audit.mjs": "a764169b336df95c08be44b135c68139c049fe019ea4f0c3c866f963358f5793",
         "scripts/layout-check.mjs": "068f04bbd4fb68aa27b9847daaadbb4b9f87d7ee2e98afea405fb2a1851b9da0",
         "scripts/render.mjs": "7e078165a8f1ca0a211011828bacc2bd315b69a36123b14673250ef432a4f8ab",
-        "SKILL.md": "f5991aa7daa76724a526185e3b12273985122e46b92eda7b7faa5acfea306f39"
+        "SKILL.md": "a1768dc1938b9c27d90fb4895142ff224b2088f68bedc0c1fba27cddf77452c1"
       },
-      "updatedAt": "2026-12-24T02:46:33.005Z"
+      "updatedAt": "2027-01-02T08:53:34.126Z"
     },
     "skill:machine-facts": {
       "assetId": "machine-facts",
@@ -2322,14 +2322,14 @@
         "subpath": "skills/machine-facts"
       },
       "installedPath": "../agent-skills/skills/machine-facts",
-      "commit": "6c11fb2dbd9cc54fc5db86dc93a6b08168afeb33",
-      "contentHash": "8e2c56ad3395b2c50517b10fc54c438474258f133f3997444955d7879ac04f05",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "f1fce199ab3ab2c750898ae93706554c0d44cb301fa5503f5815e830444f2b0d",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "15c1c278f9c01bb96576f416eba7e65112d1bc38ebd576faade619385e75b168"
+        "SKILL.md": "3b3fea0744a25ebe2c318693cb579adb750b16fb2a830fb80cef44e9ce5082cd"
       },
-      "updatedAt": "2027-01-02T02:18:05.851Z"
+      "updatedAt": "2027-01-02T08:53:32.992Z"
     },
     "skill:math-typesetting": {
       "assetId": "math-typesetting",
@@ -2362,19 +2362,19 @@
         "subpath": "skills/office"
       },
       "installedPath": "../agent-skills/skills/office",
-      "commit": "4a97e7450182bb7708196ea3e4b7fd2a62206f92",
-      "contentHash": "85d64a448a14014a2944cb18c6f7d1776c372ebff2f3233269cc3db12b2a9e90",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "d878e9b2874a14a26e655a0b73c3f4b869bb2d221b57bdb4fda952b6644060f1",
       "version": null,
       "installKind": "local",
       "files": {
-        "references/docx.md": "5306638ac6dc843ff709bd2071995b7d58a75b29256d155c1e222b9f11ad8fde",
+        "references/docx.md": "fbc667d47bbc2df38ce9f08feb3d753441fdc94afda2260a018ff43b2032c8b0",
         "references/licenses/Apache-2.0.txt": "49bbe9114e49214df2ccc324cb3ac8d1d1aa1c3a0947f94c286765e86647b32e",
-        "references/licenses/NOTICE.md": "2c0aca202ba70fc7aa7289a6861ed445063830c83f94e29af66418ea5d56ab8c",
-        "references/pdf_forms.md": "bb649d8fa8c9b4061b8a027865333847b7fb8f3792633bfc87e5087b44484d0e",
-        "references/pdf_reference.md": "82d9d2ed40e70a7432f16423fae885aeb3d9ee1a816ba32e2a82008414923a84",
-        "references/pdf.md": "f11fb809566446d2f1a3762e63c82b1995fdfdec95d818ea710170b3c6773aa7",
-        "references/pptx.md": "3b7cd49a2315bea87ba5a13ad7947843643d9c684e0eef62c9605d2df5d310fc",
-        "references/xlsx.md": "a6948dca17780c02872f24e29fca86c273813cd4748f4e3b251abd040a9802bf",
+        "references/licenses/NOTICE.md": "d353725d4ece28a59fa199fe3efeb88349ca84e850d9c9c2a3e24b8899d6d29f",
+        "references/pdf_forms.md": "da06254472de54be6101ac1ba98f8c845f1087c96fcfa66e8bfcc2f7bfe6c2ae",
+        "references/pdf_reference.md": "2100cae116dd2506580208d33cd3231712eec9d7d67316b008557ec24d44af9c",
+        "references/pdf.md": "229290b7ec9f87b860bc795148251e0f74fee1c705182a2f251ca2aec6f41c65",
+        "references/pptx.md": "7fefaa4aea8e5c27266cdf52f1f36b525a543b06ee2ae8f50889a860d3b95c3b",
+        "references/xlsx.md": "82117433177e0a066c294d8b9e7991f763ff3359e90884bc3c29e7500957d880",
         "scripts/docx/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
         "scripts/docx/accept_changes.py": "75275eaddc3573b4c2462c7b15afbd20487a317dc544bcbfda62b00ed262236c",
         "scripts/docx/comment.py": "983f774fc48eacbe001b697d29b8483b9299d68b498e07314426967d0fd76ba8",
@@ -2450,9 +2450,9 @@
         "scripts/pptx/slide_text.py": "de6865239a8969d257592844888fda4b7b1b0fe78c9fdde11c9430176d446b27",
         "scripts/pptx/thumbnail.py": "720172b2e2a7b213e076fc444113e294ee2f3747e9d501aa81d4e6eba406f8a5",
         "scripts/xlsx/recalc.py": "330b8d1579c2faccb90dbc2baac7cc64f5483ee5a9b806984f75226922ace0f4",
-        "SKILL.md": "aa4d23c8a94e32c4e19f55866b86111d7577d094546625e90a7c07a8ec5d3148"
+        "SKILL.md": "6862f3e9ab93731f43dc4e45c8d75f6dc187cd58b9d4fd97756d7b7a96fb3e72"
       },
-      "updatedAt": "2026-12-28T05:13:42.994Z"
+      "updatedAt": "2027-01-02T08:53:32.082Z"
     },
     "skill:personal-memory": {
       "assetId": "personal-memory",
@@ -2463,14 +2463,14 @@
         "subpath": "skills/personal-memory"
       },
       "installedPath": "../agent-skills/skills/personal-memory",
-      "commit": "6c11fb2dbd9cc54fc5db86dc93a6b08168afeb33",
-      "contentHash": "528befbd36923f877a9d1f8d62555ef2e391db8b7058bab0506c8ee845dc38a8",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "c8743477bec9eb0950407baa422ce4aeb3971ee774604a5adda50f673004e6e5",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "5a89cb820bd3eb8c73c1b07850aa4ceaa186fbae24f4a0a83f6e3a3f0d4ccbc5"
+        "SKILL.md": "3e4d2c0374be5195207990a2fe8a455bd5466cd6cbc8273cfbd6dea36e27a9fb"
       },
-      "updatedAt": "2027-01-02T01:31:10.066Z"
+      "updatedAt": "2027-01-02T08:53:33.213Z"
     },
     "skill:proxy": {
       "assetId": "proxy",
@@ -2481,14 +2481,14 @@
         "subpath": "skills/proxy"
       },
       "installedPath": "../agent-skills/skills/proxy",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "aff9e741653a70c3ce95f1ce068b1d2290695ae71ff6ca81ad4c0ddffb002396",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "ee5c2f0d35309c93fcdc3cd6b1bfcd5847766ce342d39661d24420c64fc0f1b8",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "59185ebec95c42f19ca1531432df6477f2260d06971f96dc351f1f27d219fffe"
+        "SKILL.md": "8c566408ffc7615e7625f63d71948e4a933a8a712415fc4596bfae081f2124d5"
       },
-      "updatedAt": "2026-12-23T08:13:56.880Z"
+      "updatedAt": "2027-01-02T08:53:33.421Z"
     },
     "skill:zotero": {
       "assetId": "zotero",
@@ -2499,15 +2499,15 @@
         "subpath": "skills/zotero"
       },
       "installedPath": "../agent-skills/skills/zotero",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "1dd5b98793ea0c7f59c0215fe660cdbc37380aa48a0bd4f82d2d67d3132d3ca4",
+      "commit": "0ff4f5a34f31372f96ed26a28646f8b4c9c49c7b",
+      "contentHash": "510e6dc180a69106b42f98385413424b6b708810654b299c3fb23033dc70c26b",
       "version": null,
       "installKind": "local",
       "files": {
-        "references/cli-reference.md": "0d4a2ce691edad96533101edc112611d1d838cb0c0d23bc3fd9147e2aaa4d362",
-        "SKILL.md": "a09c824ced68103cb7e047f841d20a760af9ba6b43bd7b28f729fae97fb9d42c"
+        "references/cli-reference.md": "94ef8541760abd869b3a6e2737edac728198f9b4ea0fc045a0d06f1ee0efc14d",
+        "SKILL.md": "ca6af197210a9e41f1ff416336c469bf24c606857deef6e56fae8e900f87b0ec"
       },
-      "updatedAt": "2026-12-23T08:13:57.499Z"
+      "updatedAt": "2027-01-02T08:53:32.749Z"
     }
   }
 }
