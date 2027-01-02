@@ -1759,7 +1759,7 @@
       },
       "installedPath": "../machine-facts",
       "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
-      "contentHash": "6d1bd7befd961505193e312bd06a8fe49033e7f3e8230fc9b334dd2b68bf9851",
+      "contentHash": "8991fa51179df719917f59ecb18b66b2fd3c18a29fd95392a93c657159b1961f",
       "version": "2.0.0",
       "installKind": "local",
       "files": {
@@ -1769,30 +1769,30 @@
         "doctor.mjs": "63b307c082e65672a3fa2fb1bf645b4698a93ae16addfc2ea3d5c7fc70259edd",
         "machine-lint/machine-lint.ps1": "19795db2ea0c154a4f0a05a59a7df705c6c13d5d684bf3b2f1744f5d648840d2",
         "machine-lint/README.md": "6fdf80cee41221cb01f65ee39c089ac1867641cb563c01238498b2695944cb5c",
-        "package.json": "c43bb26b2caa4435e17b959e7d5472f7222e1de10253a083a71a739db83ecb25",
-        "README.local.md": "bed328e2e1e98f0702600bbe668aaffea9102972d2dfdea2570d409444b2c28d",
-        "README.md": "7b4d87aa18eb6f49c7347738c64af8ca642653c7e34ae2d060ead6b5b5843c5c",
-        "references/accounts.md": "b3010b1e627fc0bf670a445e2eca7891266c596ec2bdedfe3fabb7fae6dc8a03",
-        "references/core.md": "90df77eb0fa5a53cb51b1fa374203eb80cc65b548fbf78d3bea5ab463c4520ba",
-        "references/mcp.md": "7520dba02e08831385524d10c2da1a28795366ac8deaec74c1bfe29ac9dd047b",
-        "references/network.md": "af5953d3762f0ef40f8af5852cd15041d0db8daadc0884dd95e8eb9e1fac9b73",
-        "references/pitfalls.md": "51ee9e2206e7ae57dfe5fbaff3623ff3fa4ff81fe82325f58e4590349ceec8d3",
-        "references/projects.md": "c0624970fbde671e160445cf5befe1a8cfdd2384da4c899d8699ea9832f51fdb",
-        "references/README.md": "e90f1b08ff868bf15b317392fd515142f1f97019b1d2801d097232d6f7ec9fab",
-        "references/tools.md": "feb7570d26474079a2893f79af8b2fa1854d10bab61599fc67a6daabd035c957",
-        "server.mjs": "d7f316347430360f28b3215197c01e3747ff03c22522d63dcf51438dde742c67",
-        "smoke.mjs": "4d7593df21a95f31af13c397183bd8a4450c38eed2b259060a894cabc9f73bcb",
-        "tests/concurrency.test.mjs": "1c6698f563195a3e355b3c4e3dbd490e91c72d6f8c95afb752cc4ca1e0255695",
+        "package.json": "0bfd3829aaa11063deb4876ce821bc8eb2a0764b7ddf427a1c11e57873aebb3c",
+        "README.local.md": "5dcb0861e34794d0e4df2c8cc49f686b82342029909b767f897bcc1b564eb64f",
+        "README.md": "2d928a4a2dadedf75b3a2123e58d674648856dcab1602084b31424030989e6d3",
+        "references/accounts.md": "5b6b988700804e764a95a93204876b604a26801ed839d76b138da35faada32ea",
+        "references/core.md": "9226fb59cde2635fc702438b782406eb05a239c0eb727092fb2bd2e9945259fc",
+        "references/mcp.md": "f8823999ed7b185fda4a5ed18f45507c9b22e821e7c8f0f7f4e497e926d511a4",
+        "references/network.md": "a0132e2eb20a903e19cf507d9a59ce918b76b479b38bb4bc60d6d624b04c21ff",
+        "references/pitfalls.md": "46b012a888f8001ae6c89a1ac33e803a9be7f7f597dc69065556e3a8cada890b",
+        "references/projects.md": "0cda431d93fbe5e119c4371e2835c092b6307ddbe6bc4e49128ed00dc24a4f52",
+        "references/README.md": "46d49c5c53a191c34472186b8a7575f91544166407fda43dac16606e422a701f",
+        "references/tools.md": "b088cd897e29ac5a358c212f744dd138ef2f18060fde6c0feb308fce37eb75e7",
+        "server.mjs": "53923b063ee24e9e812ce87a85300c9c2851a453a2b712d2fd049fe10eaa99b1",
+        "smoke.mjs": "c4554a7f2b8cce795840bd28ed611bfd005300fef7a3684f4c4b069c7a7aeb65",
+        "tests/concurrency.test.mjs": "9f6f5398d700dfcac05bbc4516af09670d85f067870910b670327795c4268649",
         "tests/doctor.test.mjs": "a2353cc8851dcc0e610bf9743945138ee71636d1d84010a10efe9e6c9e5b342d",
-        "tests/facts.test.mjs": "36bbb67f042216538cdd875c960d149d0665ea148fcdf634496970e89e04e050",
-        "tests/guards.test.mjs": "8ea6bcce763ac8050e2e765136928cc35cf25c29f2ecc1b696c9ab4b59dc753e",
+        "tests/facts.test.mjs": "e9539926bacceb62abc2339de378917b2b10cb495aaf9eea16cf3dd553c67574",
+        "tests/guards.test.mjs": "421e318cb24f6da0312c89cd5eda6109de39fa567c65dcb0607e6a7c247b2ebe",
         "tests/helpers.mjs": "ee3bf2799d63b6563b132474eaf9799e6f61e09c77e23a31bfb73a19e87b06b4",
-        "tests/lock.test.mjs": "1be04129bb124db6f5063ada010a32f4186b9588c25032e51eda6ddb9625609f",
-        "tests/protocol.test.mjs": "9acfd5460a50a6369e265afcd2192e93c3d64456aac9498d1db2b84553d89667",
-        "tests/rules.test.mjs": "26f9961ace48f3cbd968bbcd6c5446fb43421434c079aa0eb3057ef166ec7788",
-        "tests/server.test.mjs": "2f43291856f12cba9e23524ed6a9359c3f80766f4f0a15b088175677a1b4c93d"
+        "tests/lock.test.mjs": "570b00ec8fffa235e90cfc750dd85efc74efec82a60d284b3dec912890f25ed1",
+        "tests/protocol.test.mjs": "e0bc88d4cc6518737d795b4dfa34b2bf9f37a29c2d9d94c5b896e7ddc0b50598",
+        "tests/rules.test.mjs": "083f06b1f7118c6d99da8fb6b90b1b862f30db20c267ab9dcea339ed82f102f4",
+        "tests/server.test.mjs": "40395196ca729fa91c4574095d5a85515e4a15eca61fb5e91d2a2fe6347a47c4"
       },
-      "updatedAt": "2027-01-02T01:30:39.936Z"
+      "updatedAt": "2027-01-02T02:18:05.630Z"
     },
     "mcp:memory": {
       "assetId": "memory",
@@ -2278,14 +2278,14 @@
         "subpath": "skills/machine-facts"
       },
       "installedPath": "../agent-skills/skills/machine-facts",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "e2cdfe5ba2a6fd06d72892d1adf5dc603284c719874a55955f60c6ed7560d7d9",
+      "commit": "6c11fb2dbd9cc54fc5db86dc93a6b08168afeb33",
+      "contentHash": "8e2c56ad3395b2c50517b10fc54c438474258f133f3997444955d7879ac04f05",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "f1129b8011b26834e85541f509b9444c7c6c417acfcc215f48764e229e92c14f"
+        "SKILL.md": "15c1c278f9c01bb96576f416eba7e65112d1bc38ebd576faade619385e75b168"
       },
-      "updatedAt": "2026-12-23T08:13:53.157Z"
+      "updatedAt": "2027-01-02T02:18:05.851Z"
     },
     "skill:math-typesetting": {
       "assetId": "math-typesetting",

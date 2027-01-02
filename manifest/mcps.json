@@ -68,7 +68,7 @@
     },
     "machine-facts-mcp": {
       "type": "mcp",
-      "description": "本机事实库：机型/盘/目录约定/运行时版本/端口/代理链路/坑/项目清单。问路径、版本、端口先用 machine_search；实测出新事实用 machine_append 记回；查不到就说查不到，不猜。",
+      "description": "本机事实库：机型/盘/目录约定/运行时版本/端口/代理链路/坑/项目清单。问路径、版本、端口先用 machine_search；实测出新事实用 machine_set 记回（只有现状区：同事实就地替换并刷新复核日期）；查不到就说查不到，不猜。",
       "source": {
         "type": "local",
         "path": "../machine-facts"
