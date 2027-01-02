@@ -2076,14 +2076,14 @@
         "subpath": "global/60-reporting-and-completion.md"
       },
       "installedPath": "../agent-rules/global/60-reporting-and-completion.md",
-      "commit": "51f79335195fafb445862e0f82aa8c35e88b5e29",
-      "contentHash": "9997e911a414950a55f8c38785c6ab2280cdd37ca035060d1fd8e6430471c22d",
+      "commit": "a494a3d1193f7fc18ba06f48ecb0d6f7033e6f83",
+      "contentHash": "a4af07911a182040a865444046a468b07541068d3ea08d96f8c771db6046a8b3",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "2572320251bdf4fb54aa3fef722375ad6b7a24d52aff15876f9c18618e4bf0a6"
+        "": "b38c4952bee574039c196ffaa19d2d1590fae3e977c8331cc1c1560474e667bb"
       },
-      "updatedAt": "2026-12-31T05:40:42.234Z"
+      "updatedAt": "2027-01-02T04:28:34.077Z"
     },
     "rule:global-70-user-preferences": {
       "assetId": "global-70-user-preferences",
