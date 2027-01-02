@@ -10,15 +10,15 @@
       },
       "installedPath": "../agent-search",
       "commit": "1af191df86133309faf070c5bbebfe2690c81a8c",
-      "contentHash": "83565515a2e29a081d85e42c7150ad8d04d2e23ba1626bfb974a53d35989f6f5",
+      "contentHash": "f84444245110a12356c38e02a7232d7b9f88bc0ce0522952b349d3b8b2e23b1d",
       "version": "1.1.0",
       "installKind": "local",
       "files": {
         ".github/workflows/test.yml": "aa967c7773aa9bad33c96e3669513b5ef2491a7128b8bcff7a33072f3a0ebfd6",
         ".gitignore": "f0c63f24a5b5547d03ce5e69cc4c560a24b4b09a1f7bc472ed4681f86c09546b",
-        "AGENTS.md": "f05b9034e85ef905cb29eb400d21fd75edda853eb451f6e4932a79c39cc845a2",
+        "AGENTS.md": "cd19650f9d7645d24dfb19ded658c70c8b56bb981f8f24fd5ef433048b2c8f82",
         "package.json": "e35ff15fc4e9822ac616565886c64831805796cfced0b4f1d58dd71d9263c20f",
-        "README.md": "22d7022ea0d49434c3d7134af73ec7797ec5f0d55bcd1037b5a90454bd130ee6",
+        "README.md": "a99c445132dc10c8db5cc7b4de5eb8039257564d5fafc6f9626f3516dd1fff81",
         "scripts/check.mjs": "3be51d431b6c9f05d5b1595ef91ad766f2e69d8d22882ab2f0eaa0b4bfdef69d",
         "scripts/test-helpers.mjs": "69180468c3ad555369a7840eda72382676d0b3b8646bd89e90ad8465a88fe5db",
         "server.mjs": "9a3767369211bb00be29e5e05ef9a3218041e6ccc2821154457015855f75ea4f",
@@ -74,7 +74,7 @@
         "test/tun-doh.test.mjs": "ef42146f3cb332f4f24a162950222c36f806365940b330bf3db4367d1849ad4a",
         "test/tun-resolve.test.mjs": "eba8ba35a44ae197f323cf32ae12f37bd32df7ccb5930d41165d7b00f953f399"
       },
-      "updatedAt": "2027-01-01T00:48:38.086Z"
+      "updatedAt": "2027-01-02T01:30:31.106Z"
     },
     "mcp:agent-toolkit": {
       "assetId": "agent-toolkit",
@@ -85,7 +85,7 @@
       },
       "installedPath": "../agent-toolkit",
       "commit": "15120c575c4461bc002707cff5ef561cf3c839de",
-      "contentHash": "ef02edec43ebcc95933f11e71a5e8c0d559eb3137e32b3e34b0639e901848b01",
+      "contentHash": "90bb2d5e220d6b866c8040fbb25ea6f01e735cf1b9e9602c9420232dddd64522",
       "version": "0.3.0",
       "installKind": "local",
       "files": {
@@ -1454,7 +1454,7 @@
         "data/runs/run-20261219-239/program.json": "5d4e7342d9c6b233ee22e97e19f9c30e50992dd772225f139191c1f01f11e656",
         "data/runs/run-20261219-239/run.json": "f9253c764bc7fb02e4f0e79fc78ee28c1cafc490e6a3323468207f96f9d3f6b2",
         "docs/ARCHITECTURE-AUDIT-2026-12-15.md": "599bbce512bafd290f567f1b42003ffa8e206d3717070c14bff6bd2914c83a42",
-        "docs/mcp-integration.md": "b9325002349b9ec85e724ae8836be930fe8a7a962d2efb966964da74b40194a4",
+        "docs/mcp-integration.md": "ba00625ca076e233fb622c7253507fa926bb10b12d37cad1e928bca3742791a3",
         "FUNCTIONS.png": "d98c21968ccf9e541e1357815b5f94479326220f1e1ef6de562806597c4cf203",
         "FUNCTIONS.svg": "fc84f62c6c7c5895126dd7c8b498a36ff730b147686fc5fc3a6f16f94c6077ce",
         "instances.example.json": "3f5f1d8f1fcdd51e42bec614a2aff253baf1c42607b2b8792efd4f3b3c8ed207",
@@ -1467,12 +1467,13 @@
         "public/assets/panel.css": "f1dff8f985f6c4c7c0e0ce6d05b8bf15a9d3b77df0b0713a4de8fd2e5e0ac9e2",
         "public/assets/panel.js": "1f78808b7639a33f4e20439ce26fdc36b57c51ef76a9323b6c331886204fda1f",
         "public/index.html": "86d0a5fccfcbb47605a95eb7bbb48e1e0b7f0e06936ee2a0186117ced2069273",
-        "README.md": "c8e82411cc6e90e19aecd6873d61e0c189ef19203e02e2db69b84e54b5d55f2e",
+        "README.md": "bafdc4ead8208ed91d51a9f281cec6fea0b8cf4b340f023afc39c874095350a7",
         "run-phone.cmd": "5a0fa958da6583aff6f0342cbb46f86ffc4fc032b06c372223990c589253968b",
         "scripts/cdp.mjs": "bc3bbde0346b5ad6d587a141cd2619863eec07f47c5750729493013183e9b923",
-        "scripts/e2e-check.mjs": "d9dd12c4f14d9e6be3d84b05a434eebc3ae966bbee041adaf5ab0ccf0ec94cb8",
+        "scripts/e2e-check.mjs": "209b927ccdc0f1e4824c6d9e40dab9cad4d5fab843fa9c5d13bc50a8e337277c",
+        "scripts/lib/mcp-client.mjs": "e7fb158367997376e4c95d659711f46b29cd9f6b2a74157534bc605df86f71d1",
         "scripts/migrate-workshop.mjs": "3f6eab7faf405e919ab942c54d96b097b8bd815975309f562958431aa6e945d5",
-        "scripts/parallel-check.mjs": "b1832aa513e7074e58c22696fa536f4b079aea4857f61168044225e910891fc8",
+        "scripts/parallel-check.mjs": "2ab8f46846bed66e5804f5a95ef558eba5fd95b63f1f1f4186872d3f0ee5ea9f",
         "scripts/test-watchdog.mjs": "dd01b0cd6a96f39260bba1959922db09382c35620f1af7d885df46910114caa9",
         "scripts/ui-smoke.mjs": "26073c3e54a73b66c1b3ca6fe70e736ef30168c7ed0f2f7e6f4cfee9df89d98f",
         "scripts/ui-ux-check.mjs": "31f49556b75a868d9df213dbb079616b2c2a092850b98e640d56cb9c6a65b191",
@@ -1618,7 +1619,7 @@
         "workflows/draft-text/manifest.json": "7dd93b2db31a219bb9123b3af77ad3ff50f7880c976655b675e4570beefc57db",
         "workflows/draft-text/program.json": "a36ef5ed2ede2b0adcd9b96fdb97dd1aa174aec3f14dae141c3729068d8ed9db"
       },
-      "updatedAt": "2026-12-31T05:42:34.696Z"
+      "updatedAt": "2027-01-02T01:31:09.405Z"
     },
     "mcp:browser-mcp": {
       "assetId": "browser-mcp",
@@ -1628,8 +1629,8 @@
         "path": "../browser-mcp"
       },
       "installedPath": "../browser-mcp",
-      "commit": "9c77dc39876361ecb8b9fd463dea8f0792a50f86",
-      "contentHash": "8495e2c96bdb546c07a2c96a8fcfce75dfc437e9cd2d4384fb6f428aa9b15b50",
+      "commit": "da470150d7aae554bc5767c18d5fc2fc7423d60b",
+      "contentHash": "68c753484fbaa3444f5b33a1228a201aa83dc3bcbbff5fb7bdfa8f2cfad59a05",
       "version": null,
       "installKind": "local",
       "files": {
@@ -1663,13 +1664,13 @@
         "LICENSE": "f685cda04a9aa0c7ad506f041f2ba7da3b1b2c22a3da1eff16262cba7451e809",
         "mcp_server.py": "f37ff4aef719fe4bc7e80b07a32fe6449f8976ff5b396773aa849762844441bc",
         "proxy.pac": "52817f4e48f31c0113ed2228a1e6aeae59be253097a1d84e89dda23dfbbcb6d0",
-        "README.md": "28765306a178123e50a093a04ae15a0445a16845da66a002a0ffb574e592df94",
+        "README.md": "c85e1c9851d89de38cfa5134eda79d11cca0ad1a7a34398aa9ecb94c0dd83395",
         "requirements.txt": "9841aa85b99c0a149f13cbc6a2b55d4000f768b3e5dfe833906c21760e5cf803",
         "smoke.py": "900878e29be942f112614c8cdcf8ec6919d2c3869cbdc6895fd83e5d13061167",
         "src/chrome_launcher.c": "c9ebab7705fe0f956e787c1d597e46a45c5e5b993bc4d8f71ff5654c7580e2d9",
         "test_cli.py": "2d826d556597a3e457a3e5afe1bfdf2ba129671ecbf21619a7d842b3e9070fce"
       },
-      "updatedAt": "2027-01-01T01:14:17.221Z"
+      "updatedAt": "2027-01-02T01:31:08.050Z"
     },
     "mcp:computer-use": {
       "assetId": "computer-use",
@@ -1679,16 +1680,16 @@
         "path": "../computer-use-mcp"
       },
       "installedPath": "../computer-use-mcp",
-      "commit": "b4e04a4e1adb862ed2a86f9b883b5c3e89b6b9cf",
-      "contentHash": "d6d2132ef02e7f1d38c5046210d9d419e4f9f686afe93103804fecdcf20169ab",
+      "commit": "04a833d9f7a219e23151053c82eb1e1692d19206",
+      "contentHash": "eb5cc2168b75141cfae8667534f94c634240991fa706b3ff738f70fb3abd924c",
       "version": null,
       "installKind": "local",
       "files": {
         "package-lock.json": "d334c973c97dfdc0a43a7992eb18d4115fd60864dbca7e540831ae913bfb3c97",
-        "package.json": "5aadad72185b92efc3ff86855e7571ab90d0282e5cfc90fb72bb4cbd7adebe73",
-        "README.md": "78700d51008a086afff52cb160ce81240f61babcf8ef2d4914373cf6469450b3"
+        "package.json": "bf7c7ed065df5b5a3d35215cb92fa988c33d8a88eec13f734020947efc1acfce",
+        "README.md": "b78b7947da5374e31fccd57e8523e8b9b5485e8f7d08d143ac6dd165bf832dce"
       },
-      "updatedAt": "2026-12-23T08:12:38.735Z"
+      "updatedAt": "2027-01-02T01:31:08.487Z"
     },
     "mcp:email-mcp": {
       "assetId": "email-mcp",
@@ -1699,13 +1700,13 @@
       },
       "installedPath": "../email-mcp",
       "commit": "340978bb8add0a225b65582f60518e2e1b7dcbdf",
-      "contentHash": "496c000562d0865099c0a481358e16de9dac646d39117ab0135a35352491a07e",
+      "contentHash": "4da6576c9bc869ed9e94d25c9b522c23a5af78e257b37ec7d9ace72161ac8ff4",
       "version": null,
       "installKind": "local",
       "files": {
         ".github/workflows/test.yml": "d5467b6295c83644856d9c4ad6c74a25c010096af3fe4251a2e7d361f5ab0852",
         ".gitignore": "2f6f90f5c8c8716ee636633e870c1d61184267644f36b2a83a5198309c67139a",
-        "AGENTS.md": "3872a208d91f5a1d0a02215041889a4b705eba2ebd39124b3d3bb33bfe6e3181",
+        "AGENTS.md": "e6e5ed12e761a6aaf1451315c17a4b8b360d9b6a46760b01a87ee8e07e328808",
         "email_mcp/__init__.py": "d331f4206bfe113deea817e39662bc1b59a91503a0f680a6068d60de6443b979",
         "email_mcp/config.py": "f2cd626763a9c9ab01486a1f19623d96cf5f23f27c4d3cb30bca1e6b0f0a7997",
         "email_mcp/imap_client.py": "f95a777b9779fb42b4c597a8da5870451bb5949b47dccf2f5005e93e48777c74",
@@ -1733,7 +1734,7 @@
         "test/test_smtp.py": "27e7578150bdd0346fc386d3be8943ddb25b45a939c8a90207d0db14a384e762",
         "test/test_tools.py": "2f06568362f46e086ed9317d4de127abbef75664456b97020afaf9e5c457adc2"
       },
-      "updatedAt": "2026-12-31T05:42:09.815Z"
+      "updatedAt": "2027-01-02T01:31:08.275Z"
     },
     "mcp:github-mcp": {
       "assetId": "github-mcp",
@@ -1758,7 +1759,7 @@
       },
       "installedPath": "../machine-facts",
       "commit": "1006d4b01f85420d915b765d126eb2fa20c4440b",
-      "contentHash": "68eb48df2d07eb0dd0e44ab6ccb2acc6d6c071cd6367e52fe4efadd503715268",
+      "contentHash": "6d1bd7befd961505193e312bd06a8fe49033e7f3e8230fc9b334dd2b68bf9851",
       "version": "2.0.0",
       "installKind": "local",
       "files": {
@@ -1769,14 +1770,14 @@
         "machine-lint/machine-lint.ps1": "19795db2ea0c154a4f0a05a59a7df705c6c13d5d684bf3b2f1744f5d648840d2",
         "machine-lint/README.md": "6fdf80cee41221cb01f65ee39c089ac1867641cb563c01238498b2695944cb5c",
         "package.json": "c43bb26b2caa4435e17b959e7d5472f7222e1de10253a083a71a739db83ecb25",
-        "README.local.md": "e9157ccbb68662fd10634447efbda188f24ca48a447e0f01e0d4fa9ef498fc2d",
-        "README.md": "cd929cada41bfc5a43eaf3217ff4e1d920dbbde0ddafd926dc78ee0f8c04649b",
+        "README.local.md": "bed328e2e1e98f0702600bbe668aaffea9102972d2dfdea2570d409444b2c28d",
+        "README.md": "7b4d87aa18eb6f49c7347738c64af8ca642653c7e34ae2d060ead6b5b5843c5c",
         "references/accounts.md": "b3010b1e627fc0bf670a445e2eca7891266c596ec2bdedfe3fabb7fae6dc8a03",
-        "references/core.md": "bf9253d6316489405c08885c602b27a7eb8186ac1534108148efb87c2b11cf37",
-        "references/mcp.md": "eb5761c86baf772b90b85f7c488e1c1981d73eb5fbbb551b4682401694c44bfa",
+        "references/core.md": "90df77eb0fa5a53cb51b1fa374203eb80cc65b548fbf78d3bea5ab463c4520ba",
+        "references/mcp.md": "7520dba02e08831385524d10c2da1a28795366ac8deaec74c1bfe29ac9dd047b",
         "references/network.md": "af5953d3762f0ef40f8af5852cd15041d0db8daadc0884dd95e8eb9e1fac9b73",
         "references/pitfalls.md": "51ee9e2206e7ae57dfe5fbaff3623ff3fa4ff81fe82325f58e4590349ceec8d3",
-        "references/projects.md": "85889b4ce59a602d4ef441c968d306dd22bdfab2972cf04a4a36eca35ece5614",
+        "references/projects.md": "c0624970fbde671e160445cf5befe1a8cfdd2384da4c899d8699ea9832f51fdb",
         "references/README.md": "e90f1b08ff868bf15b317392fd515142f1f97019b1d2801d097232d6f7ec9fab",
         "references/tools.md": "feb7570d26474079a2893f79af8b2fa1854d10bab61599fc67a6daabd035c957",
         "server.mjs": "d7f316347430360f28b3215197c01e3747ff03c22522d63dcf51438dde742c67",
@@ -1791,7 +1792,7 @@
         "tests/rules.test.mjs": "26f9961ace48f3cbd968bbcd6c5446fb43421434c079aa0eb3057ef166ec7788",
         "tests/server.test.mjs": "2f43291856f12cba9e23524ed6a9359c3f80766f4f0a15b088175677a1b4c93d"
       },
-      "updatedAt": "2026-12-30T01:05:12.799Z"
+      "updatedAt": "2027-01-02T01:30:39.936Z"
     },
     "mcp:memory": {
       "assetId": "memory",
@@ -1802,8 +1803,8 @@
         "subpath": "engine"
       },
       "installedPath": "../../my/memory/engine",
-      "commit": "71e6378a32d1bebc2a85ce6a08711d8c1bbd856f",
-      "contentHash": "03eb7a42c923e7cba47e2d992c2584a29e98120a81c7ffdccf5dd8259c2f1b25",
+      "commit": "c38256dc868ed7271672ecaddf45ed9f7bf5e2ec",
+      "contentHash": "73a35c34c75f6b7308f09ac79318c65a7665a411a2193ee7198bc354b3ca3dba",
       "version": "0.2.0",
       "installKind": "local",
       "files": {
@@ -1812,7 +1813,7 @@
         "package.json": "2c3ed5ec370d690571046c465e229a544eebb756082e9378bff9f5d5ebb88265",
         "prompts/daily_consolidation.md": "adb1141ae245f8ae589f1e7e97ffc00dcd378d79d1507fbf29eaf90d97d2c7f6",
         "prompts/turn_consolidation.md": "dc46d66d06b2395503814ff0e3be64e26481eeae1f171ffd75336305c00e9fef",
-        "README.md": "8d21026ea7a119cd1751ac66dc85f0fe6b84e01d27c8e6674f678bc8ea2e44c1",
+        "README.md": "ffdbdc11e14643b1ddfdff802441b408ea9f1708d69f4cb9a3dd037368f908e2",
         "reports/verify-20261130-200105.json": "41477ee822fa9937bf35679471b4fe55bc5ae89f921c52278dbb7735a8f28296",
         "reports/verify-20261130-203725.json": "df5e572d29c95c2d55386753eb357f6484a39d08726a417a71cf4959358620f5",
         "reports/verify-20261130-203731.json": "9d5566f5ca4a62bb923fbed873d868fb753d19b9bb06c3de9f485c6099c55baa",
@@ -1855,10 +1856,10 @@
         "test/apply-draft.test.mjs": "d9d5929a752dcc4c4f56917ad7d9291c972f3818b66abc223b8fb90f887e42fb",
         "test/consolidate.test.mjs": "b2820286fc06bb39b6d1838cb9b2cd4c5e2fb9fd155a71ff2cd8f5a42ae796ea",
         "test/context.test.mjs": "5e1d644e3343d359aa3de340888cb5db4cc43be6a9c53e40d13ddbc69c14d826",
-        "test/events-adapters.test.mjs": "7bbcc6200622ef1c87b88152262991f18ad0c2922e9f19dd9398b1582e37ff21",
-        "test/events-collect-cli.test.mjs": "9de587c1a61250a13ed9c8957aafb140706314e28bc4e90218c54da3fd50c0ef",
+        "test/events-adapters.test.mjs": "301ffeba1a6531ebe2e372ce9d63071d14464f1cb77917891a11e0d7fb4bc46a",
+        "test/events-collect-cli.test.mjs": "6544a955b7f1680e50a4a6dc0f1a608067aa74a90f4ca31a63c71082af98c56a",
         "test/events.test.mjs": "c9e242737135e52fdea915022db288d558e517f0eddf88aa83d40e621d55cbf7",
-        "test/helpers/add-child.mjs": "1895fe44b4960f4212c15b60bd57b4396c7408c9451378360a7f2617a357fc80",
+        "test/helpers/add-child.mjs": "7b07ad8e4d7b6f74e6dc5186f0b2b0b851fa432cb339efca80173dade24160d6",
         "test/lifecycle.test.mjs": "1cdf29790e8178c3007169d92b1257b2b4ad605f16be5303b91ea5595b6480cc",
         "test/llm-config.test.mjs": "305afd7bc6cfa12b883804537f69b18ce1f9f5c8168d1b83d75ae97a28ac4ffe",
         "test/manual-queries.mjs": "22d420d268516e3e1851fb9a6d250560d6e124aba9f84f5f7d06e5bf20375b62",
@@ -1866,18 +1867,18 @@
         "test/mcp.test.mjs": "a77bb9fb9e6ad59b9a8c052dbee93be7b23e01b331b225acd2e1ee912ae19a63",
         "test/parse.test.mjs": "97c803b5be37ef6a0cf20606d34cc35b54878b300e531d05228aac2d413d9c6a",
         "test/retrieve.test.mjs": "0dd1a6e8e925a096960f5ac7bbfcc982b00c34ceb3bd7ac4540fd74e5ada5d74",
-        "test/scope-access.test.mjs": "4525c2b581952127d8a271f93f11da15550552642113b619280279be0c8161dd",
+        "test/scope-access.test.mjs": "219186b590f90c1573066d15736a6a38ad5ededd39b5ab5b46430154ac736843",
         "test/settle-gate.test.mjs": "61fee3ab92f883e3802fe7659d1d7bff21bced14d1e9052981aec347e1abd878",
         "test/settle-queue.test.mjs": "0dd13a12dd3b2a5c7f795a6a149343e964aad104e64c2800408ca0df6b8fab56",
-        "test/supersede-git.test.mjs": "28d6b063be7f664c6c71d181ddc5cc5fc13ab67b6bb7889ea54078f65a2c612f",
-        "test/supersede-lock.test.mjs": "041af7e5da58bbdea022b772f75da306975a2c0565514703bdcf2fd2d6353a0d",
+        "test/supersede-git.test.mjs": "ac4818e1e15bdf39e3ee90179c4790854e6d4909ce3026b016a8fc6ce2c7a512",
+        "test/supersede-lock.test.mjs": "0216522d88de64e7529ef7dbaeb6790cf11aa3396a12a5232da0de42e3cf1156",
         "test/transactions.test.mjs": "c91cb1e61c5444056c601d5419547dc14b642b2736a246501f362124d0d94d1c",
         "test/turn-run.test.mjs": "ae40566c9a8977cd1d73d289ecf925fe1602e46686f7222e69ad1b48eddc4a07",
         "test/vcs.test.mjs": "b30026119ccf400c162722bf7015cd40951ffd2359be00bd957537cd89cf6246",
         "test/write-entry.test.mjs": "b276d873ed48fba808f6d67ca4a98b4f5b1f1ce522d5742501342d633e400f8e",
         "test/writer.test.mjs": "21269c32539423d5f31199222d6e6d7d0c1ac455070657c2424bde597d7a9a8b"
       },
-      "updatedAt": "2027-01-01T12:12:24.690Z"
+      "updatedAt": "2027-01-02T01:30:42.553Z"
     },
     "mcp:phone-mcp": {
       "assetId": "phone-mcp",
@@ -1887,13 +1888,13 @@
         "path": "../phone-mcp"
       },
       "installedPath": "../phone-mcp",
-      "commit": "70c7f4faad57475a8b62a43037e46a95d90b5685",
-      "contentHash": "e544ff7ef123ec3da9ee5857f68985b8ddfcf2bbbcdb6dc246cf3e98337a170f",
+      "commit": "04a833d9f7a219e23151053c82eb1e1692d19206",
+      "contentHash": "51ca66347282a3c46438cc5ebfc5a9bd4874e06bc76481ddba1d482abd915d87",
       "version": null,
       "installKind": "local",
       "files": {
         ".gitignore": "c154e88650ac0189576955359e0e8bd4644ea894c536b07f03099d03f2a3ca0e",
-        "AGENTS.md": "20454dbee025f27be12915c2900247f842821db16d07313033df3735f1554d82",
+        "AGENTS.md": "d2d020c803f11c2909ba01130cdcdea67dec82b53662c63f7fe7096c7fff2478",
         "catalog/vivo.json": "28814e63e7e64b8061f771fc66213189972ca1fd9aa0d1892ec09d2bb345df20",
         "phone_mcp/__init__.py": "c33018075fe489b2adfb40b98ab782446bd7e3583429a4fc0738e5e29ff06e02",
         "phone_mcp/adb.py": "5686021ebb0e098100d6a56fb568584ba9ff6e6178726c26178c0d2a4b41bbed",
@@ -1911,13 +1912,13 @@
         "phone_mcp/tools/system.py": "4d8570b44f4a56cdd3066bc32f9d99ee6b339fdc5db498bedcf8f8e78961d614",
         "phone_mcp/tools/validation.py": "46c2aefaf0b9d148a8db60dd7c46b1a9ba9193ed53e50fd8f4a4f55c744cc43f",
         "phone_mcp/uiauto.py": "87bc58f7586cb65c8b7f24ee7b76ab309ae6133fbc5d0e79f9e3add4533c2afa",
-        "README.md": "4f5577790d3c67e467effc6a228cb4cea2d30ec3835a09f7b776cc5da6985232",
+        "README.md": "a931548ba39d75d615e333487e12297ecc83026ffcdeb142728e60014721c577",
         "requirements.txt": "0fec3df56d01fdd4aec54490e1e9b0ed3508ca7b83c017feb19061b8094bc0f1",
         "scripts/smoke.py": "56a0f9d9f1d9f7af6f152fcb09dfe080e6f29eff7493174428480aa1c8e39ea9",
         "server.py": "b8723b15d63aa8eed20b3b1e6865ae520719a41faad97903b6721cf9b0b79039",
         "tests/test_phone_mcp.py": "707ce72640cd9635c6450ddc79046b872b5dbabf14e4acbb90e2b33c6d097081"
       },
-      "updatedAt": "2026-12-31T05:42:28.273Z"
+      "updatedAt": "2027-01-02T01:31:09.628Z"
     },
     "rule:global-00-instruction-priority": {
       "assetId": "global-00-instruction-priority",
@@ -2188,15 +2189,15 @@
         "subpath": "skills/browser"
       },
       "installedPath": "../agent-skills/skills/browser",
-      "commit": "e270f84c1202cb1e52728f1274097606f861b957",
-      "contentHash": "e22d6e1c2c666d37ea104bf86446d3bee6f22e70894b5aa61959772d0372b16e",
+      "commit": "6c11fb2dbd9cc54fc5db86dc93a6b08168afeb33",
+      "contentHash": "f643b0c213f83343fd33cb8278407ca7a52af48b9efc7928bb54bbd69b5dedd1",
       "version": null,
       "installKind": "local",
       "files": {
-        "references/operations.md": "8166eda440760f9588224890d104568a8d9a71ffbad0a5a48810de86007633b6",
+        "references/operations.md": "d8bf11fd7ee960634db6dc8410c97a8ba6974ba25ee00571ca718ef8d8043976",
         "SKILL.md": "8bb17ab6d98bf789e949f0f5adffaeffe50599c7ccef7922dfe48175cdcb6ee7"
       },
-      "updatedAt": "2027-01-01T01:12:05.386Z"
+      "updatedAt": "2027-01-02T01:31:09.840Z"
     },
     "skill:computer-use": {
       "assetId": "computer-use",
@@ -2418,14 +2419,14 @@
         "subpath": "skills/personal-memory"
       },
       "installedPath": "../agent-skills/skills/personal-memory",
-      "commit": "176860b5dbc74402a19ed743376644f25142449d",
-      "contentHash": "731ad28640878a16112e530261abc78aaa5258e9e26f7219d2f23d92fa89fe34",
+      "commit": "6c11fb2dbd9cc54fc5db86dc93a6b08168afeb33",
+      "contentHash": "528befbd36923f877a9d1f8d62555ef2e391db8b7058bab0506c8ee845dc38a8",
       "version": null,
       "installKind": "local",
       "files": {
-        "SKILL.md": "cb8be2a126edc19a38e7368fe956ee470de5d0ca06610afbafa2fcd4be14207b"
+        "SKILL.md": "5a89cb820bd3eb8c73c1b07850aa4ceaa186fbae24f4a0a83f6e3a3f0d4ccbc5"
       },
-      "updatedAt": "2026-12-23T08:13:56.461Z"
+      "updatedAt": "2027-01-02T01:31:10.066Z"
     },
     "skill:proxy": {
       "assetId": "proxy",
