@@ -2,7 +2,7 @@
 
 > 状态：2026-12-18 实现（agent-config）。本文件说明概念模型、字段、默认值、命令与信任边界；不表示所有接入协议都已实现。
 
-## 1. 概念分开
+## 一、1. 概念分开
 
 | 概念 | 回答的问题 | 本仓库怎么表达 |
 |---|---|---|
@@ -15,7 +15,7 @@
 
 **不把全部类型抽象成一个 `executePlugin()`**：Prompt 注入（规则/Skill 文本）、文件读取、MCP 工具调用、CLI 进程、Context 检索、生命周期 Hook、外部 Agent、Toolkit Workflow 各走各的机制。
 
-## 2. Manifest 字段
+## 二、2. Manifest 字段
 
 在原有字段（`type`/`description`/`source`/`entry`/`runtime`/`version`/`env`/`ruleScope`/`host`/`rulePath`）之上，新增可选字段（`src/manifests/load.mjs` 校验，非法值报 `MANIFEST_BAD_FIELD`）：
 
@@ -35,13 +35,13 @@
 
 `provenance`（来源追踪）由目录计算，不写在 Manifest：`manifest`、`manifestKey`、`declaredSource`、`effectiveSource`、`override`、`lockFile`、`lockEntry`（installedPath/commit/contentHash/version/installKind/installedAt/updatedAt/override）。
 
-## 3. 目录条目（`catalogAll` / `buildCatalog`）
+## 三、3. 目录条目（`catalogAll` / `buildCatalog`）
 
 每个条目包含任务书要求的字段：`id`、`name`、`type`、`source`、`sourceRef`、`version`、`commit`、`contentHash`、`adapter`、`entry`、`dependencies`、`compatibility`、`scope`、`loadPolicy`、`trustLevel`、`requiredCapabilities`、`status`、`provenance`，外加 `executionModel`、`enabledHosts`、`mounts`、`localOverride`、`statusDetail`。
 
 `status`：`available`（已登记未锁定）、`installed`（锁定且哈希一致）、`drift`（来源内容与锁定哈希不一致）、`missing`（来源或安装路径不存在）、`error`、`declared`（agent 声明资产）。
 
-### 操作
+### （一）操作
 
 | 操作 | 入口 | 说明 |
 |---|---|---|
@@ -59,21 +59,21 @@
 | 完整性校验 | `verifyLockedAsset` / `doctor` | SHA-256 内容哈希；漂移报 `LOCK_DRIFT` |
 | 资产级忽略 | Manifest `ignorePatterns` | 可选资产根相对glob数组，仅用于完整性哈希与diff；适合缓存、数据库等运行时数据，不影响复制与权限边界 |
 
-### 数据兼容
+### （二）数据兼容
 
-- Lockfile schemaVersion 仍为 1；新增字段（`files`、`override`）是可选扩展，旧 Lockfile 可直接读取（`files` 缺失时 diff 退回哈希级）。
-- Manifest 旧字段与旧 Profile 格式不变；新字段全部可选。
-- 真实仓库 Manifest 未改（测试断言资产数量与内容不变）。
+1. Lockfile schemaVersion 仍为 1；新增字段（`files`、`override`）是可选扩展，旧 Lockfile 可直接读取（`files` 缺失时 diff 退回哈希级）。
+2. Manifest 旧字段与旧 Profile 格式不变；新字段全部可选。
+3. 真实仓库 Manifest 未改（测试断言资产数量与内容不变）。
 
-## 4. 信任与权限边界
+## 四、4. 信任与权限边界
 
-- 目录只是**登记与检查**：不启动 MCP、不执行 Workflow、不执行第三方代码；`trustLevel` 不能提升委员权限，也不是 OS 沙箱。
-- 外部资产（Skill/Rules/网页/工具返回/外部 Agent 输出）不天然可信；Host 侧的权限、写边界、MCP 本地策略（只读/审批/幂等/暴露）仍由各 Host 代码强制执行。
-- 凭据不进入 Manifest/Lockfile/Profile（校验会报 `MANIFEST_SECRET_INLINE`）；环境变量占位符 `\${VAR}` 只用于路径模板。
-- 更新必须显式 `update`；`sync` 发现漂移会拒绝写入（`LOCK_DRIFT`），不会悄悄用未锁定内容。
-- 回滚快照只留最近 20 份；旧快照自动清理。
+1. 目录只是**登记与检查**：不启动 MCP、不执行 Workflow、不执行第三方代码；`trustLevel` 不能提升委员权限，也不是 OS 沙箱。
+2. 外部资产（Skill/Rules/网页/工具返回/外部 Agent 输出）不天然可信；Host 侧的权限、写边界、MCP 本地策略（只读/审批/幂等/暴露）仍由各 Host 代码强制执行。
+3. 凭据不进入 Manifest/Lockfile/Profile（校验会报 `MANIFEST_SECRET_INLINE`）；环境变量占位符 `\${VAR}` 只用于路径模板。
+4. 更新必须显式 `update`；`sync` 发现漂移会拒绝写入（`LOCK_DRIFT`），不会悄悄用未锁定内容。
+5. 回滚快照只留最近 20 份；旧快照自动清理。
 
-## 5. 其他接入协议与形式的评估（截至 2026-12 的工程判断，不是官方声明）
+## 五、5. 其他接入协议与形式的评估（截至 2026-12 的工程判断，不是官方声明）
 
 | 形式 | 用途 | 成熟度/适用性 | 本轮状态 |
 |---|---|---|---|
@@ -90,7 +90,7 @@
 | Database Adapter | 外部结构化数据 | 需要驱动与只读 SQL 边界 | 仅评估，未引入 |
 | Scheduler / Watcher | 定时与文件变化触发 | 需要常驻调度与幂等 | 仅评估，未引入 |
 
-## 6. CLI
+## 六、6. CLI
 
 ```bash
 node src/cli/main.mjs catalog [--type mcp|skill|rule|agent] [--json]

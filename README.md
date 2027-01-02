@@ -2,7 +2,7 @@
 
 个人 Agent 生态的**本地资产与配置管理**工具。它解决「资产从哪里来、装的是哪个版本、哪个 Host 启用了什么」三件事；它不是新的 Agent Host，不是 MCP 运行时管理器，也不是 Workflow Runtime。
 
-## 边界
+## 一、边界
 
 | 职责 | 归属 |
 |---|---|
@@ -18,7 +18,7 @@
 
 `agent-config` 不导入 `agent-toolkit` 的内部业务代码，只按真实配置文件格式读写 JSON/目录；不保存任何 Token、密码或私钥。
 
-## 目录
+## 二、目录
 
 ```text
 agent-config/
@@ -44,50 +44,55 @@ agent-config/
 └── agent-lock.json     # 当前本机安装锁定（执行 install 后生成）
 ```
 
-## 三个概念分开
+## 三、三个概念分开
 
 1. **Registry**：Manifest 描述资产从哪里发现（本地相对路径或 Git URL + ref），类型/作用域/入口。
 2. **Package Management**：`install` 登记/克隆并写入 Lockfile（commit + SHA-256 内容哈希），`update` 显式刷新锁定；`sync` 只使用已锁定版本，发现内容漂移时拒绝写入并提示先 `update`，不会在 Host 启动时悄悄拉最新版本。
 3. **Runtime Management**：MCP 由各 Host 按需启动和连接；agent-config 不保留常驻进程、不保存连接/Worker/Workflow 状态。
 
-## 统一外部能力目录（Catalog）
+## 四、统一外部能力目录（Catalog）
 
 `catalog` 把 Manifest / Lockfile / Profile 合成一张表，把 Source、Asset、Adapter、Mount、Load Policy、Execution Model 六个概念分开（详见 `docs/CATALOG.md`）：
 
-- 每个条目含 `id/name/type/source/sourceRef/version/commit/contentHash/adapter/entry/dependencies/compatibility/scope/loadPolicy/executionModel/trustLevel/requiredCapabilities/status/provenance`。
-- 新增 Manifest 可选字段：`name`、`adapter`、`loadPolicy`、`executionModel`、`scope`、`trustLevel`、`requiredCapabilities`、`dependencies`、`compatibility`、`localOverride`；旧 Manifest/Profile/Lockfile 完全兼容（新字段可选，Lockfile schemaVersion 仍为 1）。
-- 操作：`catalog`（发现）、`inspect`（单资产体检）、`diff`（更新预览：本地文件级 diff / Git commit 对比）、`rollback`（回滚到最近快照）、`doctor|health`（健康检查含依赖缺失/依赖环/重复来源/兼容性）。
-- 更新前自动留快照（`state/backups/catalog/`），回滚恢复锁定与 Git 安装目录；`localOverride` 可用本地目录覆盖来源但仍记来源追踪。
-- 目录只做登记/检查/锁定，不执行第三方代码、不启动 MCP；`trustLevel` 是标签不是沙箱，不提升委员权限。
+1. 每个条目含 `id/name/type/source/sourceRef/version/commit/contentHash/adapter/entry/dependencies/compatibility/scope/loadPolicy/executionModel/trustLevel/requiredCapabilities/status/provenance`。
+2. 新增 Manifest 可选字段：`name`、`adapter`、`loadPolicy`、`executionModel`、`scope`、`trustLevel`、`requiredCapabilities`、`dependencies`、`compatibility`、`localOverride`；旧 Manifest/Profile/Lockfile 完全兼容（新字段可选，Lockfile schemaVersion 仍为 1）。
+3. 操作：`catalog`（发现）、`inspect`（单资产体检）、`diff`（更新预览：本地文件级 diff / Git commit 对比）、`rollback`（回滚到最近快照）、`doctor|health`（健康检查含依赖缺失/依赖环/重复来源/兼容性）。
+4. 更新前自动留快照（`state/backups/catalog/`），回滚恢复锁定与 Git 安装目录；`localOverride` 可用本地目录覆盖来源但仍记来源追踪。
+5. 目录只做登记/检查/锁定，不执行第三方代码、不启动 MCP；`trustLevel` 是标签不是沙箱，不提升委员权限。
 
-## 配置路径约定
+## 五、配置路径约定
 
-- 所有路径支持相对 `AGENT_CONFIG_HOME`（默认本仓库根）或 `${ENV_VAR}` 占位符；默认变量：
-  - `PI_AGENT_DIR`：默认 `~/.pi/agent`
-  - `MY_KEY_DIR`：默认 `../../my/key`
-  - `MEMORY_REPO_PATH`：Memory 引擎代码仓库（默认 `../../my/memory`；只锁定 `engine/` 子目录）
-  - `MEMORY_ROOT`：私人记忆数据目录（默认同上；不得指向 agent-config 仓库内部或 Memory 代码目录内部）
-- Manifest/Profile 只写占位符与相对路径，不写死机器绝对路径。默认变量展开成绝对路径后交给 Host 配置（例如 Pi `mcp.json` 的 `command`/`args`）。
-- `memory` 也是受管 MCP 资产：Profile 通过 `vars.MEMORY_AGENT_ID` / `vars.MEMORY_ACCESS_PROFILE` 注入各 Host 可信身份与访问档位；同步只写路径模板和环境变量名，不复制、不提交任何私人记忆内容。
-- 迁移旧的手工 `memory` 条目：先 `sync --host <host> --dry-run` 对比旧配置与 `MEMORY_ROOT`，确认指向现有数据目录后再正式 sync；修改前自动备份旧配置。实际配置若仍使用人工 MCP 键名（与 Manifest id 不一致），dry-run 会显示将新增受管条目而保留旧非受管条目，需人工决定是否清理，不自动覆盖或重建空记忆库。
-- 本机目录约定：`../machine-facts` 实际对应 GitHub 仓库 `machine-facts-mcp`（本地目录名保留 `machine-facts`，Manifest、`MACHINE_ROOT`、README 一致使用该本地约定）。
-- `MY_KEY_DIR` 只用于拼出 `vault.json` 路径；agent-config 不读取凭据内容，也不把 token 写入 Manifest/Profile/Lockfile。
+1. 所有路径支持相对 `AGENT_CONFIG_HOME`（默认本仓库根）或 `${ENV_VAR}` 占位符；默认变量：
 
-## Host 配置格式与 Adapter
+（1）`PI_AGENT_DIR`：默认 `~/.pi/agent`
 
-### Pi Adapter
+（2）`MY_KEY_DIR`：默认 `../../my/key`
 
-- `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `timeout` / `description`，并按 manifest 的 `pi.exposure` / `pi.toolExposure` 写入工具暴露级别。
-- `targets.skillsDir`（默认 `${PI_AGENT_DIR}/skills`）：把启用 Skill 从已安装路径复制到 `<skillsDir>/<name>/`；受管目录记录在 `.agent-config-managed.json`。不覆盖未受管理的同名目录；禁用/替换时把旧目录移到 `.agent-config-archive/` 而不是物理删除。
-- `targets.rulesDir`（默认 `${PI_AGENT_DIR}/rules`）：按 `global/` 与 `hosts/pi/` 写入启用规则文件；同样使用受管标记，禁用时归档。Pi 的 `rules.js` 扩展从该目录加载 `global/*.md` + `hosts/pi/*.md`。
+（3）`MEMORY_REPO_PATH`：Memory 引擎代码仓库（默认 `../../my/memory`；只锁定 `engine/` 子目录）
 
-### agent-toolkit
+（4）`MEMORY_ROOT`：私人记忆数据目录（默认同上；不得指向 agent-config 仓库内部或 Memory 代码目录内部）
+
+2. Manifest/Profile 只写占位符与相对路径，不写死机器绝对路径。默认变量展开成绝对路径后交给 Host 配置（例如 Pi `mcp.json` 的 `command`/`args`）。
+3. `memory` 也是受管 MCP 资产：Profile 通过 `vars.MEMORY_AGENT_ID` / `vars.MEMORY_ACCESS_PROFILE` 注入各 Host 可信身份与访问档位；同步只写路径模板和环境变量名，不复制、不提交任何私人记忆内容。
+4. 迁移旧的手工 `memory` 条目：先 `sync --host <host> --dry-run` 对比旧配置与 `MEMORY_ROOT`，确认指向现有数据目录后再正式 sync；修改前自动备份旧配置。实际配置若仍使用人工 MCP 键名（与 Manifest id 不一致），dry-run 会显示将新增受管条目而保留旧非受管条目，需人工决定是否清理，不自动覆盖或重建空记忆库。
+5. 本机目录约定：`../machine-facts` 实际对应 GitHub 仓库 `machine-facts-mcp`（本地目录名保留 `machine-facts`，Manifest、`MACHINE_ROOT`、README 一致使用该本地约定）。
+6. `MY_KEY_DIR` 只用于拼出 `vault.json` 路径；agent-config 不读取凭据内容，也不把 token 写入 Manifest/Profile/Lockfile。
+
+## 六、Host 配置格式与 Adapter
+
+### （一）Pi Adapter
+
+1. `targets.mcpConfig`（默认 `${PI_AGENT_DIR}/mcp.json`）：读写 `mcpServers` 对象，保留非受管条目（如用户自己的 `context7`、`memory`）；写入 `timeout` / `description`，并按 manifest 的 `pi.exposure` / `pi.toolExposure` 写入工具暴露级别。
+2. `targets.skillsDir`（默认 `${PI_AGENT_DIR}/skills`）：把启用 Skill 从已安装路径复制到 `<skillsDir>/<name>/`；受管目录记录在 `.agent-config-managed.json`。不覆盖未受管理的同名目录；禁用/替换时把旧目录移到 `.agent-config-archive/` 而不是物理删除。
+3. `targets.rulesDir`（默认 `${PI_AGENT_DIR}/rules`）：按 `global/` 与 `hosts/pi/` 写入启用规则文件；同样使用受管标记，禁用时归档。Pi 的 `rules.js` 扩展从该目录加载 `global/*.md` + `hosts/pi/*.md`。
+
+### （二）agent-toolkit
 
 agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Skills/Rules 资产 Profile；外部 MCP 的信任/审批/幂等/暴露策略必须在工作区 `mcp-servers.json` 中本地显式配置，不能由资产 Profile 自动生成或放宽。`profiles/toolkit.json` 只保留启用关系为空和原因说明；`sync --host toolkit` 会明确跳过。
 
-## 文件格式
+## 七、文件格式
 
-### Manifest（`manifest/*.json`）
+### （一）Manifest（`manifest/*.json`）
 
 ```json
 {
@@ -106,19 +111,25 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
 }
 ```
 
-- `source.type`：`local`（`path` 相对 agent-config 根，可加 `subpath`）或 `git`（`url` + `ref`，可选 `subpath`）。
-- MCP：`transport`（stdio/http）、`entry`、`runtime`（node/python/command）、可选 `args`、`env`、`workspaceArg`、`timeoutMs`、Pi 展示字段 `pi`。
-- 资产可选 `ignorePatterns`：资产根相对glob数组，哈希/锁定/diff时忽略对应运行时数据；不用于Host复制，也不构成权限边界。`mcp:agent-search` 用 `["data/"]` 忽略SQLite缓存。
-  - `transport: 'http'` 使用 `url` 和可选 `headers`；`headers` 值支持 `${VAR}` 占位符或 `!command` 动态命令（例如从 vault 取 Bearer），明文凭据仍被拒绝。HTTP MCP 不需要本地 `source`/安装锁定。
-  - `runtime: 'command'` 使用展开后的 `command` 与 `args`，不再把 `entry` 拼到参数前面；可省略 `source`，也不要求安装锁定（可用于 `github-mcp-server.exe`、`uvx`、`zotero-mcp.exe` 等外部命令）。
-  - `hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
-  - `hostOverrides` 可按 Host 覆盖同一来源资产的启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 与基础值合并；用于同一来源在不同 Host 上启动参数不同的情况；当前全局策略已放开工具与服务级写开关（`github-mcp` 无 `--read-only` / `--exclude-tools`，`email-mcp` 基础 env 统一 `EMAIL_MCP_ENABLE_WRITE=1`），避免同源重复登记触发 `CATALOG_DUPLICATE_SOURCE`。
-  - `sync` 在写任何 Host 文件前完成资产存在性、键名冲突、安装哈希与技能/规则文件预检；Pi 配置不写入 `transport` 字段。
-- Skill：`source.subpath` 必须指向具体技能目录（含 `SKILL.md`）。
-- Rule：`ruleScope`（global/host/project）、host 规则的 `host`、`rulePath`（相对 rules 根，如 `global/00-x.md`）。
-- 禁止在 Manifest 写明文 Token/密码/密钥（校验会报 `MANIFEST_SECRET_INLINE`）；环境变量值使用 `${VAR}` 占位符。
+1. `source.type`：`local`（`path` 相对 agent-config 根，可加 `subpath`）或 `git`（`url` + `ref`，可选 `subpath`）。
+2. MCP：`transport`（stdio/http）、`entry`、`runtime`（node/python/command）、可选 `args`、`env`、`workspaceArg`、`timeoutMs`、Pi 展示字段 `pi`。
+3. 资产可选 `ignorePatterns`：资产根相对glob数组，哈希/锁定/diff时忽略对应运行时数据；不用于Host复制，也不构成权限边界。`mcp:agent-search` 用 `["data/"]` 忽略SQLite缓存。
 
-### Profile（`profiles/<host>.json`）
+（1）`transport: 'http'` 使用 `url` 和可选 `headers`；`headers` 值支持 `${VAR}` 占位符或 `!command` 动态命令（例如从 vault 取 Bearer），明文凭据仍被拒绝。HTTP MCP 不需要本地 `source`/安装锁定。
+
+（2）`runtime: 'command'` 使用展开后的 `command` 与 `args`，不再把 `entry` 拼到参数前面；可省略 `source`，也不要求安装锁定（可用于 `github-mcp-server.exe`、`uvx`、`zotero-mcp.exe` 等外部命令）。
+
+（3）`hostKey` 可按 Host 映射 MCP 服务器键名（如 `{ "pi": "browser" }`），不设时用资产 id；同一 Host 启用资产映射到同一键名时同步前报 `HOST_MCP_KEY_CONFLICT`。
+
+（4）`hostOverrides` 可按 Host 覆盖同一来源资产的启动参数：`args`/`command`/`url`/`headers`/`options` 整体替换，`env` 与基础值合并；用于同一来源在不同 Host 上启动参数不同的情况；当前全局策略已放开工具与服务级写开关（`github-mcp` 无 `--read-only` / `--exclude-tools`，`email-mcp` 基础 env 统一 `EMAIL_MCP_ENABLE_WRITE=1`），避免同源重复登记触发 `CATALOG_DUPLICATE_SOURCE`。
+
+（5）`sync` 在写任何 Host 文件前完成资产存在性、键名冲突、安装哈希与技能/规则文件预检；Pi 配置不写入 `transport` 字段。
+
+4. Skill：`source.subpath` 必须指向具体技能目录（含 `SKILL.md`）。
+5. Rule：`ruleScope`（global/host/project）、host 规则的 `host`、`rulePath`（相对 rules 根，如 `global/00-x.md`）。
+6. 禁止在 Manifest 写明文 Token/密码/密钥（校验会报 `MANIFEST_SECRET_INLINE`）；环境变量值使用 `${VAR}` 占位符。
+
+### （二）Profile（`profiles/<host>.json`）
 
 ```json
 {
@@ -135,11 +146,11 @@ agent-toolkit 的能力与 Workflow 来自代码与工作区，**不需要** Ski
 
 Profile 只描述启用关系与目标路径，不包含运行时状态、任务状态、用户数据或凭据。
 
-### Lockfile（`agent-lock.json`）
+### （三）Lockfile（`agent-lock.json`）
 
 每条记录包含：`assetId`、`type`、`source`、`installedPath`（相对 agent-config 根）、`commit`（本地来源尽量记录 git HEAD）、`contentHash`（SHA-256）、`version`、`installedAt`/`updatedAt`。本地来源不复制文件（锁定路径就是来源目录）；Git 来源克隆到 `state/installed/<type>/<id>/`，旧版本移动到 `state/backups/`，可人工回滚。
 
-## CLI
+## 八、CLI
 
 ```bash
 node src/cli/main.mjs --help
@@ -159,12 +170,12 @@ node src/cli/main.mjs enable pi skill:browser
 node src/cli/main.mjs disable pi skill:browser
 ```
 
-- 全局选项：`--home <目录>`（或用 `AGENT_CONFIG_HOME`）、`--json`。
-- `sync` 修改 Host 配置前在同目录/`state/backups/hosts/<host>/` 下生成时间戳备份；`--dry-run` 只报告将写的内容。`sync` 不会自动更新锁定版本。
-- `install` 已锁定时返回 `already-installed`（并提示内容是否漂移）；`update` 显式刷新 Lockfile；`uninstall` 默认保留文件，`--delete-files` 也只把克隆目录移到备份区。
-- `doctor` 只读检查，发现问题返回非零退出码；`PROFILE_ASSET_NOT_INSTALLED` / `LOCK_DRIFT` 为警告，缺失来源/配置错误/未知引用为错误。
+1. 全局选项：`--home <目录>`（或用 `AGENT_CONFIG_HOME`）、`--json`。
+2. `sync` 修改 Host 配置前在同目录/`state/backups/hosts/<host>/` 下生成时间戳备份；`--dry-run` 只报告将写的内容。`sync` 不会自动更新锁定版本。
+3. `install` 已锁定时返回 `already-installed`（并提示内容是否漂移）；`update` 显式刷新 Lockfile；`uninstall` 默认保留文件，`--delete-files` 也只把克隆目录移到备份区。
+4. `doctor` 只读检查，发现问题返回非零退出码；`PROFILE_ASSET_NOT_INSTALLED` / `LOCK_DRIFT` 为警告，缺失来源/配置错误/未知引用为错误。
 
-## 测试
+## 九、测试
 
 ```bash
 npm test
@@ -172,6 +183,6 @@ npm test
 
 测试覆盖 Manifest/Profile 校验、明文凭据拒绝、Lockfile 固定与显式更新、本地/Git 来源安装、Pi Adapter 同步与备份、禁用归档、漂移检测、CLI 退出码与真实仓库 manifest 校验。
 
-## 许可证
+## 十、许可证
 
 MIT，见 `LICENSE`。本仓库为独立本地配置与资产管理工具（GitHub 公开仓库），不包含凭据、Token 或机器密钥；实际 Host 配置与运行状态不入库。
