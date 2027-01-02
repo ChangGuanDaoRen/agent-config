@@ -2091,13 +2091,13 @@
       },
       "installedPath": "../agent-rules/hosts/pi/00-host.md",
       "commit": "84a683b6189a1b9e730f59e7f49d55e29786a1c9",
-      "contentHash": "0be13550780c192782c266d56ebadb2e3fb147195fefcb29739aade2ed8b0807",
+      "contentHash": "d9570bf3a06ea652582c9c4b5b04f493ec2bdbd293620d8eece0269b627e9b3a",
       "version": null,
       "installKind": "local",
       "files": {
-        "": "21c84cc2bd4a67394e3dae93d3c53fea3ade58059a484a9443193429211a8ee6"
+        "": "78f1e1918de72ad3fb2979fc8f53df140c2debf8fc4fc4b1c82de81b7ad8d089"
       },
-      "updatedAt": "2027-01-01T12:18:37.703Z"
+      "updatedAt": "2027-01-02T00:59:59.340Z"
     },
     "rule:hosts-toolkit-00-host": {
       "assetId": "hosts-toolkit-00-host",
