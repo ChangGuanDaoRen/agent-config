@@ -118,7 +118,7 @@ function fixture() {
 test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const loaded = loadManifests(REPO);
   assert.deepEqual(loaded.errors, []);
-  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 13);
+  assert.equal(Object.keys(loaded.manifests.mcp.assets).length, 14);
   assert.ok(loaded.manifests.mcp.assets.memory, 'Memory Engine 必须登记为受管 MCP 资产');
   assert.equal(loaded.manifests.mcp.assets['cloudflare-mcp'].transport, 'http');
   assert.equal(loaded.manifests.mcp.assets['browser-mcp'].entry, 'browser-mcp.mjs');
@@ -132,7 +132,7 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.equal(loaded.manifests.mcp.assets['phone-mcp'].entry, 'server.py');
   assert.equal(loaded.manifests.mcp.assets['phone-mcp'].env.PHONE_SERIAL, '10CG1S1FY30057C');
   assert.equal(loaded.manifests.mcp.assets['email-mcp'].hostOverrides, undefined);
-  const directPi = new Set(['memory', 'machine-facts-mcp', 'agent-search']);
+  const directPi = new Set(['memory', 'machine-facts-mcp', 'agent-search', 'basic-tools-mcp']);
   for (const asset of Object.values(loaded.manifests.mcp.assets)) {
     assert.equal(asset.pi?.exposure, directPi.has(asset.id) ? 'direct' : 'deferred', `${asset.id} exposure`);
     assert.equal(asset.pi?.toolExposure, undefined, `${asset.id} 不限制工具暴露`);
@@ -145,8 +145,8 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   const skillAssets = loaded.manifests.skill.assets;
   assert.deepEqual(Object.keys(skillAssets).sort(), [
     'agent-toolkit', 'animation-principles', 'blender', 'browser', 'computer-use',
-    'explainer-video', 'javascript-animation', 'machine-facts', 'math-typesetting', 'office',
-    'personal-memory', 'proxy', 'zotero',
+    'document-layout', 'explainer-video', 'javascript-animation', 'machine-facts', 'math-typesetting',
+    'office', 'personal-memory', 'proxy', 'zotero',
   ]);
   for (const id of Object.keys(skillAssets)) {
     assert.equal(skillAssets[id].source.subpath, `skills/${id}`, `${id} 必须指向 agent-skills 下同名目录`);
@@ -167,7 +167,7 @@ test('真实仓库 Manifest/Profile 合法且边界清晰', () => {
   assert.equal(pi.enable.mcps.includes('memory'), true);
   assert.equal(pi.enable.mcps.includes('cloudflare-mcp'), true);
   assert.equal(pi.enable.mcps.includes('agent-toolkit'), true);
-  assert.equal(pi.enable.mcps.length, 13);
+  assert.equal(pi.enable.mcps.length, 14);
   assert.ok(pi.enable.rules.some((id) => id.startsWith('hosts-pi-')));
   assert.equal(pi.enable.rules.some((id) => id.startsWith('hosts-toolkit-')), false);
   const tk = loadProfile(REPO, 'toolkit');

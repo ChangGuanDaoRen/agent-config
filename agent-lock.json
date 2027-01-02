@@ -2238,6 +2238,29 @@
       },
       "updatedAt": "2026-12-23T08:13:52.385Z"
     },
+    "skill:document-layout": {
+      "assetId": "document-layout",
+      "type": "skill",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/document-layout"
+      },
+      "installedPath": "../agent-skills/skills/document-layout",
+      "commit": "21e75e0d400e5d948fb8af17bac76d31866d0d4b",
+      "contentHash": "77c33d34971d6fb36f85669f16894519ba2d383b933cdecb3edca0e9ede5093a",
+      "version": null,
+      "installKind": "local",
+      "files": {
+        "references/checklist.md": "8c319b2400d45b7649bdbc67a124e919ffd1eb76da89779b47f52ae671d44e99",
+        "references/format-mapping.md": "5f20bf3985f26dd431f6d64d13f32df4a57b607f5ed5e9d1ee3f1f9f4eefd8f2",
+        "references/principles.md": "a7fef0c30855adc8a616ed4712169d5f6b203a76ae0cc348da3b2224c48b702c",
+        "references/worked-examples.md": "f02abf63e10052d0ebe6a1d9d89b315e733e907f07363a25bf05c7aeb73b5a4b",
+        "scripts/check_markdown_layout.mjs": "fe883a333813760b87309a74ff8e6f855d850172e3ff3d272ddd1cb24894dda8",
+        "SKILL.md": "492a8258e58f8abf63f7ca92d2e33f30354210b142855175d95b67658b4e2f5e"
+      },
+      "updatedAt": "2027-01-02T05:29:28.057Z"
+    },
     "skill:explainer-video": {
       "assetId": "explainer-video",
       "type": "skill",

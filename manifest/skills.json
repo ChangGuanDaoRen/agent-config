@@ -46,6 +46,15 @@
         "subpath": "skills/math-typesetting"
       }
     },
+    "document-layout": {
+      "type": "skill",
+      "description": "跨媒介宏观排版与版面：标题树、分组、留白节奏、块级元素、跨格式映射与渲染验收",
+      "source": {
+        "type": "local",
+        "path": "../agent-skills",
+        "subpath": "skills/document-layout"
+      }
+    },
     "blender": {
       "type": "skill",
       "description": "在正在运行的 Blender 里建模、材质与 UV、烘焙、绑骨、动画、物理、灯光渲染、导出交接（MifBlender MCP）",
