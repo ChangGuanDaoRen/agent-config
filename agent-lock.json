@@ -2090,14 +2090,14 @@
         "subpath": "hosts/pi/00-host.md"
       },
       "installedPath": "../agent-rules/hosts/pi/00-host.md",
-      "commit": "84a683b6189a1b9e730f59e7f49d55e29786a1c9",
+      "commit": "5118cdf67e74fc547e9c662d0318fc27cef07a89",
       "contentHash": "d9570bf3a06ea652582c9c4b5b04f493ec2bdbd293620d8eece0269b627e9b3a",
       "version": null,
       "installKind": "local",
       "files": {
         "": "78f1e1918de72ad3fb2979fc8f53df140c2debf8fc4fc4b1c82de81b7ad8d089"
       },
-      "updatedAt": "2027-01-02T00:59:59.340Z"
+      "updatedAt": "2027-01-02T01:04:09.356Z"
     },
     "rule:hosts-toolkit-00-host": {
       "assetId": "hosts-toolkit-00-host",
